@@ -44,16 +44,47 @@ function step() {
 }
 
 // ── 卡片元件 ──
+// 滑鼠移動或手指按住拖曳 → 卡片跟著傾斜、光紋跟著動；放開彈回
 export function attachTilt(el) {
-  el.addEventListener("pointermove", (e) => {
-    if (el.classList.contains("emerge")) return;
+  let touch = false, startX = 0, startY = 0, dragged = false;
+  const tilt = (e) => {
     const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    el.style.transform = `rotateY(${(px - 0.5) * 18}deg) rotateX(${(0.5 - py) * 14}deg)`;
+    const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+    const py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+    const k = touch ? 1.7 : 1;  // 手機上翻得明顯一點
+    el.style.transform = `rotateY(${(px - 0.5) * 18 * k}deg) rotateX(${(0.5 - py) * 14 * k}deg)`;
     const foil = el.querySelector(".foil");
     if (foil) { foil.style.setProperty("--mx", `${px * 100}%`); foil.style.setProperty("--my", `${py * 100}%`); }
+  };
+  const release = () => {
+    if (!touch) return;
+    touch = false;
+    el.classList.remove("touching");
+    el.classList.add("springback");
+    el.style.transform = "";
+    setTimeout(() => el.classList.remove("springback"), 500);
+  };
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || el.classList.contains("emerge")) return;
+    touch = true; dragged = false; startX = e.clientX; startY = e.clientY;
+    el.classList.remove("springback");
+    el.classList.add("touching");
+    el.setPointerCapture?.(e.pointerId);
+    tilt(e);
   });
-  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  el.addEventListener("pointermove", (e) => {
+    if (el.classList.contains("emerge")) return;
+    if (e.pointerType !== "mouse") {
+      if (!touch) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) dragged = true;
+    }
+    tilt(e);
+  });
+  el.addEventListener("pointerup", release);
+  el.addEventListener("pointercancel", release);
+  el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") el.style.transform = ""; });
+  // 手指拖過再放開不算點擊（不會誤翻牌或下載）
+  el.addEventListener("click", (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);
 }
 
 export function makeCard3d(card, inst, { flipped = false, scale = 1 } = {}) {

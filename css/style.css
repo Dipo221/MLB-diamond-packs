@@ -485,3 +485,13 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
   .pcard.empty:hover { transform: translateY(-3px); }
   .spot:hover { z-index: 8; }
 }
+
+/* 觸控：卡片上的拖曳拿來翻卡，不捲動背景；有視窗打開時背景不能捲 */
+.card3d { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.results .card3d { touch-action: pan-y; }
+.card3d.touching .foil { opacity: 1; }
+.card3d.springback { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+#opening { touch-action: none; }
+.overlay { overscroll-behavior: contain; }
+#detail { overflow-y: auto; align-items: safe center; }
+html:has(.overlay:not(.hidden)) { overflow: hidden; }
