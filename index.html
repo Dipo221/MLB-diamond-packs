@@ -25,33 +25,51 @@
 
 <main>
   <section id="view-packs" class="view active">
+    <div class="daily-banner hidden" id="dailyBanner">
+      <span class="db-ico">🎁</span><span class="db-text">今日卡包可以領了！<small id="dailyN"></small></span>
+      <button class="btn small" id="daily">領取</button>
+    </div>
     <div class="shelf">
-      <div class="pack idle" id="shelfPack">
-        <div class="strip"></div>
-        <div class="pack-body">
-          <div class="pack-emblem">◆</div>
-          <div class="pack-title">DIAMOND<br>PACKS</div>
-          <div class="pack-sub">2026 SEASON · 1 PLAYER CARD</div>
+      <div class="shelf-main">
+        <div class="pack idle" id="shelfPack" role="button" aria-label="開 1 包">
+          <div class="strip"></div>
+          <div class="pack-body">
+            <div class="pack-emblem">◆</div>
+            <div class="pack-title">DIAMOND<br>PACKS</div>
+            <div class="pack-sub">2026 SEASON · 1 PLAYER CARD</div>
+          </div>
+        </div>
+        <p class="pack-left">你有 <b id="packCount2">0</b> 包 <small class="hint" id="tapHint">· 點卡包也能開</small></p>
+        <p class="hint daily-msg" id="dailyHint"></p>
+        <div class="open-btns">
+          <button class="btn big" id="openOne">開 1 包</button>
+          <button class="btn" id="openAll">連開全部</button>
+        </div>
+        <div class="empty-help hidden" id="emptyHelp">
+          <p>卡包用完了，可以這樣拿到更多：</p>
+          <div class="eh-btns">
+            <button class="btn ghost small" id="ehDaily">領每日卡包</button>
+            <button class="btn ghost small" id="ehShard">用碎片換 1 包</button>
+            <button class="btn ghost small" id="ehBattle">去對戰贏卡包</button>
+          </div>
         </div>
       </div>
       <div class="shelf-side">
-        <p class="pack-left">你有 <b id="packCount2">0</b> 包</p>
-        <button class="btn big" id="openOne">開 1 包</button>
-        <button class="btn" id="openAll">連開全部</button>
-        <button class="btn ghost" id="daily">領取每日卡包</button>
-        <p class="hint" id="dailyHint"></p>
         <div class="shard-box">
           <div class="shard-head"><i class="ico-shard" data-size="30"></i>鑽石碎片 <b id="shardCount2">0</b></div>
           <button class="btn ghost" id="shardPack">用 5 碎片換 1 包</button>
           <button class="btn ghost" id="shardCraft">指定兌換還沒有的球員（30 碎片）</button>
           <p class="hint" id="shardHint">重複的卡可以在圖鑑分解成碎片。</p>
         </div>
-        <table class="odds">
-          <tr><td><span class="dot common"></span>COMMON</td><td>70%</td></tr>
-          <tr><td><span class="dot rare"></span>★ RARE</td><td>25%</td></tr>
-          <tr><td><span class="dot legend"></span>★★★ LEGEND</td><td>5%</td></tr>
-        </table>
-        <p class="hint">卡池 <b id="poolSize"></b> 位 2026 球員，每包一張，平均抽出。</p>
+        <div class="info-box">
+          <p class="hint" id="dailyState"></p>
+          <table class="odds">
+            <tr><td><span class="dot common"></span>COMMON</td><td>70%</td></tr>
+            <tr><td><span class="dot rare"></span>★ RARE</td><td>25%</td></tr>
+            <tr><td><span class="dot legend"></span>★★★ LEGEND</td><td>5%</td></tr>
+          </table>
+          <p class="hint">卡池 <b id="poolSize"></b> 位 2026 球員，每包一張，平均抽出。</p>
+        </div>
       </div>
     </div>
   </section>

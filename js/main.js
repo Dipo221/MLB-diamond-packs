@@ -38,11 +38,18 @@ async function init() {
   $("#openOne").addEventListener("click", () => open(1));
   $("#openAll").addEventListener("click", () => open(state.packs));
   $("#shelfPack").addEventListener("click", () => open(1));
-  $("#daily").addEventListener("click", () => {
+  const claim = () => {
     const n = claimDaily(state);
-    $("#dailyHint").textContent = n ? `領到 ${n} 包！` : "今天已經領過了，明天再來。";
+    $("#dailyHint").textContent = n ? `🎁 領到 ${n} 包！` : "今天已經領過了，明天再來。";
+    refresh();
+  };
+  $("#daily").addEventListener("click", claim);
+  $("#ehDaily").addEventListener("click", claim);
+  $("#ehShard").addEventListener("click", () => {
+    if (shardsToPack(state)) $("#dailyHint").textContent = `換到 1 包！剩 ${state.shards} 碎片。`;
     refresh();
   });
+  $("#ehBattle").addEventListener("click", () => show("battle"));
   document.querySelectorAll(".ico-shard").forEach((i) => { i.outerHTML = shardIcon(+i.dataset.size || 18); });
   $("#shardPack").addEventListener("click", () => {
     if (shardsToPack(state)) $("#shardHint").textContent = `換到 1 包！剩 ${state.shards} 碎片。`;
@@ -92,8 +99,16 @@ function refresh() {
   $("#openOne").disabled = $("#openAll").disabled = state.packs < 1;
   $("#openAll").textContent = state.packs > 1 ? `連開全部（${state.packs} 包）` : "連開全部";
   const daily = state.lastDaily !== today();
-  $("#daily").disabled = !daily;
-  $("#daily").textContent = daily ? `領取每日卡包（${DAILY_PACKS} 包）` : "今天的卡包已領取";
+  $("#dailyBanner").classList.toggle("hidden", !daily);
+  $("#dailyN").textContent = `（${DAILY_PACKS} 包）`;
+  $("#dailyState").textContent = daily ? "每日卡包：今天還沒領（上方可以領）" : `每日卡包：今天已領取，明天再來（每天 ${DAILY_PACKS} 包）`;
+  const empty = state.packs < 1;
+  $("#emptyHelp").classList.toggle("hidden", !empty);
+  $("#tapHint").classList.toggle("hidden", empty);
+  document.querySelector(".open-btns").classList.toggle("hidden", empty);
+  $("#shelfPack").classList.toggle("empty", empty);
+  $("#ehDaily").disabled = !daily;
+  $("#ehShard").disabled = state.shards < SHARD_PACK;
   const owned = new Set(state.cards.map((c) => c.pid));
   $("#dexCount").textContent = owned.size;
   $("#shardCount").textContent = $("#shardCount2").textContent = state.shards;

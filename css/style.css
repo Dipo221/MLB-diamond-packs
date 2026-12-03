@@ -40,8 +40,30 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 
 /* ── 卡包 ── */
 .shelf { display: flex; gap: 64px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 24px; }
-.shelf-side { display: flex; flex-direction: column; gap: 12px; min-width: 240px; }
+.shelf-main { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.shelf-main .pack { margin-bottom: 14px; }
+.shelf-side { display: flex; flex-direction: column; gap: 12px; min-width: 240px; max-width: 360px; }
 .pack-left { font-size: 20px; margin: 0; }
+.pack-left small { font-size: 13px; }
+.daily-msg { margin: -4px 0 0; min-height: 0; color: #ffe9b0; }
+.daily-msg:empty { display: none; }
+.open-btns { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.empty-help { text-align: center; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px dashed #3a4558; }
+.empty-help p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.eh-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.empty-help.hidden, .daily-banner.hidden, #view-packs .hidden { display: none; }
+#view-packs .pack { touch-action: manipulation; }
+#view-packs .pack.empty { filter: grayscale(.7) brightness(.6) drop-shadow(0 20px 30px rgba(0,0,0,.55)); cursor: default; animation: none; }
+.daily-banner { display: flex; align-items: center; gap: 10px; max-width: 720px; margin: 0 auto 6px; padding: 10px 14px;
+  border-radius: 12px; background: linear-gradient(90deg, rgba(232,178,58,.22), rgba(232,178,58,.08)); border: 1px solid rgba(232,178,58,.55);
+  animation: bannerIn .5s ease-out; }
+.daily-banner .db-ico { font-size: 22px; animation: wiggle 2.4s ease-in-out infinite; }
+.daily-banner .db-text { flex: 1; font-weight: 600; }
+.daily-banner small { color: var(--muted); font-weight: 400; }
+@keyframes bannerIn { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes wiggle { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg); } 86% { transform: rotate(12deg); } 94% { transform: rotate(-6deg); } }
+.info-box { padding: 4px 4px 0; }
+.info-box .hint { margin: 6px 0; }
 .odds { border-collapse: collapse; margin-top: 8px; font-family: "Oswald"; }
 .odds td { padding: 3px 12px 3px 0; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
@@ -504,6 +526,19 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
   .dz-tile { padding: 4px; }
   .dz-tile b { font-size: 11px; }
   .dz-tile small { font-size: 10px; }
+  /* 開卡包頁：卡包約半個螢幕寬，第一眼就看到包數和開包按鈕，下方碎片區露出一點提示可以往下滑 */
+  #view-packs .pack { --card-h: min(62vw, 36vh, 300px); }
+  .shelf { gap: 18px; padding-top: 8px; }
+  .shelf-main { gap: 10px; width: 100%; }
+  .shelf-main .pack { margin-bottom: 6px; }
+  .shelf-side { width: 100%; max-width: none; min-width: 0; }
+  .open-btns { flex-wrap: nowrap; width: 100%; }
+  .open-btns .btn.big { flex: 1.3; padding: 14px 10px; font-size: 20px; }
+  .open-btns .btn:not(.big) { flex: 1; padding: 14px 8px; white-space: nowrap; }
+  .daily-banner { margin-bottom: 10px; }
+  /* 撕卡包畫面：卡包小一點、放低一點，滑一下就撕開 */
+  .stage .pack { --card-h: min(78vw, 48vh, 520px); translate: 0 7vh; }
+  @keyframes emerge { 0% { transform: translateY(30%) scale(.62); } 50% { transform: translateY(-24%) scale(.8); } 100% { transform: none; } }
   .pk-grid { max-height: none; overflow: visible; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
   .pk-stage { margin: 12px 0 20px; }
   .pk-box .sticky-act { flex-wrap: nowrap; gap: 6px; }
