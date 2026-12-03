@@ -234,31 +234,129 @@ function openPicker(slot) {
   }
   tiles.sort((a, b) => b.card.war - a.card.war || a.card.id - b.card.id || RANK[b.inst.rarity] - RANK[a.inst.rarity]);
   const ver = (card, i) => (card.art.length > 1 && i.art ? ` · 版本 ${card.art.indexOf(i.art) + 1}` : "");
-  const m = modal(`<h3>選擇 ${SLOT_LABEL[slot] || slot}</h3>
-    ${tiles.length ? '<p class="hint">點卡片放進這一格；依 WAR 由高到低排。</p>' : '<p class="hint">還沒有可以放這個位置的球員，多開幾包吧！</p>'}
-    <div class="pk-grid">${tiles.map(({ card, inst: i, n }) => {
-      const where = conflict(card, slot);
-      const isCur = i.serial === cur;
-      return `<button class="pk-tile ${i.rarity} ${isCur ? "sel" : ""}" data-serial="${i.serial}">
-        ${isCur ? '<i class="pk-flag">目前</i>' : where ? `<i class="pk-flag move">在${SLOT_LABEL[where] || where}</i>` : ""}
-        ${n > 1 ? `<i class="pk-n">×${n}</i>` : ""}
-        <canvas data-serial="${i.serial}" width="180" height="252"></canvas>
-        <b>${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${shortName(card.name)}</b>
-        <small>${card.team} · ${card.pos}${ver(card, i)}</small>
-        <small class="st">${statLine(card)}</small></button>`;
-    }).join("")}</div>
-    <div class="row sticky-act"><button class="btn ghost" id="pkClear">清空（電腦補）</button><button class="btn ghost" id="pkClose">取消</button></div>`);
-  paintCards(m.el);
-  m.el.querySelectorAll(".pk-tile").forEach((b) => b.addEventListener("click", () => {
-    const serial = +b.dataset.serial, i = inst(serial), card = byId.get(i.pid);
+  const N = tiles.length;
+  let idx = Math.max(0, tiles.findIndex((t) => t.inst.serial === cur));
+  const m = modal(`<div class="pk-head"><h3>選擇 ${SLOT_LABEL[slot] || slot}</h3>
+      ${N ? `<span class="pk-idx" id="pkIdx"></span><button class="btn small ghost" id="pkAll">全部</button>` : ""}</div>
+    ${N ? `<div class="pk-stage" id="pkStage">
+        <button class="pk-nav" id="pkPrev" aria-label="上一張">◀</button>
+        <div class="pk-deck" id="pkDeck">${tiles.map(({ inst: i }, k) =>
+          `<div class="pk-card ${i.rarity}" data-k="${k}"><canvas width="450" height="630"></canvas></div>`).join("")}</div>
+        <button class="pk-nav" id="pkNext" aria-label="下一張">▶</button></div>
+      <div class="pk-info" id="pkInfo"></div>
+      <p class="hint pk-tip">左右滑動換下一張</p>
+      <div class="pk-grid hidden" id="pkGrid">${tiles.map(({ card, inst: i, n }, k) => {
+        const isCur = i.serial === cur;
+        return `<button class="pk-tile ${i.rarity} ${isCur ? "sel" : ""}" data-k="${k}">
+          ${isCur ? '<i class="pk-flag">目前</i>' : ""}${n > 1 ? `<i class="pk-n">×${n}</i>` : ""}
+          <canvas data-serial="${i.serial}" width="180" height="252"></canvas>
+          <b>${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${shortName(card.name)}</b>
+          <small>${card.team} · ${card.pos}</small></button>`;
+      }).join("")}</div>`
+    : '<p class="hint">還沒有可以放這個位置的球員，多開幾包吧！</p>'}
+    <div class="row sticky-act">${N ? '<button class="btn" id="pkOk">選這張</button>' : ""}
+      <button class="btn ghost" id="pkClear">清空（電腦補）</button><button class="btn ghost" id="pkClose">取消</button></div>`);
+  m.el.querySelector(".modal-box").classList.add("pk-box");
+  const onKey = (e) => {
+    if (!m.el.isConnected) return removeEventListener("keydown", onKey);
+    if (e.key === "ArrowLeft") go(idx - 1);
+    else if (e.key === "ArrowRight") go(idx + 1);
+    else if (e.key === "Escape") m.close();
+  };
+  const close = () => { removeEventListener("keydown", onKey); m.close(); };
+  $("#pkClear", m.el).addEventListener("click", () => { S.team.slots[slot] = null; save(S); close(); renderBattle(); });
+  $("#pkClose", m.el).addEventListener("click", close);
+  if (!N) return;
+  addEventListener("keydown", onKey);
+
+  const deck = $("#pkDeck", m.el), els = [...deck.children];
+  const painted = new Set();
+  const paintBig = (k) => {
+    if (k < 0 || k >= N || painted.has(k)) return;
+    painted.add(k);
+    const { card, inst: i } = tiles[k];
+    const key = `${i.serial}|${i.art}|${i.rarity}`;
+    if (!bigThumbs.has(key)) bigThumbs.set(key, renderCard(card, i, 0.6));
+    bigThumbs.get(key).then((src) => els[k].querySelector("canvas").getContext("2d").drawImage(src, 0, 0, 450, 630));
+  };
+  const layout = () => {
+    els.forEach((el, k) => {
+      const d = k - idx;
+      el.dataset.d = d < 0 ? "gone" : d > 3 ? "far" : d;
+      el.style.zIndex = N - k;
+    });
+    for (let k = idx - 1; k <= idx + 3; k++) paintBig(k);
+    const { card, inst: i, n } = tiles[idx];
+    const where = conflict(card, slot), isCur = i.serial === cur;
+    $("#pkIdx", m.el).textContent = `${idx + 1} / ${N}`;
+    $("#pkInfo", m.el).innerHTML = `<div class="pk-name ${i.rarity}">${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${card.name}</div>
+      <div class="pk-sub">${card.team} · ${card.pos}${ver(card, i)}${n > 1 ? ` · 有 ${n} 張` : ""}</div>
+      <div class="pk-st">${statLine(card)}</div>
+      ${isCur ? '<div class="pk-note cur">目前就在這一格</div>' : where ? `<div class="pk-note">目前在 ${SLOT_LABEL[where] || where}，選了會移過來</div>` : ""}`;
+    const ok = $("#pkOk", m.el);
+    ok.disabled = isCur;
+    ok.textContent = isCur ? "目前就是這張" : "選這張";
+    $("#pkPrev", m.el).disabled = idx === 0;
+    $("#pkNext", m.el).disabled = idx === N - 1;
+  };
+  function go(k) {
+    if (k < 0 || k >= N || k === idx) return;
+    idx = k; layout();
+  }
+  $("#pkPrev", m.el).addEventListener("click", () => go(idx - 1));
+  $("#pkNext", m.el).addEventListener("click", () => go(idx + 1));
+  $("#pkOk", m.el).addEventListener("click", () => {
+    const serial = tiles[idx].inst.serial, card = tiles[idx].card;
     const where = conflict(card, slot);
     if (where) S.team.slots[where] = null;
     S.team.slots[slot] = serial;
-    save(S); m.close(); renderBattle();
+    save(S); close(); renderBattle();
+  });
+
+  // 全部（格子）⇄ 疊卡
+  let gridPainted = false;
+  const showGrid = (on) => {
+    $("#pkGrid", m.el).classList.toggle("hidden", !on);
+    for (const id of ["#pkStage", "#pkInfo", "#pkOk"]) $(id, m.el).classList.toggle("hidden", on);
+    m.el.querySelector(".pk-tip").classList.toggle("hidden", on);
+    $("#pkAll", m.el).textContent = on ? "疊卡" : "全部";
+    $("#pkIdx", m.el).classList.toggle("hidden", on);
+    if (on && !gridPainted) { gridPainted = true; paintCards($("#pkGrid", m.el)); }
+  };
+  $("#pkAll", m.el).addEventListener("click", () => showGrid($("#pkGrid", m.el).classList.contains("hidden")));
+  m.el.querySelectorAll(".pk-tile").forEach((b) => b.addEventListener("click", () => {
+    idx = +b.dataset.k; showGrid(false); layout();
   }));
-  $("#pkClear", m.el).addEventListener("click", () => { S.team.slots[slot] = null; save(S); m.close(); renderBattle(); });
-  $("#pkClose", m.el).addEventListener("click", () => m.close());
+
+  // 手指／滑鼠拖曳：往左滑下一張、往右滑上一張
+  let sx = null, sy = 0, dx = 0, t0 = 0;
+  deck.addEventListener("pointerdown", (e) => {
+    sx = e.clientX; sy = e.clientY; dx = 0; t0 = performance.now();
+    deck.setPointerCapture?.(e.pointerId);
+    els[idx].classList.add("drag");
+  });
+  deck.addEventListener("pointermove", (e) => {
+    if (sx === null) return;
+    dx = e.clientX - sx;
+    const edge = (dx > 0 && idx === 0) || (dx < 0 && idx === N - 1);
+    const x = edge ? dx * 0.3 : dx;
+    els[idx].style.transform = `translateX(${x}px) rotate(${x * 0.06}deg)`;
+  });
+  const end = () => {
+    if (sx === null) return;
+    sx = null;
+    const top = els[idx];
+    top.classList.remove("drag");
+    top.style.transform = "";
+    const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.5;
+    if (Math.abs(dx) > 60 || (fast && Math.abs(dx) > 20)) go(dx < 0 ? idx + 1 : idx - 1);
+  };
+  deck.addEventListener("pointerup", end);
+  deck.addEventListener("pointercancel", end);
+  deck.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+  layout();
 }
+const bigThumbs = new Map();
 
 export function modal(html) {
   const ov = document.createElement("div");

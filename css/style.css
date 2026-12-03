@@ -296,6 +296,40 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .modal-box .sticky-act { position: sticky; bottom: -22px; margin: 0 -26px -22px; padding: 12px 26px 16px; background: #1b212b;
   border-top: 1px solid #2a323e; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; z-index: 2; }
 .modal-box h3 { margin-top: 0; }
+.pk-box { width: min(600px, 94vw); }
+.pk-box .hidden { display: none !important; }
+.pk-head { display: flex; align-items: center; gap: 10px; }
+.pk-head h3 { margin: 0; flex: 1; }
+.pk-idx { font-family: "Oswald"; color: var(--muted); font-size: 15px; }
+.pk-stage { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 26px; }
+.pk-deck { --cw: min(70vw, 280px, calc(48dvh / 1.4)); position: relative; flex: none; width: var(--cw); height: calc(var(--cw) * 1.4);
+  margin-right: 28px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.pk-deck:active { cursor: grabbing; }
+.pk-card { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 85%;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), opacity .35s, filter .35s; will-change: transform; }
+.pk-card canvas { display: block; width: 100%; height: 100%; border-radius: 4% / 2.9%; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+.pk-card.RARE canvas { box-shadow: 0 0 16px rgba(170,190,255,.6), 0 14px 30px rgba(0,0,0,.6); }
+.pk-card.LEGEND canvas { box-shadow: 0 0 22px rgba(242,201,76,.75), 0 14px 30px rgba(0,0,0,.6); }
+.pk-card[data-d="1"] { transform: translate(14px, 2px) rotate(4deg) scale(.95); filter: brightness(.55); }
+.pk-card[data-d="2"] { transform: translate(26px, 4px) rotate(8deg) scale(.9); filter: brightness(.4); }
+.pk-card[data-d="3"], .pk-card[data-d="far"] { transform: translate(34px, 6px) rotate(11deg) scale(.86); filter: brightness(.3); opacity: 0; }
+.pk-card[data-d="far"] { visibility: hidden; }
+.pk-card[data-d="gone"] { transform: translate(-135%, 30px) rotate(-22deg); opacity: 0; visibility: hidden;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), opacity .35s, visibility 0s .42s; }
+.pk-card.drag { transition: none; }
+.pk-nav { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #2a3240; color: var(--text); font-size: 15px; cursor: pointer; }
+.pk-nav:hover:not(:disabled) { background: #36404f; }
+.pk-nav:disabled { opacity: .25; cursor: default; }
+.pk-info { position: relative; z-index: 1; text-align: center; min-height: 86px; }
+.pk-name { font-size: 19px; font-weight: 700; }
+.pk-name.RARE { color: #b9ccff; } .pk-name.LEGEND { color: var(--gold); }
+.pk-sub { font-family: "Oswald"; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.pk-st { font-family: "Oswald"; font-size: 15px; margin-top: 4px; }
+.pk-note { display: inline-block; margin-top: 6px; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #3a4558; color: #dfe6ee; }
+.pk-note.cur { background: var(--accent); color: #111; font-weight: 700; }
+.pk-tip { text-align: center; margin: 4px 0 2px; font-size: 12px; }
+.pk-box #pkOk { min-width: 120px; }
+@media (hover: none) { .pk-nav { display: none; } }
 .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; max-height: 60vh; overflow: auto; padding: 10px 2px 6px; }
 .pk-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border-radius: 10px;
   background: #151a22; border: 2px solid #2a323e; color: var(--text); font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; }
@@ -471,6 +505,12 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
   .dz-tile b { font-size: 11px; }
   .dz-tile small { font-size: 10px; }
   .pk-grid { max-height: none; overflow: visible; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+  .pk-stage { margin: 12px 0 20px; }
+  .pk-box .sticky-act { flex-wrap: nowrap; gap: 6px; }
+  .pk-box .sticky-act .btn { flex: 1 1 auto; padding: 10px 8px; font-size: 14px; white-space: nowrap; }
+  .pk-box #pkOk { min-width: 0; flex-grow: 1.6; }
+  .pk-info { min-height: 0; }
+  .pk-name { font-size: 17px; }
   .pk-tile { padding: 4px; }
   .pk-tile b { font-size: 11px; }
   .pk-tile small { font-size: 10px; }
