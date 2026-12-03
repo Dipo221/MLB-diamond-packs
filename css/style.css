@@ -494,4 +494,3 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 #opening { touch-action: none; }
 .overlay { overscroll-behavior: contain; }
 #detail { overflow-y: auto; align-items: safe center; }
-html:has(.overlay:not(.hidden)) { overflow: hidden; }

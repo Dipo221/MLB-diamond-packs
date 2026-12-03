@@ -137,5 +137,6 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-03：碎片系統補三項（使用者要求，同一位球員之後會有不同動作的插畫）：收藏鎖 ♥（存在卡片實體的 `fav`，不能分解）、一鍵分解改成「同球員＋同稀有度＋同插畫版本」才算重複、分解確認改成卡片縮圖可取消勾選。
 - 2026-12-03：手機版檢查（模擬 390×844、360×740 觸控，從撕卡包、圖鑑、分解、組隊、挑戰、球季到設定全部走一遍，無錯誤、無橫向捲動）。修正：上方列改不透明並在手機上收成兩行、圖鑑篩選列換行、長視窗的按鈕固定在底部、挑戰地圖分級改上下排、對戰預覽改上下排、比分板與成績表縮窄、卡片詳細改直排、卡包不再貼齊螢幕邊；觸控螢幕不放大球場上的卡（`@media (hover: hover)`）。手機專用的設定集中在 style.css 最後的 `@media (max-width: 700px)`。
 - 2026-12-03：遊戲放上 GitHub（公開 repo＋Pages：https://dipo221.github.io/MLB-diamond-packs/）。手機上開卡、卡片詳細可以用手指拖曳卡片左右翻、光紋跟著閃，放開彈回；拖過不算點擊；有視窗打開時背景不會跟著捲（使用者手機實測要求）。
+- 2026-12-03：使用者用 Samsung 瀏覽器實測背景仍會捲（Chrome 正常）→ 改用程式鎖背景（`js/scrolllock.js`：有 `.overlay` 打開就把 body 設成 position: fixed，關掉捲回原位）＋卡片上 touchmove preventDefault，不只靠 CSS 的 touch-action／overflow。
 - 2026-12-03：Antigravity 自動接力完成 `art/修改清單.md` 待修改 1 項（`jesus-luzardo` 局部修圖加上眼鏡並拿掉鬍子，原圖備份為 `_old-01.png`）與新球員第 23 位 `kevin-mcgonigle`（`gemini-01.png`，照制服表），累計進度 23 / 50；碰到每日生圖額度上限（HTTP 429，約 23 小時 55 分後重置）暫停，已自動排明天約 18:04 接力。
 - 下一步：額度重置後先檢查 `art/修改清單.md`，再從 `fernando-tatis-jr` 繼續畫無字插畫；之後擴充卡池（§3.1、§6.7）。

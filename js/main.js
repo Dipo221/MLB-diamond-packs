@@ -7,6 +7,7 @@ import { soundOn, setSound } from "./sfx.js";
 import { initBattle, renderBattle, setState as setBattleState, modal } from "./battle.js";
 import { shardIcon } from "./shard.js";
 import * as sfx from "./sfx.js";
+import { initScrollLock } from "./scrolllock.js";
 
 const $ = (s) => document.querySelector(s);
 const RANK = { LEGEND: 3, RARE: 2, COMMON: 1 };
@@ -71,6 +72,7 @@ async function init() {
       refresh();
     }
   });
+  initScrollLock();
   refresh();
   const v = location.hash.slice(1);
   if (["packs", "dex", "battle", "settings"].includes(v)) show(v);
