@@ -1,0 +1,1906 @@
+{
+ "season": 2026,
+ "source": "MLB Stats API (statsapi.mlb.com)",
+ "fetched": "2026-12-03",
+ "cards": [
+  {
+   "id": 691718,
+   "slug": "pete-crow-armstrong",
+   "name": "Pete Crow-Armstrong",
+   "team": "CHC",
+   "primary": "#0E3386",
+   "secondary": "#CC3433",
+   "pos": "CF",
+   "eligible": [
+    "CF",
+    "DH"
+   ],
+   "number": "4",
+   "bt": "L/L",
+   "line": "2026 · 162 G",
+   "stats": [
+    [
+     "AVG",
+     ".280"
+    ],
+    [
+     "HR",
+     "45"
+    ],
+    [
+     "OPS",
+     ".942"
+    ],
+    [
+     "WAR",
+     "10.6"
+    ]
+   ],
+   "war": 10.6,
+   "art": [
+    "art/pete-crow-armstrong/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 677951,
+   "slug": "bobby-witt-jr",
+   "name": "Bobby Witt Jr.",
+   "team": "KC",
+   "primary": "#004687",
+   "secondary": "#BD9B60",
+   "pos": "SS",
+   "eligible": [
+    "SS",
+    "DH"
+   ],
+   "number": "7",
+   "bt": "R/R",
+   "line": "2026 · 143 G",
+   "stats": [
+    [
+     "AVG",
+     ".281"
+    ],
+    [
+     "HR",
+     "18"
+    ],
+    [
+     "OPS",
+     ".800"
+    ],
+    [
+     "WAR",
+     "7.0"
+    ]
+   ],
+   "war": 7.0,
+   "art": [
+    "art/bobby-witt-jr/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 670541,
+   "slug": "yordan-alvarez",
+   "name": "Yordan Alvarez",
+   "team": "HOU",
+   "primary": "#002D62",
+   "secondary": "#EB6E1F",
+   "pos": "LF",
+   "eligible": [
+    "LF",
+    "DH"
+   ],
+   "number": "44",
+   "bt": "L/R",
+   "line": "2026 · 158 G",
+   "stats": [
+    [
+     "AVG",
+     ".316"
+    ],
+    [
+     "HR",
+     "42"
+    ],
+    [
+     "OPS",
+     "1.033"
+    ],
+    [
+     "WAR",
+     "6.8"
+    ]
+   ],
+   "war": 6.8,
+   "art": [
+    "art/yordan-alvarez/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 660271,
+   "slug": "shohei-ohtani",
+   "name": "Shohei Ohtani",
+   "team": "LAD",
+   "primary": "#005A9C",
+   "secondary": "#EF3E42",
+   "pos": "TWP",
+   "eligible": [
+    "DH",
+    "SP"
+   ],
+   "number": "17",
+   "bt": "L/R",
+   "line": "2026 · 139 G · 14 GS",
+   "stats": [
+    [
+     "HR",
+     "30"
+    ],
+    [
+     "OPS",
+     ".889"
+    ],
+    [
+     "ERA",
+     "1.79"
+    ],
+    [
+     "SO",
+     "95"
+    ]
+   ],
+   "war": 6.6,
+   "art": [
+    "art/shohei-ohtani/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 694819,
+   "slug": "jacob-misiorowski",
+   "name": "Jacob Misiorowski",
+   "team": "MIL",
+   "primary": "#12284B",
+   "secondary": "#FFC52F",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "32",
+   "bt": "R/R",
+   "line": "2026 · 30 GS · 174.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "1.80"
+    ],
+    [
+     "SO",
+     "252"
+    ],
+    [
+     "WHIP",
+     "0.80"
+    ],
+    [
+     "WAR",
+     "6.6"
+    ]
+   ],
+   "war": 6.6,
+   "art": [
+    "art/jacob-misiorowski/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 682829,
+   "slug": "elly-de-la-cruz",
+   "name": "Elly De La Cruz",
+   "team": "CIN",
+   "primary": "#C6011F",
+   "secondary": "#27251F",
+   "pos": "SS",
+   "eligible": [
+    "SS",
+    "DH"
+   ],
+   "number": "44",
+   "bt": "S/R",
+   "line": "2026 · 143 G",
+   "stats": [
+    [
+     "AVG",
+     ".283"
+    ],
+    [
+     "HR",
+     "30"
+    ],
+    [
+     "OPS",
+     ".880"
+    ],
+    [
+     "WAR",
+     "6.4"
+    ]
+   ],
+   "war": 6.4,
+   "art": [
+    "art/elly-de-la-cruz/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 693645,
+   "slug": "cam-schlittler",
+   "name": "Cam Schlittler",
+   "team": "NYY",
+   "primary": "#0C2340",
+   "secondary": "#C4CED4",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "31",
+   "bt": "R/R",
+   "line": "2026 · 33 GS · 193.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "1.95"
+    ],
+    [
+     "SO",
+     "239"
+    ],
+    [
+     "WHIP",
+     "0.92"
+    ],
+    [
+     "WAR",
+     "6.2"
+    ]
+   ],
+   "war": 6.2,
+   "art": [
+    "art/cam-schlittler/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 650911,
+   "slug": "cristopher-sanchez",
+   "name": "Cristopher Sánchez",
+   "team": "PHI",
+   "primary": "#E81828",
+   "secondary": "#002D72",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "61",
+   "bt": "L/L",
+   "line": "2026 · 33 GS · 207.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.91"
+    ],
+    [
+     "SO",
+     "231"
+    ],
+    [
+     "WHIP",
+     "1.20"
+    ],
+    [
+     "WAR",
+     "6.2"
+    ]
+   ],
+   "war": 6.2,
+   "art": [
+    "art/cristopher-sanchez/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 672640,
+   "slug": "otto-lopez",
+   "name": "Otto Lopez",
+   "team": "MIA",
+   "primary": "#00A3E0",
+   "secondary": "#EF3340",
+   "pos": "SS",
+   "eligible": [
+    "SS",
+    "DH"
+   ],
+   "number": "6",
+   "bt": "R/R",
+   "line": "2026 · 157 G",
+   "stats": [
+    [
+     "AVG",
+     ".305"
+    ],
+    [
+     "HR",
+     "11"
+    ],
+    [
+     "OPS",
+     ".786"
+    ],
+    [
+     "WAR",
+     "5.9"
+    ]
+   ],
+   "war": 5.9,
+   "art": [
+    "art/otto-lopez/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 668930,
+   "slug": "brice-turang",
+   "name": "Brice Turang",
+   "team": "MIL",
+   "primary": "#12284B",
+   "secondary": "#FFC52F",
+   "pos": "2B",
+   "eligible": [
+    "2B",
+    "DH"
+   ],
+   "number": "2",
+   "bt": "L/R",
+   "line": "2026 · 151 G",
+   "stats": [
+    [
+     "AVG",
+     ".268"
+    ],
+    [
+     "HR",
+     "21"
+    ],
+    [
+     "OPS",
+     ".816"
+    ],
+    [
+     "WAR",
+     "5.9"
+    ]
+   ],
+   "war": 5.9,
+   "art": [
+    "art/brice-turang/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 519242,
+   "slug": "chris-sale",
+   "name": "Chris Sale",
+   "team": "ATL",
+   "primary": "#CE1141",
+   "secondary": "#13274F",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "51",
+   "bt": "L/L",
+   "line": "2026 · 27 GS · 162.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.16"
+    ],
+    [
+     "SO",
+     "200"
+    ],
+    [
+     "WHIP",
+     "0.98"
+    ],
+    [
+     "WAR",
+     "5.8"
+    ]
+   ],
+   "war": 5.8,
+   "art": [
+    "art/chris-sale/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 668227,
+   "slug": "randy-arozarena",
+   "name": "Randy Arozarena",
+   "team": "SEA",
+   "primary": "#0C2C56",
+   "secondary": "#005C5C",
+   "pos": "LF",
+   "eligible": [
+    "LF",
+    "DH"
+   ],
+   "number": "56",
+   "bt": "R/R",
+   "line": "2026 · 154 G",
+   "stats": [
+    [
+     "AVG",
+     ".281"
+    ],
+    [
+     "HR",
+     "26"
+    ],
+    [
+     "OPS",
+     ".865"
+    ],
+    [
+     "WAR",
+     "5.5"
+    ]
+   ],
+   "war": 5.5,
+   "art": [
+    "art/randy-arozarena/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 656302,
+   "slug": "dylan-cease",
+   "name": "Dylan Cease",
+   "team": "TOR",
+   "primary": "#134A8E",
+   "secondary": "#1D2D5C",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "84",
+   "bt": "R/R",
+   "line": "2026 · 29 GS · 169.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.40"
+    ],
+    [
+     "SO",
+     "239"
+    ],
+    [
+     "WHIP",
+     "1.10"
+    ],
+    [
+     "WAR",
+     "5.5"
+    ]
+   ],
+   "war": 5.5,
+   "art": [
+    "art/dylan-cease/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 666200,
+   "slug": "jesus-luzardo",
+   "name": "Jesús Luzardo",
+   "team": "PHI",
+   "primary": "#E81828",
+   "secondary": "#002D72",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "44",
+   "bt": "L/L",
+   "line": "2026 · 29 GS · 179.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.86"
+    ],
+    [
+     "SO",
+     "221"
+    ],
+    [
+     "WHIP",
+     "1.07"
+    ],
+    [
+     "WAR",
+     "5.5"
+    ]
+   ],
+   "war": 5.5,
+   "art": [
+    "art/jesus-luzardo/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 608324,
+   "slug": "alex-bregman",
+   "name": "Alex Bregman",
+   "team": "CHC",
+   "primary": "#0E3386",
+   "secondary": "#CC3433",
+   "pos": "3B",
+   "eligible": [
+    "3B",
+    "DH"
+   ],
+   "number": "3",
+   "bt": "R/R",
+   "line": "2026 · 155 G",
+   "stats": [
+    [
+     "AVG",
+     ".265"
+    ],
+    [
+     "HR",
+     "28"
+    ],
+    [
+     "OPS",
+     ".819"
+    ],
+    [
+     "WAR",
+     "5.5"
+    ]
+   ],
+   "war": 5.5,
+   "art": [
+    "art/alex-bregman/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 672515,
+   "slug": "gabriel-moreno",
+   "name": "Gabriel Moreno",
+   "team": "AZ",
+   "primary": "#A71930",
+   "secondary": "#E3D4AD",
+   "pos": "C",
+   "eligible": [
+    "C",
+    "DH"
+   ],
+   "number": "14",
+   "bt": "R/R",
+   "line": "2026 · 130 G",
+   "stats": [
+    [
+     "AVG",
+     ".311"
+    ],
+    [
+     "HR",
+     "16"
+    ],
+    [
+     "OPS",
+     ".874"
+    ],
+    [
+     "WAR",
+     "5.4"
+    ]
+   ],
+   "war": 5.4,
+   "art": [
+    "art/gabriel-moreno/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 805808,
+   "slug": "kevin-mcgonigle",
+   "name": "Kevin McGonigle",
+   "team": "DET",
+   "primary": "#0C2340",
+   "secondary": "#FA4616",
+   "pos": "SS",
+   "eligible": [
+    "3B",
+    "SS",
+    "DH"
+   ],
+   "number": "7",
+   "bt": "L/R",
+   "line": "2026 · 156 G",
+   "stats": [
+    [
+     "AVG",
+     ".278"
+    ],
+    [
+     "HR",
+     "18"
+    ],
+    [
+     "OPS",
+     ".806"
+    ],
+    [
+     "WAR",
+     "5.4"
+    ]
+   ],
+   "war": 5.4,
+   "art": [
+    "art/kevin-mcgonigle/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 665487,
+   "slug": "fernando-tatis-jr",
+   "name": "Fernando Tatis Jr.",
+   "team": "SD",
+   "primary": "#2F241D",
+   "secondary": "#FFC425",
+   "pos": "RF",
+   "eligible": [
+    "2B",
+    "RF",
+    "DH"
+   ],
+   "number": "23",
+   "bt": "R/R",
+   "line": "2026 · 159 G",
+   "stats": [
+    [
+     "AVG",
+     ".289"
+    ],
+    [
+     "HR",
+     "25"
+    ],
+    [
+     "OPS",
+     ".828"
+    ],
+    [
+     "WAR",
+     "5.4"
+    ]
+   ],
+   "war": 5.4,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 678246,
+   "slug": "miguel-vargas",
+   "name": "Miguel Vargas",
+   "team": "CWS",
+   "primary": "#27251F",
+   "secondary": "#C4CED4",
+   "pos": "3B",
+   "eligible": [
+    "1B",
+    "3B",
+    "DH"
+   ],
+   "number": "20",
+   "bt": "R/R",
+   "line": "2026 · 159 G",
+   "stats": [
+    [
+     "AVG",
+     ".250"
+    ],
+    [
+     "HR",
+     "33"
+    ],
+    [
+     "OPS",
+     ".837"
+    ],
+    [
+     "WAR",
+     "5.3"
+    ]
+   ],
+   "war": 5.3,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 691406,
+   "slug": "junior-caminero",
+   "name": "Junior Caminero",
+   "team": "TB",
+   "primary": "#092C5C",
+   "secondary": "#8FBCE6",
+   "pos": "3B",
+   "eligible": [
+    "3B",
+    "DH"
+   ],
+   "number": "13",
+   "bt": "R/R",
+   "line": "2026 · 162 G",
+   "stats": [
+    [
+     "AVG",
+     ".276"
+    ],
+    [
+     "HR",
+     "42"
+    ],
+    [
+     "OPS",
+     ".884"
+    ],
+    [
+     "WAR",
+     "5.3"
+    ]
+   ],
+   "war": 5.3,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 669373,
+   "slug": "tarik-skubal",
+   "name": "Tarik Skubal",
+   "team": "LAD",
+   "primary": "#005A9C",
+   "secondary": "#EF3E42",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "29",
+   "bt": "R/L",
+   "line": "2026 · 26 GS · 158.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.72"
+    ],
+    [
+     "SO",
+     "186"
+    ],
+    [
+     "WHIP",
+     "0.96"
+    ],
+    [
+     "WAR",
+     "5.2"
+    ]
+   ],
+   "war": 5.2,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 624413,
+   "slug": "pete-alonso",
+   "name": "Pete Alonso",
+   "team": "BAL",
+   "primary": "#DF4601",
+   "secondary": "#27251F",
+   "pos": "1B",
+   "eligible": [
+    "1B",
+    "DH"
+   ],
+   "number": "25",
+   "bt": "R/R",
+   "line": "2026 · 161 G",
+   "stats": [
+    [
+     "AVG",
+     ".267"
+    ],
+    [
+     "HR",
+     "43"
+    ],
+    [
+     "OPS",
+     ".885"
+    ],
+    [
+     "WAR",
+     "5.0"
+    ]
+   ],
+   "war": 5.0,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 693307,
+   "slug": "dillon-dingler",
+   "name": "Dillon Dingler",
+   "team": "DET",
+   "primary": "#0C2340",
+   "secondary": "#FA4616",
+   "pos": "C",
+   "eligible": [
+    "C",
+    "DH"
+   ],
+   "number": "13",
+   "bt": "R/R",
+   "line": "2026 · 145 G",
+   "stats": [
+    [
+     "AVG",
+     ".243"
+    ],
+    [
+     "HR",
+     "27"
+    ],
+    [
+     "OPS",
+     ".748"
+    ],
+    [
+     "WAR",
+     "5.0"
+    ]
+   ],
+   "war": 5.0,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 656876,
+   "slug": "drew-rasmussen",
+   "name": "Drew Rasmussen",
+   "team": "TB",
+   "primary": "#092C5C",
+   "secondary": "#8FBCE6",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "57",
+   "bt": "R/R",
+   "line": "2026 · 30 GS · 172.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.67"
+    ],
+    [
+     "SO",
+     "174"
+    ],
+    [
+     "WHIP",
+     "0.91"
+    ],
+    [
+     "WAR",
+     "5.0"
+    ]
+   ],
+   "war": 5.0,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 672695,
+   "slug": "geraldo-perdomo",
+   "name": "Geraldo Perdomo",
+   "team": "AZ",
+   "primary": "#A71930",
+   "secondary": "#E3D4AD",
+   "pos": "SS",
+   "eligible": [
+    "SS",
+    "DH"
+   ],
+   "number": "2",
+   "bt": "S/R",
+   "line": "2026 · 157 G",
+   "stats": [
+    [
+     "AVG",
+     ".262"
+    ],
+    [
+     "HR",
+     "9"
+    ],
+    [
+     "OPS",
+     ".747"
+    ],
+    [
+     "WAR",
+     "5.0"
+    ]
+   ],
+   "war": 5.0,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 800048,
+   "slug": "parker-messick",
+   "name": "Parker Messick",
+   "team": "CLE",
+   "primary": "#00385D",
+   "secondary": "#E50022",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "77",
+   "bt": "L/L",
+   "line": "2026 · 32 GS · 186.1 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.56"
+    ],
+    [
+     "SO",
+     "193"
+    ],
+    [
+     "WHIP",
+     "1.06"
+    ],
+    [
+     "WAR",
+     "4.9"
+    ]
+   ],
+   "war": 4.9,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 672282,
+   "slug": "reid-detmers",
+   "name": "Reid Detmers",
+   "team": "LAA",
+   "primary": "#BA0021",
+   "secondary": "#003263",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "48",
+   "bt": "L/L",
+   "line": "2026 · 32 GS · 185.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "3.36"
+    ],
+    [
+     "SO",
+     "211"
+    ],
+    [
+     "WHIP",
+     "1.04"
+    ],
+    [
+     "WAR",
+     "4.9"
+    ]
+   ],
+   "war": 4.9,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 664040,
+   "slug": "brandon-lowe",
+   "name": "Brandon Lowe",
+   "team": "PIT",
+   "primary": "#27251F",
+   "secondary": "#FDB827",
+   "pos": "2B",
+   "eligible": [
+    "2B",
+    "DH"
+   ],
+   "number": "5",
+   "bt": "L/R",
+   "line": "2026 · 150 G",
+   "stats": [
+    [
+     "AVG",
+     ".260"
+    ],
+    [
+     "HR",
+     "35"
+    ],
+    [
+     "OPS",
+     ".824"
+    ],
+    [
+     "WAR",
+     "4.9"
+    ]
+   ],
+   "war": 4.9,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 808967,
+   "slug": "yoshinobu-yamamoto",
+   "name": "Yoshinobu Yamamoto",
+   "team": "LAD",
+   "primary": "#005A9C",
+   "secondary": "#EF3E42",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "18",
+   "bt": "R/R",
+   "line": "2026 · 28 GS · 185.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.53"
+    ],
+    [
+     "SO",
+     "182"
+    ],
+    [
+     "WHIP",
+     "0.87"
+    ],
+    [
+     "WAR",
+     "4.7"
+    ]
+   ],
+   "war": 4.7,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 802139,
+   "slug": "jj-wetherholt",
+   "name": "JJ Wetherholt",
+   "team": "STL",
+   "primary": "#C41E3A",
+   "secondary": "#0C2340",
+   "pos": "2B",
+   "eligible": [
+    "2B",
+    "SS",
+    "DH"
+   ],
+   "number": "26",
+   "bt": "L/R",
+   "line": "2026 · 139 G",
+   "stats": [
+    [
+     "AVG",
+     ".242"
+    ],
+    [
+     "HR",
+     "17"
+    ],
+    [
+     "OPS",
+     ".704"
+    ],
+    [
+     "WAR",
+     "4.6"
+    ]
+   ],
+   "war": 4.6,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 694192,
+   "slug": "jackson-chourio",
+   "name": "Jackson Chourio",
+   "team": "MIL",
+   "primary": "#12284B",
+   "secondary": "#FFC52F",
+   "pos": "LF",
+   "eligible": [
+    "LF",
+    "CF",
+    "DH"
+   ],
+   "number": "11",
+   "bt": "R/R",
+   "line": "2026 · 127 G",
+   "stats": [
+    [
+     "AVG",
+     ".291"
+    ],
+    [
+     "HR",
+     "25"
+    ],
+    [
+     "OPS",
+     ".838"
+    ],
+    [
+     "WAR",
+     "4.6"
+    ]
+   ],
+   "war": 4.6,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 681624,
+   "slug": "andy-pages",
+   "name": "Andy Pages",
+   "team": "LAD",
+   "primary": "#005A9C",
+   "secondary": "#EF3E42",
+   "pos": "CF",
+   "eligible": [
+    "CF",
+    "DH"
+   ],
+   "number": "44",
+   "bt": "R/R",
+   "line": "2026 · 134 G",
+   "stats": [
+    [
+     "AVG",
+     ".274"
+    ],
+    [
+     "HR",
+     "23"
+    ],
+    [
+     "OPS",
+     ".811"
+    ],
+    [
+     "WAR",
+     "4.5"
+    ]
+   ],
+   "war": 4.5,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 805367,
+   "slug": "chase-meidroth",
+   "name": "Chase Meidroth",
+   "team": "CWS",
+   "primary": "#27251F",
+   "secondary": "#C4CED4",
+   "pos": "2B",
+   "eligible": [
+    "2B",
+    "SS",
+    "DH"
+   ],
+   "number": "10",
+   "bt": "R/R",
+   "line": "2026 · 154 G",
+   "stats": [
+    [
+     "AVG",
+     ".276"
+    ],
+    [
+     "HR",
+     "16"
+    ],
+    [
+     "OPS",
+     ".765"
+    ],
+    [
+     "WAR",
+     "4.5"
+    ]
+   ],
+   "war": 4.5,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 671739,
+   "slug": "michael-harris-ii",
+   "name": "Michael Harris II",
+   "team": "ATL",
+   "primary": "#CE1141",
+   "secondary": "#13274F",
+   "pos": "CF",
+   "eligible": [
+    "CF",
+    "DH"
+   ],
+   "number": "23",
+   "bt": "L/L",
+   "line": "2026 · 155 G",
+   "stats": [
+    [
+     "AVG",
+     ".294"
+    ],
+    [
+     "HR",
+     "26"
+    ],
+    [
+     "OPS",
+     ".812"
+    ],
+    [
+     "WAR",
+     "4.5"
+    ]
+   ],
+   "war": 4.5,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 677649,
+   "slug": "ezequiel-duran",
+   "name": "Ezequiel Duran",
+   "team": "TEX",
+   "primary": "#003278",
+   "secondary": "#C0111F",
+   "pos": "3B",
+   "eligible": [
+    "2B",
+    "3B",
+    "SS",
+    "LF",
+    "CF",
+    "RF",
+    "DH"
+   ],
+   "number": "20",
+   "bt": "R/R",
+   "line": "2026 · 153 G",
+   "stats": [
+    [
+     "AVG",
+     ".260"
+    ],
+    [
+     "HR",
+     "17"
+    ],
+    [
+     "OPS",
+     ".739"
+    ],
+    [
+     "WAR",
+     "4.4"
+    ]
+   ],
+   "war": 4.4,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 701807,
+   "slug": "carson-benge",
+   "name": "Carson Benge",
+   "team": "NYM",
+   "primary": "#002D72",
+   "secondary": "#FF5910",
+   "pos": "RF",
+   "eligible": [
+    "LF",
+    "CF",
+    "RF",
+    "DH"
+   ],
+   "number": "3",
+   "bt": "L/R",
+   "line": "2026 · 156 G",
+   "stats": [
+    [
+     "AVG",
+     ".282"
+    ],
+    [
+     "HR",
+     "20"
+    ],
+    [
+     "OPS",
+     ".776"
+    ],
+    [
+     "WAR",
+     "4.3"
+    ]
+   ],
+   "war": 4.3,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 694973,
+   "slug": "paul-skenes",
+   "name": "Paul Skenes",
+   "team": "PIT",
+   "primary": "#27251F",
+   "secondary": "#FDB827",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "30",
+   "bt": "R/R",
+   "line": "2026 · 32 GS · 174.1 IP",
+   "stats": [
+    [
+     "ERA",
+     "3.82"
+    ],
+    [
+     "SO",
+     "200"
+    ],
+    [
+     "WHIP",
+     "1.12"
+    ],
+    [
+     "WAR",
+     "4.2"
+    ]
+   ],
+   "war": 4.2,
+   "art": [
+    "art/paul-skenes/gemini-01.png"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 700250,
+   "slug": "ben-rice",
+   "name": "Ben Rice",
+   "team": "NYY",
+   "primary": "#0C2340",
+   "secondary": "#C4CED4",
+   "pos": "1B",
+   "eligible": [
+    "1B",
+    "DH"
+   ],
+   "number": "22",
+   "bt": "L/R",
+   "line": "2026 · 154 G",
+   "stats": [
+    [
+     "AVG",
+     ".264"
+    ],
+    [
+     "HR",
+     "41"
+    ],
+    [
+     "OPS",
+     ".897"
+    ],
+    [
+     "WAR",
+     "4.2"
+    ]
+   ],
+   "war": 4.2,
+   "art": [
+    "art/ben-rice/gemini-01.jpeg"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 678882,
+   "slug": "ceddanne-rafaela",
+   "name": "Ceddanne Rafaela",
+   "team": "BOS",
+   "primary": "#BD3039",
+   "secondary": "#0C2340",
+   "pos": "CF",
+   "eligible": [
+    "CF",
+    "DH"
+   ],
+   "number": "3",
+   "bt": "R/R",
+   "line": "2026 · 138 G",
+   "stats": [
+    [
+     "AVG",
+     ".285"
+    ],
+    [
+     "HR",
+     "16"
+    ],
+    [
+     "OPS",
+     ".765"
+    ],
+    [
+     "WAR",
+     "4.1"
+    ]
+   ],
+   "war": 4.1,
+   "art": [
+    "art/ceddanne-rafaela/gemini-01.jpeg"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 695578,
+   "slug": "james-wood",
+   "name": "James Wood",
+   "team": "WSH",
+   "primary": "#AB0003",
+   "secondary": "#14225A",
+   "pos": "RF",
+   "eligible": [
+    "LF",
+    "RF",
+    "DH"
+   ],
+   "number": "29",
+   "bt": "L/R",
+   "line": "2026 · 135 G",
+   "stats": [
+    [
+     "AVG",
+     ".265"
+    ],
+    [
+     "HR",
+     "30"
+    ],
+    [
+     "OPS",
+     ".891"
+    ],
+    [
+     "WAR",
+     "4.0"
+    ]
+   ],
+   "war": 4.0,
+   "art": [
+    "art/james-wood/gemini-01.jpeg"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 695600,
+   "slug": "carter-jensen",
+   "name": "Carter Jensen",
+   "team": "KC",
+   "primary": "#004687",
+   "secondary": "#BD9B60",
+   "pos": "C",
+   "eligible": [
+    "C",
+    "DH"
+   ],
+   "number": "22",
+   "bt": "L/R",
+   "line": "2026 · 149 G",
+   "stats": [
+    [
+     "AVG",
+     ".239"
+    ],
+    [
+     "HR",
+     "27"
+    ],
+    [
+     "OPS",
+     ".790"
+    ],
+    [
+     "WAR",
+     "3.7"
+    ]
+   ],
+   "war": 3.7,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 695243,
+   "slug": "mason-miller",
+   "name": "Mason Miller",
+   "team": "SD",
+   "primary": "#2F241D",
+   "secondary": "#FFC425",
+   "pos": "RP",
+   "eligible": [
+    "RP"
+   ],
+   "number": "22",
+   "bt": "R/R",
+   "line": "2026 · 66 G · 70.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "1.67"
+    ],
+    [
+     "SV",
+     "38"
+    ],
+    [
+     "SO",
+     "129"
+    ],
+    [
+     "WHIP",
+     "0.90"
+    ]
+   ],
+   "war": 3.7,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 646240,
+   "slug": "rafael-devers",
+   "name": "Rafael Devers",
+   "team": "SF",
+   "primary": "#FD5A1E",
+   "secondary": "#27251F",
+   "pos": "1B",
+   "eligible": [
+    "1B",
+    "DH"
+   ],
+   "number": "16",
+   "bt": "L/R",
+   "line": "2026 · 148 G",
+   "stats": [
+    [
+     "AVG",
+     ".258"
+    ],
+    [
+     "HR",
+     "37"
+    ],
+    [
+     "OPS",
+     ".865"
+    ],
+    [
+     "WAR",
+     "3.5"
+    ]
+   ],
+   "war": 3.5,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 686973,
+   "slug": "louis-varland",
+   "name": "Louis Varland",
+   "team": "TOR",
+   "primary": "#134A8E",
+   "secondary": "#1D2D5C",
+   "pos": "RP",
+   "eligible": [
+    "RP"
+   ],
+   "number": "77",
+   "bt": "L/R",
+   "line": "2026 · 71 G · 78.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "1.27"
+    ],
+    [
+     "SV",
+     "35"
+    ],
+    [
+     "SO",
+     "97"
+    ],
+    [
+     "WHIP",
+     "1.00"
+    ]
+   ],
+   "war": 3.1,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 807712,
+   "slug": "luke-keaschall",
+   "name": "Luke Keaschall",
+   "team": "MIN",
+   "primary": "#002B5C",
+   "secondary": "#D31145",
+   "pos": "2B",
+   "eligible": [
+    "2B",
+    "CF",
+    "RF",
+    "DH"
+   ],
+   "number": "15",
+   "bt": "R/R",
+   "line": "2026 · 152 G",
+   "stats": [
+    [
+     "AVG",
+     ".282"
+    ],
+    [
+     "HR",
+     "10"
+    ],
+    [
+     "OPS",
+     ".781"
+    ],
+    [
+     "WAR",
+     "3.0"
+    ]
+   ],
+   "war": 3.0,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 661395,
+   "slug": "jhoan-duran",
+   "name": "Jhoan Duran",
+   "team": "PHI",
+   "primary": "#E81828",
+   "secondary": "#002D72",
+   "pos": "RP",
+   "eligible": [
+    "RP"
+   ],
+   "number": "59",
+   "bt": "R/R",
+   "line": "2026 · 61 G · 59.1 IP",
+   "stats": [
+    [
+     "ERA",
+     "1.82"
+    ],
+    [
+     "SV",
+     "33"
+    ],
+    [
+     "SO",
+     "84"
+    ],
+    [
+     "WHIP",
+     "0.99"
+    ]
+   ],
+   "war": 2.9,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 703607,
+   "slug": "henry-bolte",
+   "name": "Henry Bolte",
+   "team": "ATH",
+   "primary": "#003831",
+   "secondary": "#EFB21E",
+   "pos": "CF",
+   "eligible": [
+    "LF",
+    "CF",
+    "DH"
+   ],
+   "number": "33",
+   "bt": "R/R",
+   "line": "2026 · 119 G",
+   "stats": [
+    [
+     "AVG",
+     ".277"
+    ],
+    [
+     "HR",
+     "11"
+    ],
+    [
+     "OPS",
+     ".764"
+    ],
+    [
+     "WAR",
+     "2.8"
+    ]
+   ],
+   "war": 2.8,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 670970,
+   "slug": "adrian-morejon",
+   "name": "Adrian Morejon",
+   "team": "SD",
+   "primary": "#2F241D",
+   "secondary": "#FFC425",
+   "pos": "RP",
+   "eligible": [
+    "RP"
+   ],
+   "number": "50",
+   "bt": "L/L",
+   "line": "2026 · 76 G · 86.0 IP",
+   "stats": [
+    [
+     "ERA",
+     "2.83"
+    ],
+    [
+     "SV",
+     "3"
+    ],
+    [
+     "SO",
+     "107"
+    ],
+    [
+     "WHIP",
+     "1.08"
+    ]
+   ],
+   "war": 2.8,
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 664983,
+   "slug": "jake-mccarthy",
+   "name": "Jake McCarthy",
+   "team": "COL",
+   "primary": "#333366",
+   "secondary": "#C4CED4",
+   "pos": "LF",
+   "eligible": [
+    "LF",
+    "CF",
+    "RF",
+    "DH"
+   ],
+   "number": "31",
+   "bt": "L/L",
+   "line": "2026 · 147 G",
+   "stats": [
+    [
+     "AVG",
+     ".291"
+    ],
+    [
+     "HR",
+     "15"
+    ],
+    [
+     "OPS",
+     ".809"
+    ],
+    [
+     "WAR",
+     "2.7"
+    ]
+   ],
+   "war": 2.7,
+   "art": [
+    "art/jake-mccarthy/gemini-01.jpeg"
+   ],
+   "provisional": false
+  },
+  {
+   "id": 592450,
+   "slug": "aaron-judge",
+   "name": "Aaron Judge",
+   "team": "NYY",
+   "primary": "#0C2340",
+   "secondary": "#C4CED4",
+   "pos": "RF",
+   "eligible": [
+    "RF",
+    "DH"
+   ],
+   "number": "99",
+   "bt": "R/R",
+   "line": "2026 · 66 G",
+   "stats": [
+    [
+     "AVG",
+     ".241"
+    ],
+    [
+     "HR",
+     "18"
+    ],
+    [
+     "OPS",
+     ".871"
+    ],
+    [
+     "WAR",
+     "2.0"
+    ]
+   ],
+   "war": 2.0,
+   "art": [
+    "art/aaron-judge/gemini-01.png"
+   ],
+   "provisional": false
+  }
+ ]
+}

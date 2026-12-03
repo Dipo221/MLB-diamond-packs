@@ -1,0 +1,140 @@
+# MLB Diamond Packs：專案員工手冊
+
+> 每次開新對話，先讀完這份手冊。遊戲規則與數值在 `GAME_DESIGN.md`，改規則先改那份。
+> 這是使用者自己的遊戲專案（延伸自課堂作業 HW12 的 MLB 球員卡），不是作業。
+
+## 1. 專案目的
+
+單人的 MLB 球員卡收集遊戲（網頁）：開卡包收集風格 D 的球員卡，之後用抽到的球員組隊挑戰 2026 的 30 支真實球隊。
+
+- 名字一律用英文，不用中文譯名；介面用繁體中文、台灣用語，數據縮寫保留英文。
+- 數據一律用 **2026 球季**，全部來自 MLB Stats API，**不可以自己編數字或原因**。
+- 主要使用者只有自己，不做玩家對戰、不做付費抽卡。
+
+## 2. 使用者會說的話 → 要做的事
+
+| 使用者說 | 要做的事 |
+|---|---|
+| 「畫插畫」／「繼續畫」 | 第 5 節，從 `scripts/art_todo.py` 列出的第一位開始 |
+| 「幫 XXX 多畫一個版本」 | 第 5 節，存成下一個編號 |
+| 「修改 XXX 的圖：…」 | 只改局部就用修圖（保留臉和動作），整張不滿意才重畫；原圖先改名 `_old-NN` 備份，新圖存回同一個檔名；交辦句在 `art/交辦句_給Antigravity.md` |
+| 「加球員：XXX」 | 寫進 `data/pool_must.txt` → `build_pool.py` → `build_cards.py`，把被擠掉的球員告訴使用者 |
+| 「更新數據」 | `fetch_league.py` → `build_pool.py` → `build_cards.py`（會改卡池，先問使用者） |
+| 「改規則／改機率」 | 先改 `GAME_DESIGN.md`，使用者同意後再改程式 |
+| 「整理 Gemini App 提示詞」 | `python3 scripts/gemini_prompts.py --last N`（或指定 slug），產生 `art/提示詞_給GeminiApp.md` 並建好空資料夾；使用者畫完後逐張檢查（無字、無隊徽、無浮水印）再跑 `build_cards.py` |
+| 「改 XX 隊的球衣」 | 改 `data/uniforms.txt` 那一行（不用重跑任何腳本，`art_todo.py` 會直接讀） |
+| 「XXX 有 YYY 的特色」 | 寫進 `data/player_notes.txt`；已經畫好的圖要補，就加到 `art/修改清單.md` 的待修改 |
+| 「推上 GitHub」 | 先列出要推的檔案給使用者確認，再 commit 與 push |
+
+## 3. 資料夾結構
+
+```
+MLB-diamond-packs/
+├── AGENTS.md / CLAUDE.md     ← 本手冊；CLAUDE.md 用 @AGENTS.md 載入
+├── GAME_DESIGN.md            ← 遊戲規則與數值（先改這裡）
+├── index.html css/ js/ fonts/ ← 網頁遊戲（純前端，不需要建置）
+│   └── js/card.js            ← 卡面用 canvas 畫；卡上的字只在這裡產生
+├── data/
+│   ├── league-2026.json      ← fetch_league.py 產生，不可手改
+│   ├── teams.json            ← 30 隊縮寫與配色
+│   ├── pool_must.txt         ← 一定要收進卡池的球員
+│   ├── player_notes.txt      ← 球員個人外型特色（例：Luzardo 戴眼鏡），使用者確認過、手動維護
+│   ├── uniforms.txt          ← 每隊代表性制服（球衣、球褲、襪子），手動維護、使用者確認過
+│   ├── pool.json             ← build_pool.py 產生的卡池
+│   ├── cards.json            ← build_cards.py 產生，網頁讀這份
+│   ├── battle-2026.json      ← build_battle.py 產生：對手陣容、臨時球員、模擬用比率
+│   └── season-2026.json      ← build_season.py 產生：球季挑戰的逐場賽程與當天先發
+├── art/
+│   ├── <slug>/*.png          ← 正式插畫（無字），一位球員可以有多個版本
+│   ├── _reference/           ← 風格 D 參考圖（HW12 的定稿卡）；style-swatch.png 是給 Gemini App 的畫風樣本（只有局部、沒有全身姿勢）
+│   ├── 交辦句_給Antigravity.md
+│   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
+├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
+├── scripts/                  ← fetch_league / fetch_lineups / build_pool / build_cards / build_battle / build_season / art_todo / gemini_prompts
+├── js/sim.js                 ← 對戰模擬（逐打席 log5），瀏覽器和 Node 共用
+├── js/battle.js js/season.js ← 組隊＋挑戰地圖；球季挑戰
+├── js/shard.js               ← 鑽石碎片圖示（SVG）；分解／換包／升級／指定兌換的規則在 js/store.js
+├── tests/                    ← node tests/calibrate.mjs（校準）、rookie.mjs（單場難度）、season.mjs（球季勝場）
+└── local-gpu/                ← ComfyUI 安裝與 Z-Image 生圖腳本
+```
+
+- slug：英文全名轉小寫、空白換 `-`、去掉重音與標點（例：`Cristopher Sánchez` → `cristopher-sanchez`）。
+- 插畫檔名：`gemini-01.png`、`gemini-02.png`…（Antigravity 畫的），`local-01.png`…（本機畫、使用者挑過的）。檔名含 `hw12` 的是暫用圖。
+
+## 4. 數據流程
+
+```
+MLB Stats API → fetch_league.py → league-2026.json → build_pool.py → pool.json → build_cards.py → cards.json → 網頁
+                                               └→ build_battle.py → battle-2026.json（對手陣容、臨時球員、模擬用比率）
+MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2026.json（每場先發打線、賽程比分分區，不進 git）──┘
+                                    battle-2026.json ＋ data/cache/ → build_season.py → season-2026.json（球季挑戰）
+```
+
+- 任何 JSON 都不可手改，要改就改腳本或 `pool_must.txt` 再重跑。
+- 卡面數字就是真實 2026 數據；稀有度加成只用在對戰模擬，不改卡面。
+
+## 5. 畫插畫（Antigravity／Gemini 的工作）
+
+插畫只畫「卡片的插圖區」，**卡框、名字、數據都由遊戲程式畫**，所以圖裡不能有任何字。
+
+0. **先看 `art/修改清單.md`**：有「待修改」的項目就先照清單修圖，做完才畫新的球員（`art_todo.py` 開頭也會提醒）。
+1. 跑 `python3 scripts/art_todo.py`，拿到下一位球員的隊色、背號、打投、守位，以及「制服」那一行（球衣、球褲、襪子）；有「個人特色」那一行的一定要畫出來（例如眼鏡）。
+2. 附上參考圖 `art/_reference/style-d-card.png`，**只學它插圖區的畫風**，不要畫它的卡框和字。
+3. 畫風（風格 D，和 HW12 相同）：
+   - 人物：粗黑、有粗細變化的美式漫畫墨線；帽簷下、頸部、手臂下緣、球衣皺褶用大塊濃黑陰影；中間調用清楚的 Ben-Day 網點；動作軌跡旁少量俐落的黑色弧形速度線。
+   - 背景：1950 年代石版印刷感的球場，灰藍天空、米黃雲朵、看台、燈架、紅土內野、低飽和草皮，細緻網點。
+   - 比例：寫實偏英雄漫畫的正常頭身；臉是風格化漫畫五官，不畫照片級真人臉。
+4. 內容：
+   - 制服**照 `art_todo.py` 列出的「制服」畫**（來自 `data/uniforms.txt`，不要自己換款式）＋背號；彩色球衣配白褲（或米白、條紋褲），**不要配灰褲**。
+   - **不畫隊徽、隊名字樣、帽子上的字母、聯盟商標**。
+   - 第一版（`gemini-01`）穿代表性制服；使用者要多畫版本（`gemini-02`…）時才換其他款式。
+   - 動作：打者揮棒（依左右打）、投手跨步出手（依左右投）；二刀流可以打擊或投球。
+   - 左投（或左打）可以先畫右手版本再水平鏡像以節省額度（使用者同意）。鏡像後要檢查：畫面裡看得到的背號數字不能變成反字；有看得到的數字就不要用鏡像。
+   - 構圖：**橫式約 6:5**，人物在中間偏下，頭頂留一點天空（右上角會蓋背號、下緣會蓋名字橫幅）。
+5. **不可以有**：任何字、字母、數字以外的文字（背號可以）、擬聲字、浮水印、卡框。
+6. 檢查：把圖讀回來放大看帽子、胸口、背景看板有沒有字母或隊徽；有就重畫，最多 3 次，還不行就停下來問使用者。
+7. 通過後存成 `art/<slug>/gemini-NN.png`，跑 `python3 scripts/build_cards.py`，在第 8 節記一行。
+8. 碰到生圖額度上限（HTTP 429）就停，告訴使用者畫到哪一位。
+
+## 6. 本機 GPU（ComfyUI＋Z-Image Turbo）
+
+- 安裝：`bash local-gpu/install_comfyui.sh`（裝在 `~/ComfyUI`，RTX 5060 Ti 16GB，一張約 14 秒）。
+- 生圖：先啟動 ComfyUI，再 `python3 local-gpu/zimage_generate.py <slug> -n 4`，輸出到 `art-local/<slug>/`。
+- 本機畫的圖**要使用者挑過**才可以搬進 `art/<slug>/local-NN.png`。
+- 下一步：用 `art/*/gemini-*.png` 累積 15–20 張後，訓練風格 D 的 LoRA。
+
+## 7. 規則
+
+- 不畫 MLB 與球隊官方隊徽、隊名字樣、聯盟商標；球員畫成風格化插畫。
+- 開卡、稀有度只能由遊戲程式擲（`crypto.getRandomValues`），AI 不可以替使用者改存檔或指定結果。
+- 存檔在瀏覽器 localStorage；不要寫任何會上傳存檔的功能。
+
+## 8. 目前狀態
+
+- 2026-12-03：建立專案；抓 2026 全聯盟資料（1472 位球員、30 隊）；依規則選出 50 位卡池；寫好 `GAME_DESIGN.md`。
+- 2026-12-03：原型 1 完成：開包動畫、圖鑑、卡片詳細、下載 PNG、每日卡包、存檔匯出匯入。
+- 2026-12-03：本機裝好 ComfyUI＋Z-Image Turbo，試畫 Judge 3 張、Skenes 2 張（`art-local/`）：有復古漫畫感，但墨線和陰影比風格 D 淡，帽子上偶爾有字母 → 需要風格 LoRA。
+- 插畫：只有 HW12 三位的暫用圖，其餘 47 位待畫。
+- 2026-12-03：開包改成「手指滑過去撕開」＋合成音效（使用者要求）；設定頁加動畫預覽。存檔維持匯出／匯入檔案（使用者選 A）。
+- 2026-12-03：原型 2 完成：組隊（13 格、二刀流可同時 DH＋SP）、挑戰地圖、逐打席模擬、3 戰 2 勝、獎勵。模擬校準到每場 4.45 分（真實 4.48）。
+- 本機試畫使用者覺得不像本人、瑕疵多 → 正式插畫改用 Gemini，本機 GPU 暫停（`local-gpu/` 保留）。
+- 2026-12-03：Antigravity 完成 6 位正式無字風格 D 插畫（`gemini-01.png`）：`aaron-judge`、`paul-skenes`、`shohei-ohtani`（3 位 HW12 暫用圖全數取代）、`pete-crow-armstrong`、`bobby-witt-jr`、`yordan-alvarez`，進度 6 / 50；第 7 位 `jacob-misiorowski` 碰到生圖額度上限（HTTP 429）暫停。
+- 2026-12-03：對手打線改成「2026 真實常用打線」（使用者要求），依 2,429 場先發打線統計守位與棒次。
+- 2026-12-03：Antigravity 接續完成 5 位正式無字風格 D 插畫（`gemini-01.png`）：`jacob-misiorowski`、`elly-de-la-cruz`、`cam-schlittler`、`cristopher-sanchez`、`otto-lopez`，累計進度 11 / 50；碰到生圖額度上限（HTTP 429）暫停。
+- 2026-12-03：Antigravity 生圖額度不夠用，使用者另外用 Gemini App 手動畫（上傳 `art/pete-crow-armstrong/gemini-01.png` 當畫風參考，提示詞依第 5 節）。先從最後一位 `jake-mccarthy` 試畫（`gemini-01.jpeg`），檢查無字、無隊徽、無浮水印，通過。
+- 2026-12-03：McCarthy 那張的姿勢、角度幾乎照抄參考圖 Crow-Armstrong（使用者發現）→ Gemini App 改用 `art/_reference/style-swatch.png`（已完成插畫的局部拼成），提示詞依批次輪流分配 6 種揮棒、4 種投球瞬間和鏡頭角度（`scripts/gemini_prompts.py`）。
+- 2026-12-03：試畫 Wood、Rafaela：Wood 被畫成白人、球衣偏暗紅、打擊區畫錯邊、記分板有假字 → 退件（改名 `_rejected-01.jpeg`，build_cards 會跳過、不進 git）。Rafaela 通過（裁掉 Gemini 自己加的外框）。提示詞改成：第 2 張圖上傳球員本人照片（使用者自己找；MLB 官方大頭照網址只拿到預設圖）、身高體重寫進提示詞、球衣用鮮豔的隊色、明講站在本壘板哪一側、記分板空白、不要外框；畫風樣本拿掉有記分板的那塊。
+- 2026-12-03：Wood 用新流程重畫（畫風樣本＋球員照片，Gemini App 選 Neon、思考程度高）：膚色、髮型、球衣顏色都對，通過。插畫進度 14 / 50。
+- 2026-12-03：Ben Rice 退件（多了本人沒有的八字鬍、球棒朝鏡頭太突兀、有外框）。八字鬍來自畫風樣本裡 Skenes 的臉 → 樣本改成完全不放臉；拿掉「球棒朝鏡頭」動作；提示詞要求鬍子照照片；洋基改穿白底細條紋主場制服（使用者要求，`TEAM_UNIFORM`）。
+- 2026-12-03：Ben Rice 用無臉樣本＋條紋制服重畫，通過（沒鬍子、無外框、無字）。插畫進度 15 / 50。
+- 2026-12-03：使用者比較後覺得 Antigravity 畫的臉比 Gemini App 像本人 → **之後插畫以 Antigravity 為主，等額度恢復再畫**；Gemini App 流程（`gemini_prompts.py`）保留當備案。Gemini App 已畫的 4 位：`jake-mccarthy`、`ceddanne-rafaela`、`james-wood`、`ben-rice`。這 4 位先留著用（使用者選）；**Antigravity 畫完其餘 46 位後，再重畫這 4 位，取代 Gemini App 的版本**。
+- 2026-12-03：定下 30 隊代表性制服 `data/uniforms.txt`（使用者確認；洛磯、教士的彩色球衣配素白褲）。`art_todo.py` 會附上每位的整套制服。已畫的 Witt、Sánchez、Crow-Armstrong 款式跟表不同 → 保留當其他款式版本，之後請 Antigravity 照表再畫一版 `gemini-02`；Gemini App 畫的灰褲 3 張（Rafaela、Wood、McCarthy）在最後重畫那輪改。
+- 2026-12-03：Antigravity 接續完成 7 位正式無字風格 D 插畫（全部照 `data/uniforms.txt` 制服，`gemini-01.png`）：`brice-turang`、`chris-sale`、`randy-arozarena`、`dylan-cease`、`jesus-luzardo`、`alex-bregman`、`gabriel-moreno`，累計進度 22 / 50；第 23 位 `kevin-mcgonigle` 碰到生圖額度上限（HTTP 429）暫停並已自動排下一次計時器接力。
+- 2026-12-03：新增 `data/player_notes.txt`（個人特色）與 `art/修改清單.md`（Antigravity 額度重置自動開畫時，先修清單上的圖）。第一項：Luzardo 要戴眼鏡（使用者提供）。
+- 2026-12-03：難度問題使用者決定做「球季挑戰」（GAME_DESIGN.md §6.6），已完成：接手一隊的真實賽程、對手派當天真實先發、一輪一輪打、每輪之間可換陣容、不能重打、里程碑與超越真實戰績獎勵。先發改成 5 人輪值（系列賽第 1～3 戰輪流）。同一位球員可以同時在兩隊（使用者決定）。隊伍加成（§6.7）和弱球員（§3.1）等插畫多了、擴充卡池時一起做。
+- 2026-12-03：組隊畫面的 17 格改成直接顯示自己的球員卡（`renderCard` 縮圖，滑鼠移上去放大；使用者要求）。
+- 2026-12-03：重複卡系統「鑽石碎片」完成（GAME_DESIGN.md §4.5，使用者同意）：分解 COMMON 1／RARE 3／LEGEND 10，5 碎片換一包、升級 15／40（卡面不加記號）、30 碎片指定兌換還沒有的球員；隊伍裡的卡和每位球員最後一張不能分解。圖示是冰藍斷裂鑽石＋金色閃光（`js/shard.js`）。
+- 2026-12-03：碎片系統補三項（使用者要求，同一位球員之後會有不同動作的插畫）：收藏鎖 ♥（存在卡片實體的 `fav`，不能分解）、一鍵分解改成「同球員＋同稀有度＋同插畫版本」才算重複、分解確認改成卡片縮圖可取消勾選。
+- 2026-12-03：手機版檢查（模擬 390×844、360×740 觸控，從撕卡包、圖鑑、分解、組隊、挑戰、球季到設定全部走一遍，無錯誤、無橫向捲動）。修正：上方列改不透明並在手機上收成兩行、圖鑑篩選列換行、長視窗的按鈕固定在底部、挑戰地圖分級改上下排、對戰預覽改上下排、比分板與成績表縮窄、卡片詳細改直排、卡包不再貼齊螢幕邊；觸控螢幕不放大球場上的卡（`@media (hover: hover)`）。手機專用的設定集中在 style.css 最後的 `@media (max-width: 700px)`。
+- 2026-12-03：Antigravity 自動接力完成 `art/修改清單.md` 待修改 1 項（`jesus-luzardo` 局部修圖加上眼鏡並拿掉鬍子，原圖備份為 `_old-01.png`）與新球員第 23 位 `kevin-mcgonigle`（`gemini-01.png`，照制服表），累計進度 23 / 50；碰到每日生圖額度上限（HTTP 429，約 23 小時 55 分後重置）暫停，已自動排明天約 18:04 接力。
+- 下一步：額度重置後先檢查 `art/修改清單.md`，再從 `fernando-tatis-jr` 繼續畫無字插畫；之後擴充卡池（§3.1、§6.7）。

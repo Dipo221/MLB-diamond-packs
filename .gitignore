@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+# 本機 GPU 實驗圖（挑過的才搬到 art/）
+art-local/
+data/cache/
+art/**/_rejected-*
+# 遊戲沒用到的舊圖（留在本機，不上傳）
+art/**/hw12-crop.*
+art/**/_old-*

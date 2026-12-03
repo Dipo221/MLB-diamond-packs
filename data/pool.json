@@ -1,0 +1,456 @@
+{
+ "season": 2026,
+ "size": 50,
+ "players": [
+  {
+   "id": 691718,
+   "slug": "pete-crow-armstrong",
+   "name": "Pete Crow-Armstrong",
+   "team": "CHC",
+   "pos": "CF",
+   "war": 10.6,
+   "why": "球隊代表"
+  },
+  {
+   "id": 677951,
+   "slug": "bobby-witt-jr",
+   "name": "Bobby Witt Jr.",
+   "team": "KC",
+   "pos": "SS",
+   "war": 7.0,
+   "why": "球隊代表"
+  },
+  {
+   "id": 670541,
+   "slug": "yordan-alvarez",
+   "name": "Yordan Alvarez",
+   "team": "HOU",
+   "pos": "LF",
+   "war": 6.8,
+   "why": "球隊代表"
+  },
+  {
+   "id": 660271,
+   "slug": "shohei-ohtani",
+   "name": "Shohei Ohtani",
+   "team": "LAD",
+   "pos": "TWP",
+   "war": 6.6,
+   "why": "一定收"
+  },
+  {
+   "id": 694819,
+   "slug": "jacob-misiorowski",
+   "name": "Jacob Misiorowski",
+   "team": "MIL",
+   "pos": "SP",
+   "war": 6.6,
+   "why": "球隊代表"
+  },
+  {
+   "id": 682829,
+   "slug": "elly-de-la-cruz",
+   "name": "Elly De La Cruz",
+   "team": "CIN",
+   "pos": "SS",
+   "war": 6.4,
+   "why": "球隊代表"
+  },
+  {
+   "id": 693645,
+   "slug": "cam-schlittler",
+   "name": "Cam Schlittler",
+   "team": "NYY",
+   "pos": "SP",
+   "war": 6.2,
+   "why": "球隊代表"
+  },
+  {
+   "id": 650911,
+   "slug": "cristopher-sanchez",
+   "name": "Cristopher Sánchez",
+   "team": "PHI",
+   "pos": "SP",
+   "war": 6.2,
+   "why": "球隊代表"
+  },
+  {
+   "id": 672640,
+   "slug": "otto-lopez",
+   "name": "Otto Lopez",
+   "team": "MIA",
+   "pos": "SS",
+   "war": 5.9,
+   "why": "球隊代表"
+  },
+  {
+   "id": 668930,
+   "slug": "brice-turang",
+   "name": "Brice Turang",
+   "team": "MIL",
+   "pos": "2B",
+   "war": 5.9,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 519242,
+   "slug": "chris-sale",
+   "name": "Chris Sale",
+   "team": "ATL",
+   "pos": "SP",
+   "war": 5.8,
+   "why": "球隊代表"
+  },
+  {
+   "id": 668227,
+   "slug": "randy-arozarena",
+   "name": "Randy Arozarena",
+   "team": "SEA",
+   "pos": "LF",
+   "war": 5.5,
+   "why": "球隊代表"
+  },
+  {
+   "id": 656302,
+   "slug": "dylan-cease",
+   "name": "Dylan Cease",
+   "team": "TOR",
+   "pos": "SP",
+   "war": 5.5,
+   "why": "球隊代表"
+  },
+  {
+   "id": 666200,
+   "slug": "jesus-luzardo",
+   "name": "Jesús Luzardo",
+   "team": "PHI",
+   "pos": "SP",
+   "war": 5.5,
+   "why": "SP 保底"
+  },
+  {
+   "id": 608324,
+   "slug": "alex-bregman",
+   "name": "Alex Bregman",
+   "team": "CHC",
+   "pos": "3B",
+   "war": 5.5,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 672515,
+   "slug": "gabriel-moreno",
+   "name": "Gabriel Moreno",
+   "team": "AZ",
+   "pos": "C",
+   "war": 5.4,
+   "why": "球隊代表"
+  },
+  {
+   "id": 805808,
+   "slug": "kevin-mcgonigle",
+   "name": "Kevin McGonigle",
+   "team": "DET",
+   "pos": "SS",
+   "war": 5.4,
+   "why": "球隊代表"
+  },
+  {
+   "id": 665487,
+   "slug": "fernando-tatis-jr",
+   "name": "Fernando Tatis Jr.",
+   "team": "SD",
+   "pos": "RF",
+   "war": 5.4,
+   "why": "球隊代表"
+  },
+  {
+   "id": 678246,
+   "slug": "miguel-vargas",
+   "name": "Miguel Vargas",
+   "team": "CWS",
+   "pos": "3B",
+   "war": 5.3,
+   "why": "球隊代表"
+  },
+  {
+   "id": 691406,
+   "slug": "junior-caminero",
+   "name": "Junior Caminero",
+   "team": "TB",
+   "pos": "3B",
+   "war": 5.3,
+   "why": "球隊代表"
+  },
+  {
+   "id": 669373,
+   "slug": "tarik-skubal",
+   "name": "Tarik Skubal",
+   "team": "LAD",
+   "pos": "SP",
+   "war": 5.2,
+   "why": "SP 保底"
+  },
+  {
+   "id": 624413,
+   "slug": "pete-alonso",
+   "name": "Pete Alonso",
+   "team": "BAL",
+   "pos": "1B",
+   "war": 5.0,
+   "why": "球隊代表"
+  },
+  {
+   "id": 693307,
+   "slug": "dillon-dingler",
+   "name": "Dillon Dingler",
+   "team": "DET",
+   "pos": "C",
+   "war": 5.0,
+   "why": "C 保底"
+  },
+  {
+   "id": 656876,
+   "slug": "drew-rasmussen",
+   "name": "Drew Rasmussen",
+   "team": "TB",
+   "pos": "SP",
+   "war": 5.0,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 672695,
+   "slug": "geraldo-perdomo",
+   "name": "Geraldo Perdomo",
+   "team": "AZ",
+   "pos": "SS",
+   "war": 5.0,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 800048,
+   "slug": "parker-messick",
+   "name": "Parker Messick",
+   "team": "CLE",
+   "pos": "SP",
+   "war": 4.9,
+   "why": "球隊代表"
+  },
+  {
+   "id": 672282,
+   "slug": "reid-detmers",
+   "name": "Reid Detmers",
+   "team": "LAA",
+   "pos": "SP",
+   "war": 4.9,
+   "why": "球隊代表"
+  },
+  {
+   "id": 664040,
+   "slug": "brandon-lowe",
+   "name": "Brandon Lowe",
+   "team": "PIT",
+   "pos": "2B",
+   "war": 4.9,
+   "why": "球隊代表"
+  },
+  {
+   "id": 808967,
+   "slug": "yoshinobu-yamamoto",
+   "name": "Yoshinobu Yamamoto",
+   "team": "LAD",
+   "pos": "SP",
+   "war": 4.7,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 802139,
+   "slug": "jj-wetherholt",
+   "name": "JJ Wetherholt",
+   "team": "STL",
+   "pos": "2B",
+   "war": 4.6,
+   "why": "球隊代表"
+  },
+  {
+   "id": 694192,
+   "slug": "jackson-chourio",
+   "name": "Jackson Chourio",
+   "team": "MIL",
+   "pos": "LF",
+   "war": 4.6,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 681624,
+   "slug": "andy-pages",
+   "name": "Andy Pages",
+   "team": "LAD",
+   "pos": "CF",
+   "war": 4.5,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 805367,
+   "slug": "chase-meidroth",
+   "name": "Chase Meidroth",
+   "team": "CWS",
+   "pos": "2B",
+   "war": 4.5,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 671739,
+   "slug": "michael-harris-ii",
+   "name": "Michael Harris II",
+   "team": "ATL",
+   "pos": "CF",
+   "war": 4.5,
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 677649,
+   "slug": "ezequiel-duran",
+   "name": "Ezequiel Duran",
+   "team": "TEX",
+   "pos": "3B",
+   "war": 4.4,
+   "why": "球隊代表"
+  },
+  {
+   "id": 701807,
+   "slug": "carson-benge",
+   "name": "Carson Benge",
+   "team": "NYM",
+   "pos": "RF",
+   "war": 4.3,
+   "why": "球隊代表"
+  },
+  {
+   "id": 694973,
+   "slug": "paul-skenes",
+   "name": "Paul Skenes",
+   "team": "PIT",
+   "pos": "SP",
+   "war": 4.2,
+   "why": "一定收"
+  },
+  {
+   "id": 700250,
+   "slug": "ben-rice",
+   "name": "Ben Rice",
+   "team": "NYY",
+   "pos": "1B",
+   "war": 4.2,
+   "why": "1B 保底"
+  },
+  {
+   "id": 678882,
+   "slug": "ceddanne-rafaela",
+   "name": "Ceddanne Rafaela",
+   "team": "BOS",
+   "pos": "CF",
+   "war": 4.1,
+   "why": "球隊代表"
+  },
+  {
+   "id": 695578,
+   "slug": "james-wood",
+   "name": "James Wood",
+   "team": "WSH",
+   "pos": "RF",
+   "war": 4.0,
+   "why": "球隊代表"
+  },
+  {
+   "id": 695600,
+   "slug": "carter-jensen",
+   "name": "Carter Jensen",
+   "team": "KC",
+   "pos": "C",
+   "war": 3.7,
+   "why": "C 保底"
+  },
+  {
+   "id": 695243,
+   "slug": "mason-miller",
+   "name": "Mason Miller",
+   "team": "SD",
+   "pos": "RP",
+   "war": 3.7,
+   "why": "RP 保底"
+  },
+  {
+   "id": 646240,
+   "slug": "rafael-devers",
+   "name": "Rafael Devers",
+   "team": "SF",
+   "pos": "1B",
+   "war": 3.5,
+   "why": "球隊代表"
+  },
+  {
+   "id": 686973,
+   "slug": "louis-varland",
+   "name": "Louis Varland",
+   "team": "TOR",
+   "pos": "RP",
+   "war": 3.1,
+   "why": "RP 保底"
+  },
+  {
+   "id": 807712,
+   "slug": "luke-keaschall",
+   "name": "Luke Keaschall",
+   "team": "MIN",
+   "pos": "2B",
+   "war": 3.0,
+   "why": "球隊代表"
+  },
+  {
+   "id": 661395,
+   "slug": "jhoan-duran",
+   "name": "Jhoan Duran",
+   "team": "PHI",
+   "pos": "RP",
+   "war": 2.9,
+   "why": "RP 保底"
+  },
+  {
+   "id": 703607,
+   "slug": "henry-bolte",
+   "name": "Henry Bolte",
+   "team": "ATH",
+   "pos": "CF",
+   "war": 2.8,
+   "why": "球隊代表"
+  },
+  {
+   "id": 670970,
+   "slug": "adrian-morejon",
+   "name": "Adrian Morejon",
+   "team": "SD",
+   "pos": "RP",
+   "war": 2.8,
+   "why": "RP 保底"
+  },
+  {
+   "id": 664983,
+   "slug": "jake-mccarthy",
+   "name": "Jake McCarthy",
+   "team": "COL",
+   "pos": "LF",
+   "war": 2.7,
+   "why": "球隊代表"
+  },
+  {
+   "id": 592450,
+   "slug": "aaron-judge",
+   "name": "Aaron Judge",
+   "team": "NYY",
+   "pos": "RF",
+   "war": 2.0,
+   "why": "一定收"
+  }
+ ]
+}

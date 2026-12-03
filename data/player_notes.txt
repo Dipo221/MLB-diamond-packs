@@ -1,0 +1,4 @@
+# 球員的個人外型特色（使用者提供、確認過），畫圖時一定要畫出來。手動維護。
+# 格式：slug<TAB>特色（英文，直接放進生圖提示詞）
+# 只寫使用者確認過的特色，不要自己猜。
+jesus-luzardo	wears eyeglasses during games (his signature look) and is clean-shaven: always draw him wearing glasses, with NO beard and NO mustache

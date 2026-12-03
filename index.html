@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLB Diamond Packs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="gem">◆</span> DIAMOND PACKS <small>2026</small></div>
+  <nav>
+    <button data-view="packs" class="active">開卡包</button>
+    <button data-view="dex">圖鑑</button>
+    <button data-view="battle">對戰</button>
+    <button data-view="settings">設定</button>
+  </nav>
+  <div class="counters">
+    <span>卡包 <b id="packCount">0</b></span>
+    <span class="shard-c" title="鑽石碎片"><i class="ico-shard" data-size="20"></i>碎片 <b id="shardCount">0</b></span>
+    <span>收集 <b id="dexCount">0</b>/<b id="dexTotal">0</b></span>
+  </div>
+</header>
+
+<main>
+  <section id="view-packs" class="view active">
+    <div class="shelf">
+      <div class="pack idle" id="shelfPack">
+        <div class="strip"></div>
+        <div class="pack-body">
+          <div class="pack-emblem">◆</div>
+          <div class="pack-title">DIAMOND<br>PACKS</div>
+          <div class="pack-sub">2026 SEASON · 1 PLAYER CARD</div>
+        </div>
+      </div>
+      <div class="shelf-side">
+        <p class="pack-left">你有 <b id="packCount2">0</b> 包</p>
+        <button class="btn big" id="openOne">開 1 包</button>
+        <button class="btn" id="openAll">連開全部</button>
+        <button class="btn ghost" id="daily">領取每日卡包</button>
+        <p class="hint" id="dailyHint"></p>
+        <div class="shard-box">
+          <div class="shard-head"><i class="ico-shard" data-size="30"></i>鑽石碎片 <b id="shardCount2">0</b></div>
+          <button class="btn ghost" id="shardPack">用 5 碎片換 1 包</button>
+          <button class="btn ghost" id="shardCraft">指定兌換還沒有的球員（30 碎片）</button>
+          <p class="hint" id="shardHint">重複的卡可以在圖鑑分解成碎片。</p>
+        </div>
+        <table class="odds">
+          <tr><td><span class="dot common"></span>COMMON</td><td>70%</td></tr>
+          <tr><td><span class="dot rare"></span>★ RARE</td><td>25%</td></tr>
+          <tr><td><span class="dot legend"></span>★★★ LEGEND</td><td>5%</td></tr>
+        </table>
+        <p class="hint">卡池 <b id="poolSize"></b> 位 2026 球員，每包一張，平均抽出。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-dex" class="view">
+    <div class="dex-head">
+      <div class="progress"><div class="bar" id="dexBar"></div></div>
+      <div class="dex-stats" id="dexStats"></div>
+      <div class="filters">
+        <select id="dexFilter">
+          <option value="all">全部</option>
+          <option value="owned">已收集</option>
+          <option value="missing">未收集</option>
+        </select>
+        <select id="dexSort">
+          <option value="team">依球隊</option>
+          <option value="pos">依守位</option>
+          <option value="war">依 WAR</option>
+          <option value="recent">最近抽到</option>
+        </select>
+        <button class="btn ghost small" id="dexDupes"><i class="ico-shard" data-size="18"></i>一鍵分解重複卡</button>
+      </div>
+    </div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+
+  <section id="view-battle" class="view"></section>
+
+  <section id="view-settings" class="view">
+    <div class="soon">
+      <h2>開包動畫預覽</h2>
+      <p>不扣卡包、不存進收藏，用來看各種稀有度的動畫。</p>
+      <p><button class="btn ghost" data-demo="COMMON">COMMON</button>
+         <button class="btn ghost" data-demo="RARE">★ RARE</button>
+         <button class="btn ghost" data-demo="LEGEND">★★★ LEGEND</button>
+         <button class="btn ghost" data-demo="MIX">連開 10 包（隨機）</button></p>
+      <p><label><input type="checkbox" id="soundToggle"> 音效（撕卡包、翻牌）</label></p>
+    </div>
+    <div class="soon">
+      <h2>存檔</h2>
+      <p>存檔放在這個瀏覽器的 localStorage，清除瀏覽器資料就會不見，建議偶爾匯出備份。</p>
+      <p><button class="btn" id="exportSave">匯出存檔</button>
+         <label class="btn ghost">匯入存檔<input type="file" id="importSave" accept=".json" hidden></label></p>
+      <p><button class="btn danger" id="resetSave">重新開始（刪除收藏）</button></p>
+      <p class="hint" id="dataInfo"></p>
+    </div>
+  </section>
+</main>
+
+<!-- 開包動畫 -->
+<div id="opening" class="overlay hidden">
+  <canvas id="fx"></canvas>
+  <div class="rays"></div>
+  <div class="stage" id="stage"></div>
+  <div class="open-ui" id="openUi"></div>
+</div>
+
+<!-- 卡片詳細 -->
+<div id="detail" class="overlay hidden">
+  <div class="detail-wrap">
+    <div class="detail-card" id="detailCard"></div>
+    <div class="detail-side" id="detailSide"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# 每隊的「代表性制服」（使用者 2026-12-03 確認）。手動維護，改這裡就好。
+# 格式：隊伍縮寫<TAB>球衣<TAB>球褲<TAB>襪子（英文，直接放進生圖提示詞）
+# 原則：主場有條紋的球隊用條紋主場；其他用最有代表性的彩色球衣（光看顏色就認得出是哪隊）。
+#       球褲跟主場同一套：條紋主場配同款條紋褲；米白主場（SF、MIL）配米白褲；其他配素白褲、滾邊用隊色。
+#       彩色球衣不配灰褲（灰褲是客場，配起來很怪）。
+# 一律不畫隊徽、隊名字樣、帽子字母；背號由提示詞另外加。
+# 第一版插畫（gemini-01）穿這套；之後的版本（gemini-02…）可以換別款（GAME_DESIGN §8）。
+NYY	white home jersey with thin navy pinstripes, NO number or lettering on the front (number on the back only)	white pants with thin navy pinstripes	navy socks
+BOS	red jersey with navy trim	plain white pants with navy piping	navy socks
+TOR	royal blue jersey with white and red trim	plain white pants with royal blue piping	royal blue socks
+BAL	orange jersey with black trim	plain white pants with orange and black piping	black socks
+TB	navy jersey with light blue trim	plain white pants with navy piping	navy socks
+CWS	white home jersey with thin black pinstripes	white pants with thin black pinstripes	black socks
+CLE	navy jersey with red trim	plain white pants with navy and red piping	navy socks
+DET	white home jersey with navy trim	plain white pants with navy piping	navy socks
+KC	powder blue jersey with royal blue trim	plain white pants with royal blue piping	royal blue socks
+MIN	navy jersey with red trim	plain white pants with navy piping	navy socks
+HOU	orange jersey with navy trim	plain white pants with navy and orange piping	navy socks
+SEA	teal (Northwest green) jersey with navy trim	plain white pants with navy piping	navy socks
+TEX	royal blue jersey with red trim	plain white pants with royal blue piping	royal blue socks
+ATH	kelly green jersey with gold trim	plain white pants with green piping	green socks
+LAA	red jersey with navy trim	plain white pants with red piping	red socks
+ATL	red jersey with navy trim	plain white pants with navy piping	navy socks
+MIA	bright Miami blue jersey with black trim	plain white pants with black piping	black socks
+NYM	white home jersey with thin royal blue pinstripes and orange trim	white pants with thin royal blue pinstripes	royal blue socks
+PHI	white home jersey with thin red pinstripes	white pants with thin red pinstripes	red socks
+WSH	red jersey with navy trim	plain white pants with red piping	navy socks
+CHC	white home jersey with thin royal blue pinstripes	white pants with thin royal blue pinstripes	royal blue socks
+CIN	red jersey with black and white trim	plain white pants with red piping	red socks
+MIL	cream home jersey with navy and gold trim	cream pants with navy piping	navy socks
+PIT	black jersey with gold trim	plain white pants with black and gold piping	black socks
+STL	white home jersey with red trim	plain white pants with red piping	red socks
+LAD	white home jersey with Dodger blue trim and a red number on the front	plain white pants with Dodger blue piping	Dodger blue socks
+SD	brown jersey with gold trim	plain white pants with brown piping	brown socks
+SF	orange jersey with black trim	cream pants with black and orange piping	black socks
+AZ	Sedona red (brick red) jersey with black trim	plain white pants with red piping	black socks
+COL	purple jersey with black and silver trim	plain white pants with purple piping	black socks

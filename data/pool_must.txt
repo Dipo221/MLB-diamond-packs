@@ -1,0 +1,4 @@
+# 一定要收進卡池的球員（英文全名，一行一位）
+Aaron Judge
+Paul Skenes
+Shohei Ohtani
