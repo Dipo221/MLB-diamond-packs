@@ -211,33 +211,50 @@ function autoOrder() {
   });
 }
 
-// ── 選球員 ──
+// ── 選球員（卡片格子：同球員＋同稀有度＋同插畫只顯示一張，標 ×N）──
 function openPicker(slot) {
   const owned = ownedPlayers();
-  const list = [...owned.entries()].map(([pid, insts]) => ({ card: byId.get(pid), insts }))
-    .filter((p) => p.card && canPlay(p.card, slot))
-    .sort((a, b) => b.card.war - a.card.war);
   const cur = S.team.slots[slot];
+  const inTeam = new Set(Object.values(S.team.slots).filter((v) => v != null));
+  const tiles = [];
+  for (const [pid, insts] of owned) {
+    const card = byId.get(pid);
+    if (!card || !canPlay(card, slot)) continue;
+    const groups = new Map();
+    for (const i of insts) {
+      const k = `${i.rarity}|${i.art ?? "none"}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(i);
+    }
+    for (const list of groups.values()) {
+      // 代表卡：已經在這格的 → 在隊伍其他格的 → 收藏的 → 編號最小
+      const pick = list.find((i) => i.serial === cur) || list.find((i) => inTeam.has(i.serial)) || list.find((i) => i.fav) || list[0];
+      tiles.push({ card, inst: pick, n: list.length });
+    }
+  }
+  tiles.sort((a, b) => b.card.war - a.card.war || a.card.id - b.card.id || RANK[b.inst.rarity] - RANK[a.inst.rarity]);
+  const ver = (card, i) => (card.art.length > 1 && i.art ? ` · 版本 ${card.art.indexOf(i.art) + 1}` : "");
   const m = modal(`<h3>選擇 ${SLOT_LABEL[slot] || slot}</h3>
-    ${list.length ? "" : '<p class="hint">還沒有可以放這個位置的球員，多開幾包吧！</p>'}
-    <ul class="pick">${list.map(({ card, insts }) => {
+    ${tiles.length ? '<p class="hint">點卡片放進這一格；依 WAR 由高到低排。</p>' : '<p class="hint">還沒有可以放這個位置的球員，多開幾包吧！</p>'}
+    <div class="pk-grid">${tiles.map(({ card, inst: i, n }) => {
       const where = conflict(card, slot);
-      return `<li data-pid="${card.id}"><div><b>${card.name}</b> <span class="hint">${card.team} · ${card.pos} · ${statLine(card)}</span>
-        ${where ? `<div class="hint">目前在 ${SLOT_LABEL[where] || where}，選了會移過來</div>` : ""}</div>
-        <div class="copies-mini">${insts.map((i) => `<button class="r ${i.rarity} ${i.serial === cur ? "sel" : ""}" data-serial="${i.serial}"
-          title="No.${i.serial}">${i.rarity === "COMMON" ? "C" : STAR[i.rarity]}</button>`).join("")}</div></li>`;
-    }).join("")}</ul>
-    <div class="row"><button class="btn ghost" id="pkClear">清空（電腦補）</button><button class="btn ghost" id="pkClose">取消</button></div>`);
-  const place = (serial) => {
-    const i = inst(serial), card = byId.get(i.pid);
+      const isCur = i.serial === cur;
+      return `<button class="pk-tile ${i.rarity} ${isCur ? "sel" : ""}" data-serial="${i.serial}">
+        ${isCur ? '<i class="pk-flag">目前</i>' : where ? `<i class="pk-flag move">在${SLOT_LABEL[where] || where}</i>` : ""}
+        ${n > 1 ? `<i class="pk-n">×${n}</i>` : ""}
+        <canvas data-serial="${i.serial}" width="180" height="252"></canvas>
+        <b>${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${shortName(card.name)}</b>
+        <small>${card.team} · ${card.pos}${ver(card, i)}</small>
+        <small class="st">${statLine(card)}</small></button>`;
+    }).join("")}</div>
+    <div class="row sticky-act"><button class="btn ghost" id="pkClear">清空（電腦補）</button><button class="btn ghost" id="pkClose">取消</button></div>`);
+  paintCards(m.el);
+  m.el.querySelectorAll(".pk-tile").forEach((b) => b.addEventListener("click", () => {
+    const serial = +b.dataset.serial, i = inst(serial), card = byId.get(i.pid);
     const where = conflict(card, slot);
     if (where) S.team.slots[where] = null;
     S.team.slots[slot] = serial;
     save(S); m.close(); renderBattle();
-  };
-  m.el.querySelectorAll(".pick li").forEach((li) => li.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-serial]");
-    place(b ? +b.dataset.serial : owned.get(+li.dataset.pid)[0].serial);
   }));
   $("#pkClear", m.el).addEventListener("click", () => { S.team.slots[slot] = null; save(S); m.close(); renderBattle(); });
   $("#pkClose", m.el).addEventListener("click", () => m.close());
