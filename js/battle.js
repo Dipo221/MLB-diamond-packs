@@ -217,9 +217,11 @@ function openPicker(slot) {
   const cur = S.team.slots[slot];
   const inTeam = new Set(Object.values(S.team.slots).filter((v) => v != null));
   const tiles = [];
+  let hidden = 0;  // 已經排在其他格的球員不列出（二刀流的 DH／守備＋先發不算衝突，照樣列出）
   for (const [pid, insts] of owned) {
     const card = byId.get(pid);
     if (!card || !canPlay(card, slot)) continue;
+    if (conflict(card, slot)) { hidden++; continue; }
     const groups = new Map();
     for (const i of insts) {
       const k = `${i.rarity}|${i.art ?? "none"}`;
@@ -244,7 +246,7 @@ function openPicker(slot) {
           `<div class="pk-card ${i.rarity}" data-k="${k}"><canvas width="450" height="630"></canvas></div>`).join("")}</div>
         <button class="pk-nav" id="pkNext" aria-label="下一張">▶</button></div>
       <div class="pk-info" id="pkInfo"></div>
-      <p class="hint pk-tip">左右滑動換下一張</p>
+      <p class="hint pk-tip">左右滑動換下一張${hidden ? `<span class="pk-hidden"> · 已排在其他格的 ${hidden} 位不列出</span>` : ""}</p>
       <div class="pk-grid hidden" id="pkGrid">${tiles.map(({ card, inst: i, n }, k) => {
         const isCur = i.serial === cur;
         return `<button class="pk-tile ${i.rarity} ${isCur ? "sel" : ""}" data-k="${k}">
@@ -253,7 +255,7 @@ function openPicker(slot) {
           <b>${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${shortName(card.name)}</b>
           <small>${card.team} · ${card.pos}</small></button>`;
       }).join("")}</div>`
-    : '<p class="hint">還沒有可以放這個位置的球員，多開幾包吧！</p>'}
+    : `<p class="hint">${hidden ? "可以放這個位置的球員都已經排在其他格了；要換位置，先把他從原本的格子清空。" : "還沒有可以放這個位置的球員，多開幾包吧！"}</p>`}
     <div class="row sticky-act">${N ? '<button class="btn" id="pkOk">選這張</button>' : ""}
       <button class="btn ghost" id="pkClear">清空（電腦補）</button><button class="btn ghost" id="pkClose">取消</button></div>`);
   m.el.querySelector(".modal-box").classList.add("pk-box");
@@ -287,12 +289,12 @@ function openPicker(slot) {
     });
     for (let k = idx - 1; k <= idx + 3; k++) paintBig(k);
     const { card, inst: i, n } = tiles[idx];
-    const where = conflict(card, slot), isCur = i.serial === cur;
+    const isCur = i.serial === cur;
     $("#pkIdx", m.el).textContent = `${idx + 1} / ${N}`;
     $("#pkInfo", m.el).innerHTML = `<div class="pk-name ${i.rarity}">${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${card.name}</div>
       <div class="pk-sub">${card.team} · ${card.pos}${ver(card, i)}${n > 1 ? ` · 有 ${n} 張` : ""}</div>
       <div class="pk-st">${statLine(card)}</div>
-      ${isCur ? '<div class="pk-note cur">目前就在這一格</div>' : where ? `<div class="pk-note">目前在 ${SLOT_LABEL[where] || where}，選了會移過來</div>` : ""}`;
+      ${isCur ? '<div class="pk-note cur">目前就在這一格</div>' : ""}`;
     const ok = $("#pkOk", m.el);
     ok.disabled = isCur;
     ok.textContent = isCur ? "目前就是這張" : "選這張";
