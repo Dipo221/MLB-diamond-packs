@@ -24,6 +24,13 @@ export async function fontsReady() {
   ]);
 }
 
+// 二刀流的投手面：role "P" 而且有投手版時，換成投手的季別、數據和插畫（還沒有投手插畫就沿用打者的）
+export function asRole(card, role) {
+  if (role !== "P" || !card.pitch) return card;
+  const { line, stats, art } = card.pitch;
+  return { ...card, line, stats, art: art.length ? art : card.art };
+}
+
 // 每張卡實體決定要用哪張插畫：已鎖定的用鎖定的；還沒有正式插畫時，依 artSeed 從現有的（可能是暫用）挑
 export function artFor(card, inst) {
   if (inst.art && card.art.includes(inst.art)) return inst.art;
@@ -237,7 +244,8 @@ function foilArt(ctx, rarity, inst, x, y, w, h) {
 const RARITY_MARK = { COMMON: "COMMON", RARE: "★ RARE", LEGEND: "★★★ LEGEND" };
 
 // 畫一張卡，回傳 canvas。scale 用來畫縮圖（圖鑑）。
-export async function renderCard(card, inst, scale = 1, target = null) {
+export async function renderCard(card, inst, scale = 1, target = null, role = "B") {
+  card = asRole(card, role);
   const c = target || document.createElement("canvas");
   c.width = Math.round(W * scale);
   c.height = Math.round(H * scale);

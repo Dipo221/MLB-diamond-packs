@@ -187,13 +187,14 @@ async function renderDex() {
 // ── 卡片詳細 ──
 function openDetail(card, insts, sel) {
   const box = $("#detailCard"), side = $("#detailSide");
+  let role = "B";  // 二刀流目前看的是打者還是投手面，換別張複本時保持
   const draw = (inst) => {
     box.innerHTML = "";
-    const { el } = makeCard3d(card, inst, { flipped: true });
+    const { el } = makeCard3d(card, inst, { flipped: true, role, toggle: true, onRole: (r) => { role = r; } });
     el.classList.add("live");
     box.append(el);
     side.querySelectorAll("li").forEach((li) => li.classList.toggle("sel", +li.dataset.serial === inst.serial));
-    side.querySelector("#dlBtn").onclick = () => downloadCard(card, inst);
+    side.querySelector("#dlBtn").onclick = () => downloadCard(card, inst, role);
     copyActions(card, inst);
   };
   const sorted = insts.slice().sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.serial - b.serial);

@@ -148,6 +148,14 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 4%/2.9%; overflow: hidden; }
 .face.front { transform: rotateY(180deg); }
 .face canvas { width: 100%; height: 100%; display: block; }
+/* 二刀流卡片上的「看投手／看打者」：放在插圖左上角（天空），翻開後才出現 */
+.role-btn { position: absolute; top: 12.5%; left: 8.5%; z-index: 3; transform: translateZ(2px);
+  width: max(18px, calc(var(--card-h) * .05)); aspect-ratio: 1; padding: 0; display: grid; place-items: center;
+  font: 700 max(11px, calc(var(--card-h) * .028)) sans-serif; line-height: 1;
+  border-radius: 50%; border: 2px solid #1d1a16; background: rgba(255,248,232,.92);
+  color: #1d1a16; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.role-btn:hover { background: #fff; }
+.card3d:not(.flipped) .role-btn { display: none; }
 .face.back {
   background:
     radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(0,0,0,.25) 60%),

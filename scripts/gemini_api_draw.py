@@ -2,6 +2,7 @@
 
 用法（要用裝了 google-genai 的 venv）：
   ~/.venvs/gemini/bin/python scripts/gemini_api_draw.py <slug> [--model pro|2.1|2|lite] [--pose N] [--out 路徑] [--max N]
+  二刀流投手版：... <slug> --pitcher --pose N
   局部修改：... <slug> --edit "Change ONLY ..."  [--src art/<slug>/gemini-01.png]
             （輸出預設 art/<slug>/_api-edit.png，給使用者看過新舊對照、同意了才換掉 gemini-01，原圖備份成 _old-NN）
 
@@ -67,12 +68,15 @@ def main():
     ap.add_argument("--edit", help="局部修改的指示（英文）；有給就改 --src 那張圖，不重畫")
     ap.add_argument("--src", help="要修改的原圖，預設 art/<slug>/gemini-01.png")
     ap.add_argument("--no-photo", action="store_true", help="就算有本人照片也不用（比較用）")
+    ap.add_argument("--pitcher", action="store_true", help="二刀流畫投手版（--pose 用投手動作編號）")
     args = ap.parse_args()
     if args.n > args.max:
         sys.exit(f"要畫 {args.n} 張超過上限 --max {args.max}，不畫。")
 
     cards = json.loads((ROOT / "data" / "cards.json").read_text(encoding="utf-8"))["cards"]
     c = {x["slug"]: x for x in cards}[args.slug]
+    if args.pitcher:  # 二刀流當投手畫：提示詞照投手寫
+        c = dict(c, pos="SP")
     gp.make_swatch()
     photo = None if args.no_photo else find_photo(args.slug)
     if args.edit:
@@ -121,7 +125,7 @@ def main():
             print(f"沒有拿到圖（{reason}）")
             continue
         suffix = f"-{i + 1}" if args.n > 1 else ""
-        default = f"_api-edit{suffix}.png" if args.edit else f"_api-{args.model}-pose{args.pose}{suffix}.png"
+        default = f"_api-edit{suffix}.png" if args.edit else f"_api-{args.model}-{'pit-' if args.pitcher else ''}pose{args.pose}{suffix}.png"
         out = Path(args.out) if args.out else ROOT / "art" / args.slug / default
         if args.n > 1 and args.out:
             out = out.with_name(out.stem + suffix + out.suffix)

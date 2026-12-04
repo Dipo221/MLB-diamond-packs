@@ -2,7 +2,7 @@
 import { buildSide, opponentSpec, playGame, estimate } from "./sim.js";
 import { save, seriesReward, HITTER_SLOTS, SP_SLOTS, TIER_REWARD, BATTLE_DAILY_CAP, today } from "./store.js";
 import { renderSeason } from "./season.js";
-import { renderCard } from "./card.js";
+import { renderCard, asRole } from "./card.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -76,8 +76,10 @@ function ownedPlayers() {
   for (const list of m.values()) list.sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.serial - b.serial);
   return m;
 }
-function statLine(card) {
-  return card.stats.map(([k, v]) => `${k} ${v}`).slice(0, 3).join(" · ");
+// 投手格（先發、牛棚）裡的二刀流顯示投手面
+const roleOf = (slot) => (slot && (SP_SLOTS.includes(slot) || slot.startsWith("RP")) ? "P" : "B");
+function statLine(card, role = "B") {
+  return asRole(card, role).stats.map(([k, v]) => `${k} ${v}`).slice(0, 3).join(" · ");
 }
 
 // gameNo：第幾場（從 0 算），決定由輪值第幾號先發
@@ -118,18 +120,19 @@ function chip(slot) {
   const label = SLOT_LABEL[slot] || slot;
   if (!e) return `<div class="pcard empty" data-slot="${slot}"><b class="tag">${label}</b><div class="ph">電腦補</div></div>`;
   const { card, inst: i } = e;
-  return `<div class="pcard ${i.rarity}" data-slot="${slot}" title="${card.name} · ${statLine(card)}">
+  return `<div class="pcard ${i.rarity}" data-slot="${slot}" title="${card.name} · ${statLine(card, roleOf(slot))}">
     <b class="tag">${label}</b><canvas data-serial="${i.serial}" width="180" height="252"></canvas>
     <span class="nm">${shortName(card.name)}</span></div>`;
 }
 const thumbs = new Map();
-function paintCards(el) {
+function paintCards(el, role = null) {
   el.querySelectorAll("canvas[data-serial]").forEach((cv) => {
     const i = inst(+cv.dataset.serial);
     const card = i && byId.get(i.pid);
     if (!card) return;
-    const key = `${i.serial}|${i.art}|${i.rarity}`;
-    if (!thumbs.has(key)) thumbs.set(key, renderCard(card, i, 0.24));
+    const r = role ?? roleOf(cv.closest("[data-slot]")?.dataset.slot);
+    const key = `${i.serial}|${i.art}|${i.rarity}|${r}`;
+    if (!thumbs.has(key)) thumbs.set(key, renderCard(card, i, 0.24, null, r));
     thumbs.get(key).then((src) => cv.getContext("2d").drawImage(src, 0, 0, cv.width, cv.height));
   });
 }
@@ -277,8 +280,8 @@ function openPicker(slot) {
     if (k < 0 || k >= N || painted.has(k)) return;
     painted.add(k);
     const { card, inst: i } = tiles[k];
-    const key = `${i.serial}|${i.art}|${i.rarity}`;
-    if (!bigThumbs.has(key)) bigThumbs.set(key, renderCard(card, i, 0.6));
+    const key = `${i.serial}|${i.art}|${i.rarity}|${roleOf(slot)}`;
+    if (!bigThumbs.has(key)) bigThumbs.set(key, renderCard(card, i, 0.6, null, roleOf(slot)));
     bigThumbs.get(key).then((src) => els[k].querySelector("canvas").getContext("2d").drawImage(src, 0, 0, 450, 630));
   };
   const layout = () => {
@@ -293,7 +296,7 @@ function openPicker(slot) {
     $("#pkIdx", m.el).textContent = `${idx + 1} / ${N}`;
     $("#pkInfo", m.el).innerHTML = `<div class="pk-name ${i.rarity}">${STAR[i.rarity]}${STAR[i.rarity] ? " " : ""}${card.name}</div>
       <div class="pk-sub">${card.team} · ${card.pos}${ver(card, i)}${n > 1 ? ` · 有 ${n} 張` : ""}</div>
-      <div class="pk-st">${statLine(card)}</div>
+      <div class="pk-st">${statLine(card, roleOf(slot))}</div>
       ${isCur ? '<div class="pk-note cur">目前就在這一格</div>' : ""}`;
     const ok = $("#pkOk", m.el);
     ok.disabled = isCur;
@@ -323,7 +326,7 @@ function openPicker(slot) {
     m.el.querySelector(".pk-tip").classList.toggle("hidden", on);
     $("#pkAll", m.el).textContent = on ? "疊卡" : "全部";
     $("#pkIdx", m.el).classList.toggle("hidden", on);
-    if (on && !gridPainted) { gridPainted = true; paintCards($("#pkGrid", m.el)); }
+    if (on && !gridPainted) { gridPainted = true; paintCards($("#pkGrid", m.el), roleOf(slot)); }
   };
   $("#pkAll", m.el).addEventListener("click", () => showGrid($("#pkGrid", m.el).classList.contains("hidden")));
   m.el.querySelectorAll(".pk-tile").forEach((b) => b.addEventListener("click", () => {

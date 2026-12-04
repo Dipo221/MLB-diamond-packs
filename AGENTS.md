@@ -88,7 +88,7 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
    - 制服**照 `art_todo.py` 列出的「制服」畫**（來自 `data/uniforms.txt`，不要自己換款式）＋背號；彩色球衣配白褲（或米白、條紋褲），**不要配灰褲**。
    - **不畫隊徽、隊名字樣、帽子上的字母、聯盟商標**。
    - 第一版（`gemini-01`）穿代表性制服；使用者要多畫版本（`gemini-02`…）時才換其他款式。
-   - 動作：打者揮棒（依左右打）、投手跨步出手（依左右投）；二刀流可以打擊或投球。
+   - 動作：打者揮棒（依左右打）、投手跨步出手（依左右投）。二刀流的 `gemini-01` 畫打擊；投手版另外存成 `pitch-01.png`（`build_cards.py` 放進卡片的投手面，不算收藏版本）。
    - **打者不要畫從背後（捕手方向）看的揮完棒**：這個角度兩手縮在下巴旁，6 位右打都被畫成左右手顛倒。用正面斜角或側面，讓臉和握棒看得清楚；右打是右手在上（靠球棒粗端）、左手在下，左打相反。畫完檢查哪隻手在上。
    - 左投（或左打）可以先畫右手版本再水平鏡像以節省額度（使用者同意）。鏡像後要檢查：畫面裡看得到的背號數字不能變成反字；有看得到的數字就不要用鏡像。
    - 構圖：**橫式約 6:5**，人物在中間偏下，頭頂留一點天空（右上角會蓋背號、下緣會蓋名字橫幅）。
@@ -150,4 +150,5 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-04：Antigravity 23:07 自動接力，採單次生圖不自行重試＋有臉部參考照（`art/_reference/photos/`）就一併附上的流程，一輪 13 戰 13 勝完成 13 位正式無字風格 D 插畫（全數照 `data/uniforms.txt` 制服，`gemini-01.png`）：`reid-detmers`（附照）、`brandon-lowe`（附照）、`yoshinobu-yamamoto`、`jj-wetherholt`（附照）、`jackson-chourio`、`andy-pages`、`chase-meidroth`、`michael-harris-ii`、`ezequiel-duran`、`carson-benge`（附照）、`carter-jensen`、`mason-miller`（附照）、`rafael-devers`，累計進度 45 / 50（只差最後 5 位！）；第 46 位 `louis-varland` 碰到 5 小時額度上限（HTTP 429，約 4 小時 38 分後重置）暫停，已自動排明天凌晨約 04:07 接力。
 - 2026-12-05：Claude 用 Gemini API（2.1，附自動抓的本人照片）重畫 Gemini App 灰褲版的 `james-wood`、`ben-rice`，各畫擊球瞬間與全壘打甩棒兩張，使用者選甩棒那張（臉清楚、全身入鏡，也不會左右打畫反），已換上 `gemini-01.png`（原圖備份 `_old-01.jpeg`）。Rice 那張四周有米色外框，已裁掉。API 累計約 0.74 美元。
 - 2026-12-05：使用者發現「揮完棒的背影（從捕手方向看）」那個動作畫的 6 位右打（`andy-pages`、`ezequiel-duran`、`elly-de-la-cruz`、`randy-arozarena`、`alex-bregman`、`pete-alonso`）都畫成左右手顛倒（揮完棒右手在下）→ `gemini_prompts.py` 把這個動作換成「揮完棒收尾（側面）」，並寫明哪隻手在上。6 位用 Gemini API（2.1，附本人照片；Pages、Bregman、Duran 的照片是使用者找的）各畫擊中瞬間與甩棒兩張，使用者選定後換上 `gemini-01.png`（原圖備份 `_old-01`，Alonso 是 `_old-02`）；Bregman 頭盔畫成紫色，用局部修改改成寶藍色。API 累計約 1.18 美元。
+- 2026-12-05：二刀流卡加投手面（使用者要求：大谷排投手時卡面還是打者很怪）。`build_cards.py` 把 TWP 的卡面數據改成打者四格，投手季別、數據和 `pitch-*` 插畫放在 `pitch`；`card.js` 的 `renderCard(..., role)`／`asRole`，投手格（先發、牛棚）自動顯示投手面；圖鑑、開卡包翻開後插畫左上角有 ⇄ 可以切換（使用者要求只放圖示、小一點），下載照當下那一面。大谷投手圖用 Gemini API（`gemini_api_draw.py --pitcher`）畫 2 張，使用者選跨步拉臂那張（出手瞬間那張畫錯）。API 累計約 1.24 美元。
 - 下一步：額度重置後先檢查 `art/修改清單.md`，再畫完最後 5 位（`louis-varland` 起）達成 50 / 50，接著重畫剩餘 Gemini App 1 位 `ceddanne-rafaela`（`james-wood`、`ben-rice` 已由 Claude 重畫，不用再畫）與補 3 位照表制服 `gemini-02.png`；之後擴充卡池（§3.1、§6.7）。

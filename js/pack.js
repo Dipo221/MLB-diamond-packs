@@ -89,23 +89,43 @@ export function attachTilt(el) {
   el.addEventListener("click", (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);
 }
 
-export function makeCard3d(card, inst, { flipped = false, scale = 1 } = {}) {
+// toggle：二刀流卡片上加「看投手／看打者」小按鈕（目前顯示哪一面記在 el.dataset.role，下載照這面）
+export function makeCard3d(card, inst, { flipped = false, scale = 1, role = "B", toggle = false, onRole = null } = {}) {
   const el = document.createElement("div");
   el.className = `card3d ${inst.rarity}` + (flipped ? " flipped" : "");
+  el.dataset.role = role;
   el.innerHTML = `<div class="flipper"><div class="face back"></div>
     <div class="face front"><div class="foil ${inst.rarity}" style="--h:${inst.foil.hue}"></div></div></div>`;
   const front = el.querySelector(".face.front");
-  const ready = renderCard(card, inst, scale).then((cv) => front.prepend(cv));
+  const ready = renderCard(card, inst, scale, null, role).then((cv) => front.prepend(cv));
   attachTilt(el);
+  if (toggle && card.pitch) {
+    const b = document.createElement("button");
+    b.className = "role-btn";
+    b.textContent = "⇄";
+    const label = () => { b.title = b.ariaLabel = el.dataset.role === "P" ? "看打者" : "看投手"; };
+    label();
+    // 不要觸發卡片本身的傾斜、翻牌、下載
+    for (const ev of ["pointerdown", "pointerup", "touchmove", "click"]) b.addEventListener(ev, (e) => e.stopPropagation());
+    b.addEventListener("click", async () => {
+      const r = el.dataset.role === "P" ? "B" : "P";
+      el.dataset.role = r;
+      label();
+      const cv = await renderCard(card, inst, scale, null, r);
+      if (el.dataset.role === r) front.querySelector("canvas").replaceWith(cv);
+      onRole?.(r);
+    });
+    el.append(b);
+  }
   return { el, ready };
 }
 
-export async function downloadCard(card, inst) {
-  const cv = await renderCard(card, inst, 1);
+export async function downloadCard(card, inst, role = "B") {
+  const cv = await renderCard(card, inst, 1, null, role);
   const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${card.slug}-No${String(inst.serial).padStart(4, "0")}-${inst.rarity.toLowerCase()}.png`;
+  a.download = `${card.slug}${role === "P" && card.pitch ? "-pitcher" : ""}-No${String(inst.serial).padStart(4, "0")}-${inst.rarity.toLowerCase()}.png`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -288,7 +308,7 @@ export async function playOpening(results, { onDownload } = {}) {
     ui.innerHTML = "";
 
     // 2. 卡片從開口滑出來，卡包掉下去
-    const { el, ready } = makeCard3d(card, inst);
+    const { el, ready } = makeCard3d(card, inst, { toggle: true });
     el.classList.add("emerge", `glow-${inst.rarity}`);
     el.style.zIndex = 1;
     stage.append(el);
@@ -332,7 +352,7 @@ export async function playOpening(results, { onDownload } = {}) {
     r2.append(dl, next);
     if (rest > 1) r2.append(all2);
     ui.append(title, sub, r2);
-    dl.addEventListener("click", () => onDownload?.(card, inst));
+    dl.addEventListener("click", () => onDownload?.(card, inst, el.dataset.role));
     const act = await choose({ next, all: all2 });
     if (act === "all") { i++; break; }
   }
@@ -347,13 +367,13 @@ export async function playOpening(results, { onDownload } = {}) {
     stage.append(wall);
     const items = remaining.map(({ card, inst, isNew }) => {
       const cell = document.createElement("div"); cell.className = "cell";
-      const { el, ready } = makeCard3d(card, inst, { scale: 0.5 });
+      const { el, ready } = makeCard3d(card, inst, { scale: 0.5, toggle: true });
       el.classList.add(`glow-${inst.rarity}`);
       const tag = document.createElement("div"); tag.className = "tag";
       tag.innerHTML = `${card.name}${isNew ? ' <span class="badge-new">NEW</span>' : ""}`;
       cell.append(el, tag);
       wall.append(cell);
-      el.addEventListener("click", () => onDownload?.(card, inst));
+      el.addEventListener("click", () => onDownload?.(card, inst, el.dataset.role));
       el.title = "點一下下載這張";
       return { el, ready, card, inst };
     });

@@ -134,8 +134,12 @@
    ],
    "number": "17",
    "bt": "L/R",
-   "line": "2026 · 139 G · 14 GS",
+   "line": "2026 · 139 G",
    "stats": [
+    [
+     "AVG",
+     ".275"
+    ],
     [
      "HR",
      "30"
@@ -145,19 +149,39 @@
      ".889"
     ],
     [
-     "ERA",
-     "1.79"
-    ],
-    [
-     "SO",
-     "95"
+     "WAR",
+     "6.6"
     ]
    ],
    "war": 6.6,
    "art": [
     "art/shohei-ohtani/gemini-01.png"
    ],
-   "provisional": false
+   "provisional": false,
+   "pitch": {
+    "line": "2026 · 14 GS · 85.2 IP",
+    "stats": [
+     [
+      "ERA",
+      "1.79"
+     ],
+     [
+      "SO",
+      "95"
+     ],
+     [
+      "WHIP",
+      "0.95"
+     ],
+     [
+      "WAR",
+      "6.6"
+     ]
+    ],
+    "art": [
+     "art/shohei-ohtani/pitch-01.png"
+    ]
+   }
   },
   {
    "id": 694819,

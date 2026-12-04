@@ -4,6 +4,8 @@
 - 卡面數字全部直接從 data/league-2026.json 取，不經手改。
 - 插畫：掃 art/<slug>/ 底下的 .png/.jpg/.webp（檔名 _ 開頭的跳過）。
   檔名含 "hw12" 的標成暫用（provisional）。
+- 二刀流（TWP）：卡面預設是打者（打擊數據）；檔名 pitch- 開頭的是投手版插畫，和投手數據一起放在 "pitch"，
+  排在投手格、或在圖鑑／開卡包按「看投手」時換上（不算收藏版本，抽卡不會抽到）。
 用法：python3 scripts/build_cards.py
 """
 import json
@@ -29,6 +31,14 @@ def season_line(p, kind, season):
     return f"{season} · {b['G']} G"
 
 
+def stat_list(p, kind):
+    out = []
+    for label, grp, key in STATS[kind]:
+        v = p[key] if grp is None else p[grp][key]
+        out.append([label, f"{v:.1f}" if key == "war" else str(v)])
+    return out
+
+
 def main():
     lg = json.loads((ROOT / "data" / "league-2026.json").read_text(encoding="utf-8"))
     pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
@@ -37,14 +47,16 @@ def main():
     for e in pool["players"]:
         p = lg["players"][str(e["id"])]
         kind = e["pos"] if e["pos"] in ("SP", "RP", "TWP") else "hitter"
-        stats = []
-        for label, grp, key in STATS[kind]:
-            v = p[key] if grp is None else p[grp][key]
-            stats.append([label, f"{v:.1f}" if key == "war" else str(v)])
+        twp = kind == "TWP"
+        if twp:  # 二刀流：預設打者面，投手面另外放
+            kind = "hitter"
+        stats = stat_list(p, kind)
         art_dir = ROOT / "art" / e["slug"]
-        arts = sorted(f"art/{e['slug']}/{f.name}" for f in art_dir.iterdir()
-                      if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and not f.name.startswith("_")) \
+        files = sorted(f.name for f in art_dir.iterdir()
+                       if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and not f.name.startswith("_")) \
             if art_dir.is_dir() else []
+        arts = [f"art/{e['slug']}/{n}" for n in files if not n.startswith("pitch-")]
+        pitch_arts = [f"art/{e['slug']}/{n}" for n in files if n.startswith("pitch-")]
         final = [a for a in arts if "hw12" not in a]
         t = teams[e["team"]]
         cards.append({
@@ -55,6 +67,9 @@ def main():
             "line": season_line(p, kind, lg["season"]), "stats": stats,
             "war": p["war"], "art": final or arts, "provisional": not final and bool(arts),
         })
+        if twp:
+            cards[-1]["pitch"] = {"line": season_line(p, "SP", lg["season"]), "stats": stat_list(p, "SP"),
+                                  "art": pitch_arts}
     out = {"season": lg["season"], "source": lg["source"], "fetched": lg["fetched"], "cards": cards}
     (ROOT / "data" / "cards.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     with_art = sum(1 for c in cards if c["art"])
