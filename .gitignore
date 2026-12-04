@@ -9,3 +9,9 @@ art/**/_rejected-*
 # 遊戲沒用到的舊圖（留在本機，不上傳）
 art/**/hw12-crop.*
 art/**/_old-*
+art/**/_api-*
+
+# 金鑰、密碼不上傳
+.config/
+*api_key*
+.env

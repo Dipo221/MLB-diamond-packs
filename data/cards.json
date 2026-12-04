@@ -696,7 +696,9 @@
     ]
    ],
    "war": 5.4,
-   "art": [],
+   "art": [
+    "art/fernando-tatis-jr/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -734,7 +736,9 @@
     ]
    ],
    "war": 5.3,
-   "art": [],
+   "art": [
+    "art/miguel-vargas/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -771,7 +775,9 @@
     ]
    ],
    "war": 5.3,
-   "art": [],
+   "art": [
+    "art/junior-caminero/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -807,7 +813,9 @@
     ]
    ],
    "war": 5.2,
-   "art": [],
+   "art": [
+    "art/tarik-skubal/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -844,7 +852,9 @@
     ]
    ],
    "war": 5.0,
-   "art": [],
+   "art": [
+    "art/pete-alonso/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -881,7 +891,9 @@
     ]
    ],
    "war": 5.0,
-   "art": [],
+   "art": [
+    "art/dillon-dingler/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -917,7 +929,9 @@
     ]
    ],
    "war": 5.0,
-   "art": [],
+   "art": [
+    "art/drew-rasmussen/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -954,7 +968,9 @@
     ]
    ],
    "war": 5.0,
-   "art": [],
+   "art": [
+    "art/geraldo-perdomo/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -990,7 +1006,9 @@
     ]
    ],
    "war": 4.9,
-   "art": [],
+   "art": [
+    "art/parker-messick/gemini-01.png"
+   ],
    "provisional": false
   },
   {

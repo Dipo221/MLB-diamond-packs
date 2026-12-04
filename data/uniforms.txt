@@ -4,14 +4,15 @@
 #       球褲跟主場同一套：條紋主場配同款條紋褲；米白主場（SF、MIL）配米白褲；其他配素白褲、滾邊用隊色。
 #       彩色球衣不配灰褲（灰褲是客場，配起來很怪）。
 # 一律不畫隊徽、隊名字樣、帽子字母；背號由提示詞另外加。
+# 2026-12-04 使用者改：白襪改黑色球衣（白底條紋跟洋基太像）；守護者改紅色球衣（海軍藍球衣要配紅帽，不是藍帽）。
 # 第一版插畫（gemini-01）穿這套；之後的版本（gemini-02…）可以換別款（GAME_DESIGN §8）。
 NYY	white home jersey with thin navy pinstripes, NO number or lettering on the front (number on the back only)	white pants with thin navy pinstripes	navy socks
 BOS	red jersey with navy trim	plain white pants with navy piping	navy socks
 TOR	royal blue jersey with white and red trim	plain white pants with royal blue piping	royal blue socks
 BAL	orange jersey with black trim	plain white pants with orange and black piping	black socks
 TB	navy jersey with light blue trim	plain white pants with navy piping	navy socks
-CWS	white home jersey with thin black pinstripes	white pants with thin black pinstripes	black socks
-CLE	navy jersey with red trim	plain white pants with navy and red piping	navy socks
+CWS	black jersey with silver and white trim (NOT a white or pinstriped jersey)	white pants with thin black pinstripes	black socks
+CLE	red jersey with navy trim	plain white pants with navy piping	navy socks
 DET	white home jersey with navy trim	plain white pants with navy piping	navy socks
 KC	powder blue jersey with royal blue trim	plain white pants with royal blue piping	royal blue socks
 MIN	navy jersey with red trim	plain white pants with navy piping	navy socks

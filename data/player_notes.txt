@@ -2,3 +2,6 @@
 # 格式：slug<TAB>特色（英文，直接放進生圖提示詞）
 # 只寫使用者確認過的特色，不要自己猜。
 jesus-luzardo	wears eyeglasses during games (his signature look) and is clean-shaven: always draw him wearing glasses, with NO beard and NO mustache
+miguel-vargas	has a thin, neat mustache on his upper lip (keep it subtle)
+tarik-skubal	is clean-shaven (NO beard, NO mustache)
+pete-alonso	is usually clean-shaven; at most very light, short stubble, never a thick or full beard
