@@ -89,6 +89,7 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
    - **不畫隊徽、隊名字樣、帽子上的字母、聯盟商標**。
    - 第一版（`gemini-01`）穿代表性制服；使用者要多畫版本（`gemini-02`…）時才換其他款式。
    - 動作：打者揮棒（依左右打）、投手跨步出手（依左右投）；二刀流可以打擊或投球。
+   - **打者不要畫從背後（捕手方向）看的揮完棒**：這個角度兩手縮在下巴旁，6 位右打都被畫成左右手顛倒。用正面斜角或側面，讓臉和握棒看得清楚；右打是右手在上（靠球棒粗端）、左手在下，左打相反。畫完檢查哪隻手在上。
    - 左投（或左打）可以先畫右手版本再水平鏡像以節省額度（使用者同意）。鏡像後要檢查：畫面裡看得到的背號數字不能變成反字；有看得到的數字就不要用鏡像。
    - 構圖：**橫式約 6:5**，人物在中間偏下，頭頂留一點天空（右上角會蓋背號、下緣會蓋名字橫幅）。
 5. **不可以有**：任何字、字母、數字以外的文字（背號可以）、擬聲字、浮水印、卡框。
@@ -144,4 +145,9 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-04：使用者有 AI Studio 金鑰 → 新增 `scripts/gemini_api_draw.py`（Gemini API 直接畫，共用 gemini_prompts 的提示詞）。試畫 Tatis Jr.：Pro（0.134 美元／張）背後多畫了名字、有外框；Nano Banana 2.1（0.0336 美元／張）無字無框、長相像，換 4 種動作也穩定。共花約 0.27 美元。用 API 畫還是繼續等 Antigravity，等使用者決定。
 - 2026-12-04：Antigravity 每日額度重置自動接力，改採單次生圖不自行重試的省額度流程，一輪 9 戰 9 勝完成 9 位正式無字風格 D 插畫（全數照 `data/uniforms.txt` 制服，`gemini-01.png`）：`fernando-tatis-jr`、`miguel-vargas`、`junior-caminero`、`tarik-skubal`、`pete-alonso`、`dillon-dingler`、`drew-rasmussen`、`geraldo-perdomo`、`parker-messick`，累計進度 32 / 50（還差 18 位）；第 33 位 `reid-detmers` 碰到 5 小時額度上限（HTTP 429，約 4 小時 48 分後重置）暫停，已自動排今晚約 23:07 接力。
 - 2026-12-04：使用者檢查 Antigravity 新畫的 9 位後要求修改，用 Gemini API（2.1）處理：白襪代表制服改黑色球衣＋條紋褲（白底條紋跟洋基太像）、守護者改紅色球衣（`data/uniforms.txt`）；Vargas 照新制服重畫（加人中小鬍子）、Alonso 濃鬍改淡鬍渣、Messick 帽子改紅，三張已換上（原圖 `_old-01`）；Skubal 拿掉鬍子（第一次連下巴一起改，下巴太厚被退件 → 只改鬍子就好，不要特別強調臉型；第二次只拿掉鬍子，使用者確認已換上）。個人特色記在 `data/player_notes.txt`。API 累計約 0.47 美元。
-- 下一步：額度重置後先檢查 `art/修改清單.md`，再從 `reid-detmers` 繼續畫無字插畫；之後擴充卡池（§3.1、§6.7）。
+- 2026-12-04：試「本人照片只參考臉」：使用者把照片放 `art/_reference/photos/<slug>.jpg`（有版權，gitignore 不上傳），`gemini_api_draw.py` 會自動當第 2 張參考圖。McCarthy 有照片才畫出招牌長捲髮、臉也比較像 → 冷門或畫不像的球員就請使用者找照片。第一次畫成右打 → 提示詞範本加上「左打：左手在上、右手在下，是右打的鏡像」，重畫通過，已換上（原 Gemini App 灰褲版備份 `_old-01.jpeg`）。重畫若副檔名改變，`store.js` 的 lockNewArt 會把舊存檔的卡重新鎖到現有插畫。API 累計約 0.60 美元。
+- 2026-12-04：新增 `scripts/fetch_photos.py`：用 MLB 球員編號查 Wikidata 自動抓自由授權照片到 `art/_reference/photos/`（來源與授權記在 `_sources.json`，整個資料夾不上傳）。50 位中 37 位有照片，人工看過後 23 位臉夠清楚可用（加上使用者給的 McCarthy 共 24 位）；13 位拍太遠或看不清臉，移到 `_unusable/`；13 位 Wikidata 沒照片。要重畫這 26 位時才請使用者找照片。維基太快會回 429，腳本每張間隔 3 秒並自動重試。
+- 2026-12-04：Antigravity 23:07 自動接力，採單次生圖不自行重試＋有臉部參考照（`art/_reference/photos/`）就一併附上的流程，一輪 13 戰 13 勝完成 13 位正式無字風格 D 插畫（全數照 `data/uniforms.txt` 制服，`gemini-01.png`）：`reid-detmers`（附照）、`brandon-lowe`（附照）、`yoshinobu-yamamoto`、`jj-wetherholt`（附照）、`jackson-chourio`、`andy-pages`、`chase-meidroth`、`michael-harris-ii`、`ezequiel-duran`、`carson-benge`（附照）、`carter-jensen`、`mason-miller`（附照）、`rafael-devers`，累計進度 45 / 50（只差最後 5 位！）；第 46 位 `louis-varland` 碰到 5 小時額度上限（HTTP 429，約 4 小時 38 分後重置）暫停，已自動排明天凌晨約 04:07 接力。
+- 2026-12-05：Claude 用 Gemini API（2.1，附自動抓的本人照片）重畫 Gemini App 灰褲版的 `james-wood`、`ben-rice`，各畫擊球瞬間與全壘打甩棒兩張，使用者選甩棒那張（臉清楚、全身入鏡，也不會左右打畫反），已換上 `gemini-01.png`（原圖備份 `_old-01.jpeg`）。Rice 那張四周有米色外框，已裁掉。API 累計約 0.74 美元。
+- 2026-12-05：使用者發現「揮完棒的背影（從捕手方向看）」那個動作畫的 6 位右打（`andy-pages`、`ezequiel-duran`、`elly-de-la-cruz`、`randy-arozarena`、`alex-bregman`、`pete-alonso`）都畫成左右手顛倒（揮完棒右手在下）→ `gemini_prompts.py` 把這個動作換成「揮完棒收尾（側面）」，並寫明哪隻手在上。6 位用 Gemini API（2.1，附本人照片；Pages、Bregman、Duran 的照片是使用者找的）各畫擊中瞬間與甩棒兩張，使用者選定後換上 `gemini-01.png`（原圖備份 `_old-01`，Alonso 是 `_old-02`）；Bregman 頭盔畫成紫色，用局部修改改成寶藍色。API 累計約 1.18 美元。
+- 下一步：額度重置後先檢查 `art/修改清單.md`，再畫完最後 5 位（`louis-varland` 起）達成 50 / 50，接著重畫剩餘 Gemini App 1 位 `ceddanne-rafaela`（`james-wood`、`ben-rice` 已由 Claude 重畫，不用再畫）與補 3 位照表制服 `gemini-02.png`；之後擴充卡池（§3.1、§6.7）。

@@ -1044,7 +1044,9 @@
     ]
    ],
    "war": 4.9,
-   "art": [],
+   "art": [
+    "art/reid-detmers/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1081,7 +1083,9 @@
     ]
    ],
    "war": 4.9,
-   "art": [],
+   "art": [
+    "art/brandon-lowe/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1117,7 +1121,9 @@
     ]
    ],
    "war": 4.7,
-   "art": [],
+   "art": [
+    "art/yoshinobu-yamamoto/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1155,7 +1161,9 @@
     ]
    ],
    "war": 4.6,
-   "art": [],
+   "art": [
+    "art/jj-wetherholt/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1193,7 +1201,9 @@
     ]
    ],
    "war": 4.6,
-   "art": [],
+   "art": [
+    "art/jackson-chourio/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1230,7 +1240,9 @@
     ]
    ],
    "war": 4.5,
-   "art": [],
+   "art": [
+    "art/andy-pages/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1268,7 +1280,9 @@
     ]
    ],
    "war": 4.5,
-   "art": [],
+   "art": [
+    "art/chase-meidroth/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1305,7 +1319,9 @@
     ]
    ],
    "war": 4.5,
-   "art": [],
+   "art": [
+    "art/michael-harris-ii/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1347,7 +1363,9 @@
     ]
    ],
    "war": 4.4,
-   "art": [],
+   "art": [
+    "art/ezequiel-duran/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1386,7 +1404,9 @@
     ]
    ],
    "war": 4.3,
-   "art": [],
+   "art": [
+    "art/carson-benge/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1462,7 +1482,7 @@
    ],
    "war": 4.2,
    "art": [
-    "art/ben-rice/gemini-01.jpeg"
+    "art/ben-rice/gemini-01.png"
    ],
    "provisional": false
   },
@@ -1541,7 +1561,7 @@
    ],
    "war": 4.0,
    "art": [
-    "art/james-wood/gemini-01.jpeg"
+    "art/james-wood/gemini-01.png"
    ],
    "provisional": false
   },
@@ -1579,7 +1599,9 @@
     ]
    ],
    "war": 3.7,
-   "art": [],
+   "art": [
+    "art/carter-jensen/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1615,7 +1637,9 @@
     ]
    ],
    "war": 3.7,
-   "art": [],
+   "art": [
+    "art/mason-miller/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1652,7 +1676,9 @@
     ]
    ],
    "war": 3.5,
-   "art": [],
+   "art": [
+    "art/rafael-devers/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1877,7 +1903,7 @@
    ],
    "war": 2.7,
    "art": [
-    "art/jake-mccarthy/gemini-01.jpeg"
+    "art/jake-mccarthy/gemini-01.png"
    ],
    "provisional": false
   },

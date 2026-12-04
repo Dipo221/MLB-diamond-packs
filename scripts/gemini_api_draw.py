@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--dry", action="store_true", help="只印提示詞，不呼叫 API")
     ap.add_argument("--edit", help="局部修改的指示（英文）；有給就改 --src 那張圖，不重畫")
     ap.add_argument("--src", help="要修改的原圖，預設 art/<slug>/gemini-01.png")
+    ap.add_argument("--no-photo", action="store_true", help="就算有本人照片也不用（比較用）")
     args = ap.parse_args()
     if args.n > args.max:
         sys.exit(f"要畫 {args.n} 張超過上限 --max {args.max}，不畫。")
@@ -73,7 +74,7 @@ def main():
     cards = json.loads((ROOT / "data" / "cards.json").read_text(encoding="utf-8"))["cards"]
     c = {x["slug"]: x for x in cards}[args.slug]
     gp.make_swatch()
-    photo = find_photo(args.slug)
+    photo = None if args.no_photo else find_photo(args.slug)
     if args.edit:
         src = Path(args.src) if args.src else ROOT / "art" / args.slug / "gemini-01.png"
         text = (f"Edit this illustration of {c['name']}. {args.edit} Keep EVERYTHING else exactly the same: pose, "

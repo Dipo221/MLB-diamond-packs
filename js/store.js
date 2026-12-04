@@ -142,12 +142,13 @@ export function openPacks(state, cards, n) {
   return out;
 }
 
-// 以前抽到、當時還沒有正式插畫的卡：正式插畫出現後鎖定一張
+// 以前抽到、當時還沒有正式插畫的卡：正式插畫出現後鎖定一張。
+// 鎖定的插畫檔不在了（例如重畫後副檔名從 .jpeg 變 .png）也重新鎖定，免得圖鑑去重把同一張圖當成兩個版本
 export function lockNewArt(state, byId) {
   let changed = false;
   for (const inst of state.cards) {
     const card = byId.get(inst.pid);
-    if (!inst.art && card && !card.provisional && card.art.length) {
+    if (card && !card.provisional && card.art.length && (!inst.art || !card.art.includes(inst.art))) {
       inst.art = card.art[inst.artSeed % card.art.length];
       changed = true;
     }

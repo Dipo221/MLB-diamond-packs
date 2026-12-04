@@ -53,9 +53,13 @@ BAT_POSES = [
      "at the exact moment of contact: the bat meets the ball out in front of the plate with a burst of black speed "
      "lines around the ball, his {front} foot planted and his hips turning hard",
      "front three-quarter view from slightly low, so his face and chest are clearly visible"),
-    ("揮完棒的背影（從捕手方向看）",
-     "just after contact, his body fully rotated and the ball flying away toward the outfield",
-     "seen from behind him (from the catcher's position), so his back and jersey number {num} are visible"),
+    # 2026-12-05：原本是「揮完棒的背影（從捕手方向看）」，背面看兩手縮在下巴旁，6 位右打被畫成左右手顛倒 → 改側面
+    ("揮完棒收尾（側面）",
+     "at the finish of his swing: body fully rotated toward the pitcher, the bat wrapped around behind his {front} "
+     "shoulder with both hands still on the handle ({back} hand on top, {front} hand below it), the ball flying away "
+     "toward the outfield",
+     "side view from the direction he faces in his batting stance, so his face, chest and both hands on the bat are "
+     "clearly visible"),
     ("準備揮棒、抬腿（從投手方向看）",
      "loading just before the pitch: his {front} knee lifted in a leg kick, hands cocked back near his {back} ear, "
      "eyes locked on the pitcher",
@@ -187,11 +191,12 @@ def prompt(c, k, bio=None):
         switch = " (a switch-hitter, shown batting right-handed)" if bats == "S" else ""
         base = "first" if hand == "LEFT" else "third"
         who = (f"MLB {pos_word} {c['name']}, a {hand}-handed batter{switch} (he bats from the {hand.lower()}-handed "
-               f"batter's box on the {base}-base side of home plate, {front} shoulder toward the pitcher)")
+               f"batter's box on the {base}-base side of home plate, {front} shoulder toward the pitcher; on the bat his "
+               f"{back.upper()} hand is the top hand, nearer the barrel, and his {front.upper()} hand is the bottom hand at "
+               f"the knob" + ("; this is the MIRROR IMAGE of a typical right-handed swing, do not draw a right-handed batter"
+                              if hand == "LEFT" else "") + ")")
         action = action.format(front=front, back=back)
         camera = camera.format(num=num)
-        if "catcher's position" in camera:  # 從背後看最容易畫錯邊，直接講他在本壘板哪一側
-            camera += f"; from this view he stands to the {'RIGHT' if hand == 'LEFT' else 'LEFT'} of home plate"
         gear = f"black batting gloves, plain {color(dark)} batting helmet with NO logo"
     head = "cap" if pitcher else "helmet"
     jersey, pants, socks = UNIFORMS[c["team"]]
