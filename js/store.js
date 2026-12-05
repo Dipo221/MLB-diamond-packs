@@ -245,6 +245,15 @@ export function upgradeCard(state, serial) {
 }
 
 // 指定兌換：只能換還沒有的球員，拿到一張 COMMON
+// 隨機兌換：從還沒有的球員裡隨機一位（GAME_DESIGN.md §4.5，2026-12-05 指定改隨機）
+export function craftRandom(state, cards) {
+  const owned = new Set(state.cards.map((c) => c.pid));
+  const left = cards.filter((c) => !owned.has(c.id));
+  if (!left.length || state.shards < SHARD_CRAFT) return null;
+  const card = left[Math.floor(Math.random() * left.length)];
+  const inst = craftCard(state, card);
+  return inst ? { card, inst } : null;
+}
 export function craftCard(state, card) {
   if (state.shards < SHARD_CRAFT || state.cards.some((c) => c.pid === card.id)) return null;
   state.shards -= SHARD_CRAFT;

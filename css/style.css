@@ -219,12 +219,47 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .results .tag .badge-new { font-size: 11px; padding: 0 6px; margin-left: 4px; }
 
 /* ── 圖鑑 ── */
-.dex-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; margin-bottom: 20px; }
-.progress { grid-column: 1 / -1; height: 10px; background: #2a3240; border-radius: 99px; overflow: hidden; }
-.progress .bar { height: 100%; background: linear-gradient(90deg, #c9a45a, var(--gold)); transition: width .6s; }
+/* 圖鑑：打者／投手分頁＋守位快選＋排序＋卡片／清單，捲動時黏在上方列底下 */
+.dex-bar { position: sticky; top: var(--top-h, 0px); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  margin: -12px -24px 10px; padding: 12px 24px; background: rgba(20,24,31,.92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #262e3a; }
+.dex-tabs { display: flex; background: #141920; border: 1px solid #2c3440; border-radius: 12px; padding: 3px; }
+.dex-tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; padding: 7px 18px; border-radius: 9px; cursor: pointer; }
+.dex-tabs button b { font-family: "Oswald"; margin-left: 4px; }
+.dex-tabs button.active { background: var(--accent); color: #1b1407; }
+.dex-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.dex-chips button { border: 1px solid #3a4352; background: none; color: var(--text); font-family: "Oswald"; font-size: 14px;
+  padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.dex-chips button.active { background: #e9eef5; color: #141920; border-color: #e9eef5; }
+.dex-tools { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.dex-tools select { background: var(--panel); color: var(--text); border: 1px solid #3a4352; border-radius: 8px; padding: 6px 10px; }
+.mode-toggle { display: flex; border: 1px solid #3a4352; border-radius: 8px; overflow: hidden; }
+.mode-toggle button { border: 0; background: none; color: var(--muted); width: 36px; height: 32px; font-size: 16px; cursor: pointer; }
+.mode-toggle button.active { background: #2f3846; color: var(--text); }
+.dex-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 18px; }
 .dex-stats { color: var(--muted); font-family: "Oswald"; letter-spacing: .5px; }
-.filters { display: flex; gap: 8px; }
-.filters select { background: var(--panel); color: var(--text); border: 1px solid #3a4352; border-radius: 8px; padding: 6px 10px; }
+.dex-group { grid-column: 1 / -1; margin: 8px 0 -4px; font-family: "Oswald"; font-size: 15px; letter-spacing: 1px; color: var(--accent);
+  border-bottom: 1px solid #2c3440; padding-bottom: 4px; }
+.dex-empty { grid-column: 1 / -1; text-align: center; padding: 40px 0; }
+.dex-item { cursor: pointer; }
+.dex-item .di-nm { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dex-item:hover .slot { transform: translateY(-4px); }
+.dex-grid.mode-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+.dex-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; background: var(--panel); border-radius: 10px;
+  cursor: pointer; border-left: 3px solid #d8cdb6; }
+.dex-row.RARE { border-left-color: #a9c1ff; } .dex-row.LEGEND { border-left-color: var(--gold); }
+.dex-row:hover { background: #283141; }
+.dex-row .th { position: relative; flex: none; width: 48px; aspect-ratio: 750/1050; }
+.dex-row .th canvas { width: 100%; height: 100%; display: block; border-radius: 3px; }
+.dex-row .th .count { position: absolute; top: -6px; right: -8px; background: var(--accent); color: #1b1407; font-family: "Oswald";
+  font-size: 11px; padding: 0 5px; border-radius: 99px; }
+.dex-row .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dex-row .info b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dex-row .info small { color: var(--muted); font-family: "Oswald"; font-size: 12px; }
+.dex-row .info .st { font-family: "Oswald"; font-size: 13px; }
+.dex-row .rs { display: flex; gap: 3px; }
+.dex-row .rs i { width: 9px; height: 9px; border-radius: 50%; background: #333b47; display: block; }
+.dex-row .rs i.on.COMMON { background: #d8cdb6; } .dex-row .rs i.on.RARE { background: #a9c1ff; } .dex-row .rs i.on.LEGEND { background: var(--gold); }
 .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
 .slot { position: relative; aspect-ratio: 750/1050; border-radius: 4%/2.9%; cursor: pointer; transition: transform .2s; }
 .slot:hover { transform: translateY(-4px); }
@@ -269,9 +304,21 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
   nav { order: 3; width: 100%; }
   nav button { flex: 1; padding: 7px 4px; }
   .view { padding: 18px 12px; }
-  .dex-head { grid-template-columns: 1fr; }
-  .filters { flex-wrap: wrap; }
-  .dex-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .dex-bar { margin: -18px -12px 10px; padding: 10px 12px; gap: 8px; }
+  .dex-tabs { flex: 1; min-width: 0; }
+  .dex-tabs button { flex: 1; padding: 7px 4px; white-space: nowrap; }
+  .dex-tools { margin-left: 0; gap: 6px; }
+  .dex-tools select { padding: 6px 4px; max-width: 104px; }
+  .mode-toggle button { width: 32px; }
+  .dex-chips { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dex-chips::-webkit-scrollbar { display: none; }
+  .dex-chips button { flex: none; }
+  .dex-sum { margin-bottom: 14px; }
+  .dex-stats { font-size: 13px; }
+  .dex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+  .dex-grid .slot .count { top: -6px; right: -6px; font-size: 12px; padding: 0 6px; }
+  .dex-item .di-nm { font-size: 12px; margin-top: 11px; }
+  .dex-grid.mode-list { grid-template-columns: 1fr; gap: 6px; }
 }
 
 /* ── 對戰：組隊 ── */

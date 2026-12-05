@@ -1,7 +1,7 @@
-import { fontsReady, renderCard } from "./card.js";
+import { fontsReady, renderCard, asRole } from "./card.js";
 import { load, save, openPacks, demoPulls, claimDaily, lockNewArt, today, DAILY_PACKS,
   SHARD_VALUE, SHARD_PACK, SHARD_UPGRADE, SHARD_CRAFT, lockReason, disassemble, extraCopies,
-  shardsToPack, upgradeCard, craftCard, toggleFav } from "./store.js";
+  shardsToPack, upgradeCard, craftRandom, toggleFav } from "./store.js";
 import { playOpening, makeCard3d, downloadCard } from "./pack.js";
 import { soundOn, setSound } from "./sfx.js";
 import { initBattle, renderBattle, setState as setBattleState, modal } from "./battle.js";
@@ -29,10 +29,8 @@ async function init() {
   state = load();
   lockNewArt(state, byId);
   initBattle({ state, cards: CARDS, byId, onChange: () => refresh() });
-  $("#poolSize").textContent = CARDS.length;
-  $("#dexTotal").textContent = CARDS.length;
   $("#dataInfo").textContent = `數據：${DATA.source}，${DATA.season} 球季，抓取日 ${DATA.fetched}。` +
-    `卡池 ${CARDS.length} 位，其中 ${CARDS.filter((c) => c.art.length).length} 位已有插畫。`;
+    "";
 
   document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
   $("#openOne").addEventListener("click", () => open(1));
@@ -57,13 +55,15 @@ async function init() {
   });
   $("#shardCraft").addEventListener("click", openCraft);
   $("#dexDupes").addEventListener("click", openDupes);
-  $("#dexFilter").addEventListener("change", renderDex);
-  $("#dexSort").addEventListener("change", renderDex);
+  initDexBar();
   $("#detail").addEventListener("click", (e) => { if (e.target.id === "detail") closeDetail(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
   document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => {
     const r = b.dataset.demo;
-    playOpening(demoPulls(CARDS, r === "MIX" ? 10 : 1, r), { onDownload: downloadCard });
+    // 只用已經有的球員預覽（不洩露卡池）；還沒有任何卡時才用整個卡池
+    const owned = new Set(state.cards.map((c) => c.pid));
+    const pool = CARDS.filter((c) => owned.has(c.id));
+    playOpening(demoPulls(pool.length ? pool : CARDS, r === "MIX" ? 10 : 1, r), { onDownload: downloadCard });
   }));
   $("#soundToggle").checked = soundOn();
   $("#soundToggle").addEventListener("change", (e) => setSound(e.target.checked));
@@ -115,7 +115,7 @@ function refresh() {
   $("#shardPack").disabled = state.shards < SHARD_PACK;
   const full = owned.size >= CARDS.length;
   $("#shardCraft").disabled = full || state.shards < SHARD_CRAFT;
-  $("#shardCraft").textContent = full ? "圖鑑已收滿，不用兌換了" : `指定兌換還沒有的球員（${SHARD_CRAFT} 碎片）`;
+  $("#shardCraft").textContent = full ? "你已經擁有全部球員了！" : `隨機兌換一位新球員（${SHARD_CRAFT} 碎片）`;
   if ($("#view-dex").classList.contains("active")) renderDex();
 }
 
@@ -132,6 +132,57 @@ function bestOf(list) {
   return list.slice().sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || b.serial - a.serial)[0];
 }
 
+// 圖鑑只顯示已擁有的球員（GAME_DESIGN.md §4.6）
+const dexUI = { side: "H", chip: "all", sort: "recent", mode: localStorage.getItem("mdp-dex-mode") || "grid" };
+const isPitcherCard = (c) => c.pos === "SP" || c.pos === "RP" || c.pos === "TWP";
+const isHitterCard = (c) => c.pos !== "SP" && c.pos !== "RP";
+const CHIPS = {
+  H: [["C", "C"], ["1B", "1B"], ["2B", "2B"], ["3B", "3B"], ["SS", "SS"], ["OF", "外野"], ["DH", "DH"]],
+  P: [["SP", "先發"], ["RP", "後援"]],
+};
+const chipOf = (c, side) => (side === "P" ? (c.pos === "RP" ? "RP" : "SP")
+  : ["LF", "CF", "RF"].includes(c.pos) ? "OF" : c.pos === "TWP" || c.pos === "DH" ? "DH" : c.pos);
+const chipLabel = (side, k) => CHIPS[side].find(([x]) => x === k)?.[1] ?? k;
+const roleFor = (c, side) => (side === "P" && c.pos === "TWP" ? "P" : "B");
+
+function initDexBar() {
+  document.querySelectorAll(".dex-tabs button").forEach((b) => b.addEventListener("click", () => {
+    if (dexUI.side === b.dataset.side) return;
+    dexUI.side = b.dataset.side; dexUI.chip = "all";
+    renderDex();
+  }));
+  $("#dexSort").value = dexUI.sort;
+  $("#dexSort").addEventListener("change", (e) => { dexUI.sort = e.target.value; renderDex(); });
+  document.querySelectorAll(".mode-toggle button").forEach((b) => b.addEventListener("click", () => {
+    dexUI.mode = b.dataset.mode;
+    localStorage.setItem("mdp-dex-mode", dexUI.mode);
+    renderDex();
+  }));
+  // 切換列黏在上方列底下：量上方列的高度
+  const top = document.querySelector(".topbar");
+  const setH = () => document.documentElement.style.setProperty("--top-h", `${top.offsetHeight}px`);
+  new ResizeObserver(setH).observe(top);
+  setH();
+}
+
+function dexThumb(c, inst, role) {
+  const key = `${inst.serial}|${inst.rarity}|${inst.art}|${role}`;
+  if (!thumbCache.has(key)) thumbCache.set(key, renderCard(c, inst, 0.42, null, role));
+  return thumbCache.get(key);
+}
+function paintThumb(el, c, inst, role) {
+  dexThumb(c, inst, role).then((cv) => {
+    const copy = document.createElement("canvas");
+    copy.width = cv.width; copy.height = cv.height;
+    copy.getContext("2d").drawImage(cv, 0, 0);
+    el.prepend(copy);
+  });
+}
+const rarityDots = (insts) => {
+  const have = new Set(insts.map((i) => i.rarity));
+  return `<div class="rs">${["COMMON", "RARE", "LEGEND"].map((r) => `<i class="${r} ${have.has(r) ? "on" : ""}"></i>`).join("")}</div>`;
+};
+
 async function renderDex() {
   const grid = $("#dexGrid");
   const mine = new Map();
@@ -139,55 +190,89 @@ async function renderDex() {
     if (!mine.has(inst.pid)) mine.set(inst.pid, []);
     mine.get(inst.pid).push(inst);
   }
-  const filter = $("#dexFilter").value, sort = $("#dexSort").value;
-  let list = CARDS.filter((c) => filter === "all" || (filter === "owned") === mine.has(c.id));
-  const lastSerial = (c) => Math.max(0, ...(mine.get(c.id) || []).map((i) => i.serial));
-  list.sort({
-    team: (a, b) => a.team.localeCompare(b.team) || a.name.localeCompare(b.name),
-    pos: (a, b) => POS_ORDER.indexOf(a.pos) - POS_ORDER.indexOf(b.pos) || a.name.localeCompare(b.name),
-    war: (a, b) => b.war - a.war || a.name.localeCompare(b.name),
-    recent: (a, b) => lastSerial(b) - lastSerial(a),
-  }[sort]);
+  const owned = CARDS.filter((c) => mine.has(c.id));
+  const side = dexUI.side;
+  const sideList = owned.filter(side === "P" ? isPitcherCard : isHitterCard);
+  $("#dexNH").textContent = owned.filter(isHitterCard).length;
+  $("#dexNP").textContent = owned.filter(isPitcherCard).length;
+  document.querySelectorAll(".dex-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.side === side));
+  document.querySelectorAll(".mode-toggle button").forEach((b) => b.classList.toggle("active", b.dataset.mode === dexUI.mode));
 
-  const ownedN = CARDS.filter((c) => mine.has(c.id)).length;
-  $("#dexBar").style.width = `${(ownedN / CARDS.length) * 100}%`;
+  // 守位快選：只出現你有球員的守位
+  const present = new Set(sideList.map((c) => chipOf(c, side)));
+  if (dexUI.chip !== "all" && !present.has(dexUI.chip)) dexUI.chip = "all";
+  const chips = [["all", "全部"], ...CHIPS[side].filter(([k]) => present.has(k))];
+  $("#dexChips").innerHTML = chips.map(([k, l]) =>
+    `<button data-chip="${k}" class="${dexUI.chip === k ? "active" : ""}">${l}</button>`).join("");
+  $("#dexChips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { dexUI.chip = b.dataset.chip; renderDex(); }));
+
   const cnt = { COMMON: 0, RARE: 0, LEGEND: 0 };
   state.cards.forEach((i) => cnt[i.rarity]++);
-  $("#dexStats").textContent = `已收集 ${ownedN} / ${CARDS.length} 位 · 共 ${state.cards.length} 張卡 · ` +
+  $("#dexStats").textContent = `已收集 ${owned.length} 位 · 共 ${state.cards.length} 張 · ` +
     `COMMON ${cnt.COMMON} · RARE ${cnt.RARE} · LEGEND ${cnt.LEGEND}`;
 
+  const list = sideList.filter((c) => dexUI.chip === "all" || chipOf(c, side) === dexUI.chip);
+  const lastSerial = (c) => Math.max(...mine.get(c.id).map((i) => i.serial));
+  const chipIdx = (c) => CHIPS[side].findIndex(([k]) => k === chipOf(c, side));
+  const byWar = (a, b) => b.war - a.war || a.name.localeCompare(b.name);
+  list.sort({
+    recent: (a, b) => lastSerial(b) - lastSerial(a),
+    war: byWar,
+    team: (a, b) => a.team.localeCompare(b.team) || byWar(a, b),
+    pos: (a, b) => chipIdx(a) - chipIdx(b) || byWar(a, b),
+  }[dexUI.sort]);
+  // 分組小標題：依守位都有；依球隊只在清單模式（卡片格子一隊常只有 1～2 張，換行會空很多）
+  const groupOf = { team: dexUI.mode === "list" ? (c) => c.team : null, pos: (c) => chipLabel(side, chipOf(c, side)) }[dexUI.sort];
+
+  grid.className = `dex-grid mode-${dexUI.mode}`;
   grid.innerHTML = "";
-  for (const c of list) {
-    const slot = document.createElement("div");
-    const insts = mine.get(c.id);
-    if (!insts) {
-      slot.className = "slot missing";
-      slot.innerHTML = `<div class="q">?</div><div class="nm">${c.name}<br>${c.team} · ${c.pos}</div>`;
-      grid.append(slot);
-      continue;
-    }
-    slot.className = "slot";
-    const best = bestOf(insts);
-    const have = new Set(insts.map((i) => i.rarity));
-    slot.innerHTML = (insts.length > 1 ? `<span class="count">×${insts.length}</span>` : "") +
-      `<div class="rs">${["COMMON", "RARE", "LEGEND"].map((r) => `<i class="${r} ${have.has(r) ? "on" : ""}"></i>`).join("")}</div>`;
-    grid.append(slot);
-    slot.addEventListener("click", () => openDetail(c, insts, best));
-    const key = `${best.serial}|${best.rarity}|${best.art}`;
-    if (!thumbCache.has(key)) thumbCache.set(key, renderCard(c, best, 0.42));
-    thumbCache.get(key).then((cv) => {
-      const copy = document.createElement("canvas");
-      copy.width = cv.width; copy.height = cv.height;
-      copy.getContext("2d").drawImage(cv, 0, 0);
-      slot.prepend(copy);
-    });
+  if (!list.length) {
+    grid.innerHTML = `<p class="hint dex-empty">${owned.length ? `還沒有抽到${side === "P" ? "投手" : "打者"}，去開卡包吧！` : "還沒有任何球員，去開卡包吧！"}</p>`;
+    return;
   }
+  let lastGroup = null;
+  for (const c of list) {
+    if (groupOf) {
+      const g = groupOf(c);
+      if (g !== lastGroup) {
+        const h = document.createElement("h4");
+        h.className = "dex-group";
+        h.textContent = g;
+        grid.append(h);
+        lastGroup = g;
+      }
+    }
+    const insts = mine.get(c.id);
+    const best = bestOf(insts);
+    const role = roleFor(c, side);
+    const face = asRole(c, role);
+    const item = document.createElement("div");
+    const count = insts.length > 1 ? `<span class="count">×${insts.length}</span>` : "";
+    if (dexUI.mode === "list") {
+      item.className = `dex-row ${best.rarity}`;
+      item.innerHTML = `<div class="th">${count}</div>
+        <div class="info"><b>${c.name}</b><small>${c.team} · ${role === "P" ? "SP" : c.pos}</small>
+          <span class="st">${face.stats.slice(0, 3).map(([k, v]) => `${k} ${v}`).join(" · ")}</span></div>${rarityDots(insts)}`;
+      paintThumb(item.querySelector(".th"), c, best, role);
+    } else {
+      item.className = "dex-item";
+      item.innerHTML = `<div class="slot">${count}${rarityDots(insts)}</div><div class="di-nm">${shortName(c.name)}</div>`;
+      paintThumb(item.querySelector(".slot"), c, best, role);
+    }
+    item.addEventListener("click", () => openDetail(c, insts, best, role));
+    grid.append(item);
+  }
+}
+function shortName(name) {
+  const p = name.split(" ");
+  const last = p[p.length - 1];
+  return ["Jr.", "Sr.", "II", "III"].includes(last) && p.length > 2 ? `${p[p.length - 2]} ${last}` : last;
 }
 
 // ── 卡片詳細 ──
-function openDetail(card, insts, sel) {
+function openDetail(card, insts, sel, startRole = "B") {
   const box = $("#detailCard"), side = $("#detailSide");
-  let role = "B";  // 二刀流目前看的是打者還是投手面，換別張複本時保持
+  let role = startRole;  // 二刀流目前看的是打者還是投手面，換別張複本時保持
   const draw = (inst) => {
     box.innerHTML = "";
     const { el } = makeCard3d(card, inst, { flipped: true, role, toggle: true, onRole: (r) => { role = r; } });
@@ -320,30 +405,19 @@ function openDupes() {
 }
 
 function openCraft() {
-  const owned = new Set(state.cards.map((c) => c.pid));
-  const list = CARDS.filter((c) => !owned.has(c.id))
-    .sort((a, b) => a.team.localeCompare(b.team) || a.name.localeCompare(b.name));
-  const m = modal(`<h3>指定兌換（${shardN(SHARD_CRAFT)} 碎片）</h3>
-    <p class="hint">選一位還沒有的球員，拿到他的 COMMON 卡（插畫、背景、光紋照常隨機）。你有 ${state.shards} 碎片。</p>
-    <div class="craft-grid">${list.map((c) => `<button class="craft-tile" data-id="${c.id}" style="--tc:${c.primary};--tc2:${c.secondary}">
-      <b>${c.name}</b><span>${c.team} · ${c.pos}</span><small>WAR ${c.war}</small></button>`).join("")}</div>
-    <div class="sticky-act"><button class="btn ghost" id="no">取消</button></div>`);
+  const m = modal(`<h3>隨機兌換一位新球員</h3>
+    <p>花 ${shardN(SHARD_CRAFT)} 碎片，從<b>你還沒有的球員</b>裡隨機抽一位，拿到他的 COMMON 卡（插畫、背景、光紋照常隨機）。</p>
+    <p class="hint">保證是新球員，但不能指定是誰。你有 ${state.shards} 碎片，兌換後剩 ${state.shards - SHARD_CRAFT}。</p>
+    <p><button class="btn" id="ok">兌換</button> <button class="btn ghost" id="no">取消</button></p>`);
   m.el.querySelector("#no").onclick = m.close;
-  m.el.querySelectorAll(".craft-tile").forEach((b) => b.addEventListener("click", () => {
-    const card = byId.get(+b.dataset.id);
-    const box = m.el.querySelector(".modal-box");
-    box.innerHTML = `<h3>兌換 ${card.name}？</h3><p>${card.team} · ${card.pos} · 花 ${shardN(SHARD_CRAFT)} 碎片（剩 ${state.shards - SHARD_CRAFT}）。</p>
-      <p><button class="btn" id="ok">兌換</button> <button class="btn ghost" id="no">取消</button></p>`;
-    box.querySelector("#no").onclick = m.close;
-    box.querySelector("#ok").onclick = async () => {
-      m.close();
-      const inst = craftCard(state, card);
-      if (!inst) return;
-      refresh();
-      await playOpening([{ card, inst, isNew: true }], { onDownload: downloadCard });
-      refresh();
-    };
-  }));
+  m.el.querySelector("#ok").onclick = async () => {
+    m.close();
+    const got = craftRandom(state, CARDS);
+    if (!got) return;
+    refresh();
+    await playOpening([{ card: got.card, inst: got.inst, isNew: true }], { onDownload: downloadCard });
+    refresh();
+  };
 }
 
 // ── 存檔匯出／匯入 ──

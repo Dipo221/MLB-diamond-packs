@@ -19,7 +19,7 @@
   <div class="counters">
     <span>卡包 <b id="packCount">0</b></span>
     <span class="shard-c" title="鑽石碎片"><i class="ico-shard" data-size="20"></i>碎片 <b id="shardCount">0</b></span>
-    <span>收集 <b id="dexCount">0</b>/<b id="dexTotal">0</b></span>
+    <span>收集 <b id="dexCount">0</b></span>
   </div>
 </header>
 
@@ -58,7 +58,7 @@
         <div class="shard-box">
           <div class="shard-head"><i class="ico-shard" data-size="30"></i>鑽石碎片 <b id="shardCount2">0</b></div>
           <button class="btn ghost" id="shardPack">用 5 碎片換 1 包</button>
-          <button class="btn ghost" id="shardCraft">指定兌換還沒有的球員（30 碎片）</button>
+          <button class="btn ghost" id="shardCraft">隨機兌換一位新球員（30 碎片）</button>
           <p class="hint" id="shardHint">重複的卡可以在圖鑑分解成碎片。</p>
         </div>
         <div class="info-box">
@@ -68,30 +68,35 @@
             <tr><td><span class="dot rare"></span>★ RARE</td><td>25%</td></tr>
             <tr><td><span class="dot legend"></span>★★★ LEGEND</td><td>5%</td></tr>
           </table>
-          <p class="hint">卡池 <b id="poolSize"></b> 位 2026 球員，每包一張，平均抽出。</p>
+          <p class="hint">每包一張 2026 球員卡，每位球員抽到的機會都一樣。</p>
         </div>
       </div>
     </div>
   </section>
 
   <section id="view-dex" class="view">
-    <div class="dex-head">
-      <div class="progress"><div class="bar" id="dexBar"></div></div>
-      <div class="dex-stats" id="dexStats"></div>
-      <div class="filters">
-        <select id="dexFilter">
-          <option value="all">全部</option>
-          <option value="owned">已收集</option>
-          <option value="missing">未收集</option>
-        </select>
-        <select id="dexSort">
+    <div class="dex-bar">
+      <div class="dex-tabs">
+        <button data-side="H" class="active">打者 <b id="dexNH">0</b></button>
+        <button data-side="P">投手 <b id="dexNP">0</b></button>
+      </div>
+      <div class="dex-chips" id="dexChips"></div>
+      <div class="dex-tools">
+        <select id="dexSort" aria-label="排序">
+          <option value="recent">最近抽到</option>
+          <option value="war">依 WAR</option>
           <option value="team">依球隊</option>
           <option value="pos">依守位</option>
-          <option value="war">依 WAR</option>
-          <option value="recent">最近抽到</option>
         </select>
-        <button class="btn ghost small" id="dexDupes"><i class="ico-shard" data-size="18"></i>一鍵分解重複卡</button>
+        <div class="mode-toggle">
+          <button data-mode="grid" title="卡片" aria-label="卡片">▦</button>
+          <button data-mode="list" title="清單" aria-label="清單">☰</button>
+        </div>
       </div>
+    </div>
+    <div class="dex-sum">
+      <span class="dex-stats" id="dexStats"></span>
+      <button class="btn ghost small" id="dexDupes"><i class="ico-shard" data-size="18"></i>一鍵分解重複卡</button>
     </div>
     <div class="dex-grid" id="dexGrid"></div>
   </section>
@@ -101,7 +106,7 @@
   <section id="view-settings" class="view">
     <div class="soon">
       <h2>開包動畫預覽</h2>
-      <p>不扣卡包、不存進收藏，用來看各種稀有度的動畫。</p>
+      <p>不扣卡包、不存進收藏，用來看各種稀有度的動畫（用你已經有的球員）。</p>
       <p><button class="btn ghost" data-demo="COMMON">COMMON</button>
          <button class="btn ghost" data-demo="RARE">★ RARE</button>
          <button class="btn ghost" data-demo="LEGEND">★★★ LEGEND</button>
