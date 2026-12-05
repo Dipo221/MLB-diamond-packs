@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NUMBER_FIX = {"trevor-rogers": "28"}  # MLB 資料沒有背號的球員，手動補（2026-12-05 使用者提供）
 STATS = {
     "hitter": [("AVG", "bat", "AVG"), ("HR", "bat", "HR"), ("OPS", "bat", "OPS"), ("WAR", None, "war")],
     "SP": [("ERA", "pit", "ERA"), ("SO", "pit", "SO"), ("WHIP", "pit", "WHIP"), ("WAR", None, "war")],
@@ -72,7 +73,7 @@ def main():
         cards.append({
             "id": e["id"], "slug": e["slug"], "name": p["name"], "team": e["team"],
             "primary": t["primary"], "secondary": t["secondary"],
-            "pos": e["pos"], "eligible": eligible, "number": p.get("number") or "",
+            "pos": e["pos"], "eligible": eligible, "number": p.get("number") or NUMBER_FIX.get(e["slug"], ""),
             "bt": f"{p.get('bats') or '?'}/{p.get('throws') or '?'}",
             "line": season_line(p, kind, lg["season"]), "stats": stats,
             "war": p["war"], "tier": e.get("tier", "STAR"), "art": final or arts, "provisional": not final and bool(arts),

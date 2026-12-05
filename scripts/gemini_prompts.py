@@ -93,7 +93,10 @@ PIT_POSES = [
      "side view, wide shot showing the full stride"),
 ]
 
-CAP = {"CIN": "#C6011F"}  # 帽子不是隊色裡較深那個的球隊（2026-12-05 使用者：紅人是紅帽）
+# 帽子不是「隊色裡較深那個的素色帽」的球隊：色碼＝素色帽；文字＝整句帽子描述（打者頭盔仍用素色深隊色）
+CAP = {"CIN": "#C6011F",  # 2026-12-05 使用者：紅人是紅帽
+       "WSH": "#AB0003",  # 國民主場紅帽（使用者給的 Cavalli 照片）
+       "BAL": "black baseball cap with a plain WHITE front panel and an orange brim"}  # 2026-12-05 使用者：金鶯帽子前片是白的
 
 NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini 比較不會看錯
     "black": "#111111", "white": "#F5F5F5", "light gray": "#C8C8C8", "silver": "#C4CED4", "gray": "#808080",
@@ -185,7 +188,9 @@ def prompt(c, k, bio=None):
         who = (f"MLB pitcher {c['name']}, a {arm.upper()}-handed pitcher (throws with his {arm.upper()} hand, "
                f"glove on his {glove.upper()} hand)")
         action = action.format(arm=arm, glove=glove)
-        gear = f"plain {color(CAP.get(c['team'], dark))} baseball cap with NO logo or letter, plain brown leather glove with no logo"
+        cap = CAP.get(c["team"], dark)
+        cap = f"plain {color(cap)} baseball cap" if cap.startswith("#") else cap
+        gear = f"{cap} with NO logo or letter, plain brown leather glove with no logo"
     else:
         hand = "LEFT" if bats == "L" else "RIGHT"
         front, back = ("right", "left") if hand == "LEFT" else ("left", "right")

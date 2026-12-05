@@ -165,4 +165,9 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-05：使用者要求拿掉設定頁的「開包動畫預覽」（連同 `demoPulls`、GAME_DESIGN §7 第 8 點），設定頁只留音效開關；球季挑戰對手先發的成績改到名字下一行；球季成績表太寬時只在表格內左右滑（`.tbl-scroll`，名字欄固定），不再撐寬整頁讓區塊寬窄不一。
 - 2026-12-05：圖鑑排序拿掉「依球隊」（使用者：照字母排找不到人），改加「依稀有度」（依最好那張 LEGEND→RARE→COMMON，分組標題用稀有度顏色）與「收藏優先」（有收藏的在上面，兩種都有時分「♥ 收藏／其他」）；有收藏的球員縮圖左上角加 ♥（GAME_DESIGN §4.6）。
 - 2026-12-05：牛棚只放後援投手（使用者要求，GAME_DESIGN §6.1）：先發投手 2026 救援 ≥10 場或佔出賽 20% 以上才加 `RP`（`build_cards.py`，目前 Montero、Alvarez）；野手上去投的（Sanoja）不算投手；二刀流不能進牛棚。舊存檔牛棚裡不符合的人在 `renderBattle` 讀隊伍時清空。這次 `cards.json` 只改了 eligible，沒把工作區裡還沒提交的新插畫帶進去。
-- 下一步：額度重置後，Antigravity 依 `python3 scripts/art_todo.py` 從 `zack-wheeler` 繼續畫剩餘 90 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。
+- 2026-12-05：Antigravity 16:10 自動接力完成 8 張正式無字風格 D 插畫（全部檢查無字無隊徽並更新 `cards.json`）：
+  1. 清空 `art/修改清單.md` 全部 3 項教士白底咖啡條紋主場版（原咖啡色版均保留不動，全數附臉部參考照）：`fernando-tatis-jr`（`gemini-02.png`，局部修除胸口多餘字母與袖標）、`mason-miller`（`gemini-02.png`）、`jackson-merrill`（`gemini-03.png`）。
+  2. 完成 5 位新球員（`gemini-01.png`，全數照最新 `data/uniforms.txt` 制服）：`zack-wheeler`、`willson-contreras`（紅襪白色主場）、`matt-olson`（附照）、`trevor-rogers`（卡池資料無背號，正面素面無號）、`cade-cavalli`，累計進度 **65 / 150**（還差 85 位）。
+  3. 第 6 位新球員 `zach-neto` 碰到生圖週額度上限（HTTP 429，約 **145 小時 39 分**後重置，約 2026-12-11 18:01）暫停；因距離重置超過 6 天，暫未自動排程，待使用者決定是否排 6 天後接力或改用 API。
+- 2026-12-05：使用者審 Antigravity 16:10 這批：Wheeler、Contreras、Olson、教士條紋 3 張通過（Wheeler 鞋上小勾勾不用修）。`cade-cavalli`、`trevor-rogers` 依使用者照片用 API 重畫：Cavalli 用抬腿那張，裁邊後修成紅帽、長褲不露襪子；Rogers v1＝跨步拉臂、v2＝抬腿那張畫成右投 → 水平翻轉＋修回背號 28。`build_cards.py` 加 `NUMBER_FIX`（Rogers 資料沒有背號，使用者給 28）；提示詞 `CAP`：國民紅帽、金鶯黑帽白前片橘帽簷。API 累計約 2.15 美元。
+- 下一步：依 `python3 scripts/art_todo.py` 從 `zach-neto` 繼續畫剩餘 85 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。
