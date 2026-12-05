@@ -1,6 +1,24 @@
 // 對戰模擬：逐打席擲骰（GAME_DESIGN.md §6.3）。瀏覽器和 Node 都能用（Node 用來校準）。
 export const EVENTS = ["SO", "BB", "HBP", "1B", "2B", "3B", "HR"];
 export const BOOST = { COMMON: 0, RARE: 0.05, LEGEND: 0.10 };
+// 隊伍加成（GAME_DESIGN.md §6.7）：同一隊 2 位以上成一組，每位依稀有度給點數，這組每位加 點數 × 0.5%，最多 5%
+export const TEAM_PTS = { COMMON: 1, RARE: 2, LEGEND: 3 };
+export const TEAM_PER_PT = 0.005, TEAM_CAP = 0.05;
+// members: [{ team, pid, rarity }]（同一位球員排兩格只算一次）→ { 隊伍: { n, pts, bonus } }
+export function teamBonuses(members) {
+  const seen = new Set(), g = {};
+  for (const m of members) {
+    if (seen.has(m.pid)) continue;
+    seen.add(m.pid);
+    (g[m.team] ??= { n: 0, pts: 0 }).n++;
+    g[m.team].pts += TEAM_PTS[m.rarity] || 1;
+  }
+  for (const k of Object.keys(g)) {
+    if (g[k].n < 2) delete g[k];
+    else g[k].bonus = Math.min(TEAM_CAP, g[k].pts * TEAM_PER_PT);
+  }
+  return g;
+}
 const POSITIONS = ["C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH"];
 
 // 跑壘的調整參數：用 tests/calibrate.mjs 校準到 2026 真實每場得分
@@ -138,7 +156,9 @@ export function playGame(data, away, home, { rng = Math.random, log = true } = {
         const bl = box[bt].bat[bi];
         const pit = st.cur, pl = st.line;
         const bRates = P[batter.pid].bat, pRates = P[pit.pid].pit;
-        const ev = roll(paProbs(L, bRates, pRates, BOOST[batter.rarity] || 0, BOOST[pit.rarity] || 0), rng);
+        // 稀有度加成＋隊伍加成（tb，GAME_DESIGN.md §6.7）相加
+        const ev = roll(paProbs(L, bRates, pRates, (BOOST[batter.rarity] || 0) + (batter.tb || 0),
+          (BOOST[pit.rarity] || 0) + (pit.tb || 0)), rng);
         pl.BF++;
         let runs = 0, rbi = 0, kind = ev;
         const scoreRunner = (idx) => { box[bt].bat[idx].R++; runs++; };

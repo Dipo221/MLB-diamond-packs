@@ -4,6 +4,8 @@
 - 卡面數字全部直接從 data/league-2026.json 取，不經手改。
 - 插畫：掃 art/<slug>/ 底下的 .png/.jpg/.webp（檔名 _ 開頭的跳過）。
   檔名含 "hw12" 的標成暫用（provisional）。
+- 卡池 150 位全部寫進來（畫圖腳本要讀），但遊戲只用有插畫的（main.js 過濾）：畫好才「上線」。
+- tier：球員星等（pool.json 給的），開卡依星等加權（store.js TIER_ODDS）。
 - 二刀流（TWP）：卡面預設是打者（打擊數據）；檔名 pitch- 開頭的是投手版插畫，和投手數據一起放在 "pitch"，
   排在投手格、或在圖鑑／開卡包按「看投手」時換上（不算收藏版本，抽卡不會抽到）。
 用法：python3 scripts/build_cards.py
@@ -65,7 +67,7 @@ def main():
             "pos": e["pos"], "eligible": p["pos"], "number": p.get("number") or "",
             "bt": f"{p.get('bats') or '?'}/{p.get('throws') or '?'}",
             "line": season_line(p, kind, lg["season"]), "stats": stats,
-            "war": p["war"], "art": final or arts, "provisional": not final and bool(arts),
+            "war": p["war"], "tier": e.get("tier", "STAR"), "art": final or arts, "provisional": not final and bool(arts),
         })
         if twp:
             cards[-1]["pitch"] = {"line": season_line(p, "SP", lg["season"]), "stats": stat_list(p, "SP"),
@@ -73,7 +75,7 @@ def main():
     out = {"season": lg["season"], "source": lg["source"], "fetched": lg["fetched"], "cards": cards}
     (ROOT / "data" / "cards.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     with_art = sum(1 for c in cards if c["art"])
-    print(f"data/cards.json：{len(cards)} 張卡，{with_art} 位有插畫（{sum(c['provisional'] for c in cards)} 位暫用）")
+    print(f"data/cards.json：卡池 {len(cards)} 位，{with_art} 位有插畫（遊戲裡只出現有插畫的；{sum(c['provisional'] for c in cards)} 位暫用）")
 
 
 if __name__ == "__main__":

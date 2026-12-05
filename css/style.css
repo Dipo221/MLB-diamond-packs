@@ -360,6 +360,9 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .order button:disabled { opacity: .25; cursor: default; }
 .strength { margin-top: 20px; background: var(--panel); padding: 14px 18px; border-radius: 12px; }
 .strength h4 { margin: 0 0 8px; }
+.team-bonus ul { margin: 0 0 6px; padding-left: 18px; }
+.team-bonus li { margin: 2px 0; }
+.team-bonus .hint { margin: 0; font-size: 13px; }
 .bar-row { display: grid; grid-template-columns: 70px 1fr 44px; gap: 10px; align-items: center; margin: 4px 0; font-family: "Oswald"; }
 .bar-row span { color: var(--accent); letter-spacing: -1px; }
 .bar-row .bar { height: 10px; background: #2a3240; border-radius: 99px; overflow: hidden; }

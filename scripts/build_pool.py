@@ -7,7 +7,12 @@
 3. 守位保底：每個守位至少 MIN_POS 位、SP 至少 MIN_SP 位、RP 至少 MIN_RP 位，不夠就補該守位 WAR 最高的。
 4. 剩下的名額依 WAR 由高到低補滿 SIZE。
 
-用法：python3 scripts/build_pool.py [--size 50]
+擴充（2026-12-05 使用者決定，GAME_DESIGN.md §3.1）：
+5. 已經在 data/pool.json 的球員全部保留（抽到的卡不會消失），每隊再依 WAR 由高到低補到 --per-team 位。
+6. 依 WAR 排名分球員星等：前 1/3「明星」、中間「主力」、後 1/3「角色」（開卡先擲星等，見 store.js）；pool_must.txt 的球員固定當明星。
+
+用法：python3 scripts/build_pool.py [--per-team 5]      （保留現有卡池往上加）
+      python3 scripts/build_pool.py --rebuild [--size 50]（照規則 1～4 從頭選，會換掉現有球員，小心）
 """
 import argparse
 import json
@@ -34,7 +39,10 @@ def main_pos(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", type=int, default=50)
-    size = ap.parse_args().size
+    ap.add_argument("--per-team", type=int, default=5)
+    ap.add_argument("--rebuild", action="store_true")
+    args = ap.parse_args()
+    size = args.size
     lg = json.loads((ROOT / "data" / "league-2026.json").read_text(encoding="utf-8"))
     players = [p for p in lg["players"].values() if p.get("team")]
     for p in players:
@@ -50,6 +58,12 @@ def main():
         if p["id"] not in chosen:
             chosen[p["id"]] = (p, why)
 
+    by_id = {p["id"]: p for p in players}
+    pool_file = ROOT / "data" / "pool.json"
+    if pool_file.exists() and not args.rebuild:  # 現有卡池全部保留
+        for e in json.loads(pool_file.read_text(encoding="utf-8"))["players"]:
+            add(by_id[e["id"]], e.get("why", "原有"))
+        size = len(chosen)  # 不再依 WAR 補滿，只做每隊補人
     for n in must:
         add(by_name[n], "一定收")
     for abbr in sorted({p["team"] for p in players}):
@@ -69,17 +83,32 @@ def main():
         if len(chosen) >= size:
             break
         add(p, "WAR 補滿")
+    if not args.rebuild:  # 每隊補到 per_team 位
+        for abbr in sorted({p["team"] for p in players}):
+            n = sum(1 for p, _ in chosen.values() if p["team"] == abbr)
+            for p in sorted((p for p in players if p["team"] == abbr), key=lambda p: -p["war"]):
+                if n >= args.per_team:
+                    break
+                if p["id"] not in chosen:
+                    add(p, "每隊補人")
+                    n += 1
 
     pool = []
-    for p, why in sorted(chosen.values(), key=lambda pw: -pw[0]["war"]):
+    ordered = sorted(chosen.values(), key=lambda pw: (-pw[0]["war"], pw[0]["id"]))
+    third = len(ordered) / 3
+    for k, (p, why) in enumerate(ordered):
+        tier = "STAR" if k < third else "CORE" if k < 2 * third else "ROLE"  # 明星／主力／角色
+        if p["name"] in must:  # pool_must.txt 的球員固定當明星（使用者決定：Judge 2026 WAR 只有 2.0 也算明星）
+            tier = "STAR"
         pool.append({"id": p["id"], "slug": p["slug"], "name": p["name"], "team": p["team"],
-                     "pos": p["main"], "war": p["war"], "why": why})
+                     "pos": p["main"], "war": p["war"], "tier": tier, "why": why})
     out = {"season": lg["season"], "size": len(pool), "players": pool}
     (ROOT / "data" / "pool.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     from collections import Counter
     print(f"卡池 {len(pool)} 位；守位分布：", dict(Counter(p["pos"] for p in pool)))
+    print("星等：", dict(Counter(p["tier"] for p in pool)), " 每隊：", sorted(Counter(p["team"] for p in pool).values()))
     for p in pool:
-        print(f"  {p['name']:<24}{p['team']:<5}{p['pos']:<4}WAR {p['war']:>4}  {p['why']}")
+        print(f"  {p['name']:<24}{p['team']:<5}{p['pos']:<4}WAR {p['war']:>4}  {p['tier']:<5}{p['why']}")
 
 
 if __name__ == "__main__":

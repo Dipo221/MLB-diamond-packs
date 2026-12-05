@@ -1,7 +1,7 @@
 import { fontsReady, renderCard, asRole } from "./card.js";
 import { load, save, openPacks, demoPulls, claimDaily, lockNewArt, today, DAILY_PACKS,
   SHARD_VALUE, SHARD_PACK, SHARD_UPGRADE, SHARD_CRAFT, lockReason, disassemble, extraCopies,
-  shardsToPack, upgradeCard, craftRandom, toggleFav } from "./store.js";
+  shardsToPack, upgradeCard, craftRandom, toggleFav, setTierSizes, STAR_PITY } from "./store.js";
 import { playOpening, makeCard3d, downloadCard } from "./pack.js";
 import { soundOn, setSound } from "./sfx.js";
 import { initBattle, renderBattle, setState as setBattleState, modal } from "./battle.js";
@@ -23,7 +23,9 @@ const thumbCache = new Map();
 
 async function init() {
   DATA = await (await fetch("data/cards.json")).json();
-  CARDS = DATA.cards;
+  setTierSizes(DATA.cards);
+  // 卡池裡還沒有插畫的球員不上線：抽不到、兌換不到、也不出現在任何地方（GAME_DESIGN.md §3.1）
+  CARDS = DATA.cards.filter((c) => c.art.length);
   byId = new Map(CARDS.map((c) => [c.id, c]));
   await fontsReady();
   state = load();
@@ -111,6 +113,8 @@ function refresh() {
   $("#ehShard").disabled = state.shards < SHARD_PACK;
   const owned = new Set(state.cards.map((c) => c.pid));
   $("#dexCount").textContent = owned.size;
+  const left = STAR_PITY - state.pity;
+  $("#pityHint").textContent = left <= 1 ? "★ 下一包保證開出明星球員！" : `再 ${left} 包內保證開出一位明星球員`;
   $("#shardCount").textContent = $("#shardCount2").textContent = state.shards;
   $("#shardPack").disabled = state.shards < SHARD_PACK;
   const full = owned.size >= CARDS.length;

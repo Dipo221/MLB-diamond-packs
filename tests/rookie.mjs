@@ -2,7 +2,12 @@
 import { readFileSync } from "node:fs";
 import { estimate, POSITIONS } from "../js/sim.js";
 const data = JSON.parse(readFileSync(process.argv[2] || new URL("../data/battle-2026.json", import.meta.url)));
-const cards = JSON.parse(readFileSync(new URL("../data/cards.json", import.meta.url))).cards;
+import { setTierSizes, pickCard } from "../js/store.js";
+import { webcrypto } from "node:crypto";
+globalThis.crypto ??= webcrypto;  // store.js 的亂數用瀏覽器的 crypto（Node 18 沒有全域的）
+const allCards = JSON.parse(readFileSync(new URL("../data/cards.json", import.meta.url))).cards;
+setTierSizes(allCards);
+const cards = allCards.filter((c) => c.art.length);  // 跟遊戲一樣：有插畫的才上線
 const empty = { name: "我的隊伍", abbr: "ME", lineup: POSITIONS.map((pos) => ({ pos, empty: true })), sp: null, pen: [null, null, null] };
 const tiers = [1, 2, 3, 4, 5].map((t) => Object.values(data.teams).filter((x) => x.tier === t).map((x) => x.abbr));
 function row(label, spec) {
@@ -13,7 +18,7 @@ row("全部臨時球員", empty);
 // 隨機抽 10 張卡、放進能放的位置
 for (let k = 0; k < 3; k++) {
   const spec = structuredClone(empty);
-  const pulls = Array.from({ length: 10 }, () => cards[Math.floor(Math.random() * cards.length)]);
+  const pulls = Array.from({ length: 10 }, () => pickCard(cards));
   for (const c of pulls) {
     if (["SP", "TWP"].includes(c.pos) && !spec.sp) { spec.sp = { pid: c.id, rarity: "COMMON" }; continue; }
     if (c.pos === "RP") { const i = spec.pen.findIndex((x) => !x); if (i >= 0) spec.pen[i] = { pid: c.id, rarity: "COMMON" }; continue; }

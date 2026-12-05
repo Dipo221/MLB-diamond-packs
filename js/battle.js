@@ -1,5 +1,5 @@
 // 組隊＋挑戰真實球隊＋系列賽（GAME_DESIGN.md §6）
-import { buildSide, opponentSpec, playGame, estimate } from "./sim.js";
+import { buildSide, opponentSpec, playGame, estimate, teamBonuses } from "./sim.js";
 import { save, seriesReward, HITTER_SLOTS, SP_SLOTS, TIER_REWARD, BATTLE_DAILY_CAP, today } from "./store.js";
 import { renderSeason } from "./season.js";
 import { renderCard, asRole } from "./card.js";
@@ -83,16 +83,33 @@ function statLine(card, role = "B") {
 }
 
 // gameNo：第幾場（從 0 算），決定由輪值第幾號先發
+// 隊伍加成的說明框：有成組才列出，沒有就提示怎麼拿
+function teamBonusBox() {
+  const g = Object.entries(myTeamBonus()).sort((a, b) => b[1].bonus - a[1].bonus || b[1].n - a[1].n);
+  const pct = (x) => `${(x * 100).toFixed(1).replace(/\.0$/, "")}%`;
+  return `<div class="strength team-bonus"><h4>隊伍加成</h4>${g.length
+    ? `<ul>${g.map(([abbr, x]) => `<li><b>${abbr}</b> ${x.n} 位 → 每位 ＋${pct(x.bonus)}${x.bonus >= 0.05 ? "（已封頂）" : ""}</li>`).join("")}</ul>`
+    : ""}<p class="hint">同一隊 2 位以上就有加成：COMMON 1 點、RARE 2 點、LEGEND 3 點，每點 ＋0.5%，最多 ＋5%，和稀有度加成相加。</p></div>`;
+}
+
+// 隊伍加成：看 17 格全部（GAME_DESIGN.md §6.7）
+export function myTeamBonus() {
+  const members = Object.keys(S.team.slots).map(entry).filter(Boolean)
+    .map((e) => ({ team: e.card.team, pid: e.card.id, rarity: e.inst.rarity }));
+  return teamBonuses(members);
+}
 export function mySpec(gameNo = 0) {
   const sp = entry(SP_SLOTS[gameNo % SP_SLOTS.length]);
+  const tb = myTeamBonus();
+  const one = (e, extra = {}) => ({ pid: e.card.id, rarity: e.inst.rarity, tb: tb[e.card.team]?.bonus || 0, ...extra });
   return {
     ...ME,
     lineup: S.team.order.map((slot) => {
       const e = entry(slot);
-      return e ? { pid: e.card.id, pos: slot, rarity: e.inst.rarity } : { pos: slot, empty: true };
+      return e ? one(e, { pos: slot }) : { pos: slot, empty: true };
     }),
-    sp: sp ? { pid: sp.card.id, rarity: sp.inst.rarity } : null,
-    pen: ["RP1", "RP2", "RP3"].map((k) => (entry(k) ? { pid: entry(k).card.id, rarity: entry(k).inst.rarity } : null)),
+    sp: sp ? one(sp) : null,
+    pen: ["RP1", "RP2", "RP3"].map((k) => (entry(k) ? one(entry(k)) : null)),
   };
 }
 
@@ -158,6 +175,7 @@ function renderTeam(el) {
         <div class="row"><button class="btn" id="autoTeam">自動組隊</button>
           <button class="btn ghost" id="autoOrder">自動排打序</button>
           <button class="btn ghost" id="clearTeam">清空</button></div>
+        ${teamBonusBox()}
         <div class="strength" id="strength"><span class="hint">計算預估勝率中…</span></div>
       </div>
     </div>`;

@@ -5,7 +5,12 @@ import { buildSide, playGame, POSITIONS } from "../js/sim.js";
 const data = JSON.parse(readFileSync(new URL("../data/battle-2026.json", import.meta.url)));
 const sea = JSON.parse(readFileSync(new URL("../data/season-2026.json", import.meta.url)));
 for (const [pid, p] of Object.entries(sea.players)) data.players[pid] = { ...data.players[pid], ...p };
-const cards = JSON.parse(readFileSync(new URL("../data/cards.json", import.meta.url))).cards;
+import { setTierSizes, pickCard } from "../js/store.js";
+import { webcrypto } from "node:crypto";
+globalThis.crypto ??= webcrypto;  // store.js 的亂數用瀏覽器的 crypto（Node 18 沒有全域的）
+const allCards = JSON.parse(readFileSync(new URL("../data/cards.json", import.meta.url))).cards;
+setTierSizes(allCards);
+const cards = allCards.filter((c) => c.art.length);  // 跟遊戲一樣：有插畫的才上線
 const TEAM = process.argv[2] || "NYY", N = +(process.argv[3] || 5);
 
 const empty = () => ({ name: "我", abbr: "MY", lineup: POSITIONS.map((pos) => ({ pos, empty: true })), rot: [null, null, null, null, null], pen: [null, null, null] });
@@ -31,7 +36,7 @@ console.log(`接手 ${TEAM}（真實 ${data.teams[TEAM].w}-${data.teams[TEAM].l}
 row("全部臨時球員", empty());
 for (let k = 0; k < 3; k++) {  // 隨機 10 張
   const spec = empty();
-  for (const c of Array.from({ length: 10 }, () => cards[Math.floor(Math.random() * cards.length)])) {
+  for (const c of Array.from({ length: 10 }, () => pickCard(cards))) {
     if (["SP", "TWP"].includes(c.pos)) { const i = spec.rot.findIndex((x) => !x); if (i >= 0) { spec.rot[i] = { pid: c.id, rarity: "COMMON" }; continue; } }
     if (c.pos === "RP") { const i = spec.pen.findIndex((x) => !x); if (i >= 0) spec.pen[i] = { pid: c.id, rarity: "COMMON" }; continue; }
     const slot = spec.lineup.find((s) => s.empty && c.eligible.includes(s.pos));

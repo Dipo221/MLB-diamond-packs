@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "size": 50,
+ "size": 150,
  "players": [
   {
    "id": 691718,
@@ -9,6 +9,7 @@
    "team": "CHC",
    "pos": "CF",
    "war": 10.6,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -18,6 +19,7 @@
    "team": "KC",
    "pos": "SS",
    "war": 7.0,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -27,6 +29,7 @@
    "team": "HOU",
    "pos": "LF",
    "war": 6.8,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -36,6 +39,7 @@
    "team": "LAD",
    "pos": "TWP",
    "war": 6.6,
+   "tier": "STAR",
    "why": "一定收"
   },
   {
@@ -45,6 +49,7 @@
    "team": "MIL",
    "pos": "SP",
    "war": 6.6,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -54,15 +59,7 @@
    "team": "CIN",
    "pos": "SS",
    "war": 6.4,
-   "why": "球隊代表"
-  },
-  {
-   "id": 693645,
-   "slug": "cam-schlittler",
-   "name": "Cam Schlittler",
-   "team": "NYY",
-   "pos": "SP",
-   "war": 6.2,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -72,15 +69,17 @@
    "team": "PHI",
    "pos": "SP",
    "war": 6.2,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
-   "id": 672640,
-   "slug": "otto-lopez",
-   "name": "Otto Lopez",
-   "team": "MIA",
-   "pos": "SS",
-   "war": 5.9,
+   "id": 693645,
+   "slug": "cam-schlittler",
+   "name": "Cam Schlittler",
+   "team": "NYY",
+   "pos": "SP",
+   "war": 6.2,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -90,7 +89,18 @@
    "team": "MIL",
    "pos": "2B",
    "war": 5.9,
+   "tier": "STAR",
    "why": "WAR 補滿"
+  },
+  {
+   "id": 672640,
+   "slug": "otto-lopez",
+   "name": "Otto Lopez",
+   "team": "MIA",
+   "pos": "SS",
+   "war": 5.9,
+   "tier": "STAR",
+   "why": "球隊代表"
   },
   {
    "id": 519242,
@@ -99,16 +109,18 @@
    "team": "ATL",
    "pos": "SP",
    "war": 5.8,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
-   "id": 668227,
-   "slug": "randy-arozarena",
-   "name": "Randy Arozarena",
-   "team": "SEA",
-   "pos": "LF",
+   "id": 608324,
+   "slug": "alex-bregman",
+   "name": "Alex Bregman",
+   "team": "CHC",
+   "pos": "3B",
    "war": 5.5,
-   "why": "球隊代表"
+   "tier": "STAR",
+   "why": "WAR 補滿"
   },
   {
    "id": 656302,
@@ -117,6 +129,7 @@
    "team": "TOR",
    "pos": "SP",
    "war": 5.5,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -126,33 +139,17 @@
    "team": "PHI",
    "pos": "SP",
    "war": 5.5,
+   "tier": "STAR",
    "why": "SP 保底"
   },
   {
-   "id": 608324,
-   "slug": "alex-bregman",
-   "name": "Alex Bregman",
-   "team": "CHC",
-   "pos": "3B",
+   "id": 668227,
+   "slug": "randy-arozarena",
+   "name": "Randy Arozarena",
+   "team": "SEA",
+   "pos": "LF",
    "war": 5.5,
-   "why": "WAR 補滿"
-  },
-  {
-   "id": 672515,
-   "slug": "gabriel-moreno",
-   "name": "Gabriel Moreno",
-   "team": "AZ",
-   "pos": "C",
-   "war": 5.4,
-   "why": "球隊代表"
-  },
-  {
-   "id": 805808,
-   "slug": "kevin-mcgonigle",
-   "name": "Kevin McGonigle",
-   "team": "DET",
-   "pos": "SS",
-   "war": 5.4,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -162,6 +159,27 @@
    "team": "SD",
    "pos": "RF",
    "war": 5.4,
+   "tier": "STAR",
+   "why": "球隊代表"
+  },
+  {
+   "id": 672515,
+   "slug": "gabriel-moreno",
+   "name": "Gabriel Moreno",
+   "team": "AZ",
+   "pos": "C",
+   "war": 5.4,
+   "tier": "STAR",
+   "why": "球隊代表"
+  },
+  {
+   "id": 805808,
+   "slug": "kevin-mcgonigle",
+   "name": "Kevin McGonigle",
+   "team": "DET",
+   "pos": "SS",
+   "war": 5.4,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -171,6 +189,7 @@
    "team": "CWS",
    "pos": "3B",
    "war": 5.3,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -180,6 +199,7 @@
    "team": "TB",
    "pos": "3B",
    "war": 5.3,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -189,6 +209,7 @@
    "team": "LAD",
    "pos": "SP",
    "war": 5.2,
+   "tier": "STAR",
    "why": "SP 保底"
   },
   {
@@ -198,16 +219,8 @@
    "team": "BAL",
    "pos": "1B",
    "war": 5.0,
+   "tier": "STAR",
    "why": "球隊代表"
-  },
-  {
-   "id": 693307,
-   "slug": "dillon-dingler",
-   "name": "Dillon Dingler",
-   "team": "DET",
-   "pos": "C",
-   "war": 5.0,
-   "why": "C 保底"
   },
   {
    "id": 656876,
@@ -216,6 +229,7 @@
    "team": "TB",
    "pos": "SP",
    "war": 5.0,
+   "tier": "STAR",
    "why": "WAR 補滿"
   },
   {
@@ -225,15 +239,27 @@
    "team": "AZ",
    "pos": "SS",
    "war": 5.0,
+   "tier": "STAR",
    "why": "WAR 補滿"
   },
   {
-   "id": 800048,
-   "slug": "parker-messick",
-   "name": "Parker Messick",
-   "team": "CLE",
-   "pos": "SP",
+   "id": 693307,
+   "slug": "dillon-dingler",
+   "name": "Dillon Dingler",
+   "team": "DET",
+   "pos": "C",
+   "war": 5.0,
+   "tier": "STAR",
+   "why": "C 保底"
+  },
+  {
+   "id": 664040,
+   "slug": "brandon-lowe",
+   "name": "Brandon Lowe",
+   "team": "PIT",
+   "pos": "2B",
    "war": 4.9,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -243,15 +269,17 @@
    "team": "LAA",
    "pos": "SP",
    "war": 4.9,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
-   "id": 664040,
-   "slug": "brandon-lowe",
-   "name": "Brandon Lowe",
-   "team": "PIT",
-   "pos": "2B",
+   "id": 800048,
+   "slug": "parker-messick",
+   "name": "Parker Messick",
+   "team": "CLE",
+   "pos": "SP",
    "war": 4.9,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
@@ -261,6 +289,17 @@
    "team": "LAD",
    "pos": "SP",
    "war": 4.7,
+   "tier": "STAR",
+   "why": "WAR 補滿"
+  },
+  {
+   "id": 694192,
+   "slug": "jackson-chourio",
+   "name": "Jackson Chourio",
+   "team": "MIL",
+   "pos": "LF",
+   "war": 4.6,
+   "tier": "STAR",
    "why": "WAR 補滿"
   },
   {
@@ -270,16 +309,28 @@
    "team": "STL",
    "pos": "2B",
    "war": 4.6,
+   "tier": "STAR",
    "why": "球隊代表"
   },
   {
-   "id": 694192,
-   "slug": "jackson-chourio",
-   "name": "Jackson Chourio",
-   "team": "MIL",
-   "pos": "LF",
-   "war": 4.6,
+   "id": 671739,
+   "slug": "michael-harris-ii",
+   "name": "Michael Harris II",
+   "team": "ATL",
+   "pos": "CF",
+   "war": 4.5,
+   "tier": "STAR",
    "why": "WAR 補滿"
+  },
+  {
+   "id": 673548,
+   "slug": "seiya-suzuki",
+   "name": "Seiya Suzuki",
+   "team": "CHC",
+   "pos": "RF",
+   "war": 4.5,
+   "tier": "STAR",
+   "why": "每隊補人"
   },
   {
    "id": 681624,
@@ -288,6 +339,7 @@
    "team": "LAD",
    "pos": "CF",
    "war": 4.5,
+   "tier": "STAR",
    "why": "WAR 補滿"
   },
   {
@@ -297,16 +349,18 @@
    "team": "CWS",
    "pos": "2B",
    "war": 4.5,
+   "tier": "STAR",
    "why": "WAR 補滿"
   },
   {
-   "id": 671739,
-   "slug": "michael-harris-ii",
-   "name": "Michael Harris II",
-   "team": "ATL",
-   "pos": "CF",
-   "war": 4.5,
-   "why": "WAR 補滿"
+   "id": 670623,
+   "slug": "isaac-paredes",
+   "name": "Isaac Paredes",
+   "team": "HOU",
+   "pos": "3B",
+   "war": 4.4,
+   "tier": "STAR",
+   "why": "每隊補人"
   },
   {
    "id": 677649,
@@ -315,7 +369,28 @@
    "team": "TEX",
    "pos": "3B",
    "war": 4.4,
+   "tier": "STAR",
    "why": "球隊代表"
+  },
+  {
+   "id": 594798,
+   "slug": "jacob-degrom",
+   "name": "Jacob deGrom",
+   "team": "TEX",
+   "pos": "SP",
+   "war": 4.3,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 695505,
+   "slug": "chase-burns",
+   "name": "Chase Burns",
+   "team": "CIN",
+   "pos": "SP",
+   "war": 4.3,
+   "tier": "STAR",
+   "why": "每隊補人"
   },
   {
    "id": 701807,
@@ -324,7 +399,18 @@
    "team": "NYM",
    "pos": "RF",
    "war": 4.3,
+   "tier": "STAR",
    "why": "球隊代表"
+  },
+  {
+   "id": 682998,
+   "slug": "corbin-carroll",
+   "name": "Corbin Carroll",
+   "team": "AZ",
+   "pos": "RF",
+   "war": 4.2,
+   "tier": "STAR",
+   "why": "每隊補人"
   },
   {
    "id": 694973,
@@ -333,6 +419,7 @@
    "team": "PIT",
    "pos": "SP",
    "war": 4.2,
+   "tier": "STAR",
    "why": "一定收"
   },
   {
@@ -342,7 +429,38 @@
    "team": "NYY",
    "pos": "1B",
    "war": 4.2,
+   "tier": "STAR",
    "why": "1B 保底"
+  },
+  {
+   "id": 701538,
+   "slug": "jackson-merrill",
+   "name": "Jackson Merrill",
+   "team": "SD",
+   "pos": "CF",
+   "war": 4.2,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 571970,
+   "slug": "max-muncy",
+   "name": "Max Muncy",
+   "team": "LAD",
+   "pos": "3B",
+   "war": 4.1,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 650333,
+   "slug": "luis-arraez",
+   "name": "Luis Arraez",
+   "team": "PHI",
+   "pos": "2B",
+   "war": 4.1,
+   "tier": "STAR",
+   "why": "每隊補人"
   },
   {
    "id": 678882,
@@ -351,7 +469,68 @@
    "team": "BOS",
    "pos": "CF",
    "war": 4.1,
+   "tier": "STAR",
    "why": "球隊代表"
+  },
+  {
+   "id": 693433,
+   "slug": "bryan-woo",
+   "name": "Bryan Woo",
+   "team": "SEA",
+   "pos": "SP",
+   "war": 4.1,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 801139,
+   "slug": "payton-tolle",
+   "name": "Payton Tolle",
+   "team": "BOS",
+   "pos": "SP",
+   "war": 4.1,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 554430,
+   "slug": "zack-wheeler",
+   "name": "Zack Wheeler",
+   "team": "PHI",
+   "pos": "SP",
+   "war": 4.0,
+   "tier": "STAR",
+   "why": "每隊補人"
+  },
+  {
+   "id": 575929,
+   "slug": "willson-contreras",
+   "name": "Willson Contreras",
+   "team": "BOS",
+   "pos": "1B",
+   "war": 4.0,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 621566,
+   "slug": "matt-olson",
+   "name": "Matt Olson",
+   "team": "ATL",
+   "pos": "1B",
+   "war": 4.0,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669432,
+   "slug": "trevor-rogers",
+   "name": "Trevor Rogers",
+   "team": "BAL",
+   "pos": "SP",
+   "war": 4.0,
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 695578,
@@ -360,16 +539,58 @@
    "team": "WSH",
    "pos": "RF",
    "war": 4.0,
+   "tier": "CORE",
    "why": "球隊代表"
   },
   {
-   "id": 695600,
-   "slug": "carter-jensen",
-   "name": "Carter Jensen",
-   "team": "KC",
-   "pos": "C",
+   "id": 676917,
+   "slug": "cade-cavalli",
+   "name": "Cade Cavalli",
+   "team": "WSH",
+   "pos": "SP",
+   "war": 3.9,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 687263,
+   "slug": "zach-neto",
+   "name": "Zach Neto",
+   "team": "LAA",
+   "pos": "SS",
+   "war": 3.9,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 624133,
+   "slug": "ranger-suarez",
+   "name": "Ranger Suarez",
+   "team": "BOS",
+   "pos": "SP",
+   "war": 3.8,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 680757,
+   "slug": "steven-kwan",
+   "name": "Steven Kwan",
+   "team": "CLE",
+   "pos": "LF",
+   "war": 3.8,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 682928,
+   "slug": "cj-abrams",
+   "name": "CJ Abrams",
+   "team": "WSH",
+   "pos": "SS",
    "war": 3.7,
-   "why": "C 保底"
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 695243,
@@ -378,7 +599,78 @@
    "team": "SD",
    "pos": "RP",
    "war": 3.7,
+   "tier": "CORE",
    "why": "RP 保底"
+  },
+  {
+   "id": 695600,
+   "slug": "carter-jensen",
+   "name": "Carter Jensen",
+   "team": "KC",
+   "pos": "C",
+   "war": 3.7,
+   "tier": "CORE",
+   "why": "C 保底"
+  },
+  {
+   "id": 641343,
+   "slug": "jake-bauers",
+   "name": "Jake Bauers",
+   "team": "MIL",
+   "pos": "1B",
+   "war": 3.6,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 664034,
+   "slug": "ty-france",
+   "name": "Ty France",
+   "team": "SD",
+   "pos": "1B",
+   "war": 3.6,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 677587,
+   "slug": "brayan-rocchio",
+   "name": "Brayan Rocchio",
+   "team": "CLE",
+   "pos": "SS",
+   "war": 3.6,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 683002,
+   "slug": "gunnar-henderson",
+   "name": "Gunnar Henderson",
+   "team": "BAL",
+   "pos": "SS",
+   "war": 3.6,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 571448,
+   "slug": "nolan-arenado",
+   "name": "Nolan Arenado",
+   "team": "AZ",
+   "pos": "3B",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 641355,
+   "slug": "cody-bellinger",
+   "name": "Cody Bellinger",
+   "team": "NYY",
+   "pos": "LF",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 646240,
@@ -387,7 +679,238 @@
    "team": "SF",
    "pos": "1B",
    "war": 3.5,
+   "tier": "CORE",
    "why": "球隊代表"
+  },
+  {
+   "id": 665862,
+   "slug": "jazz-chisholm-jr",
+   "name": "Jazz Chisholm Jr.",
+   "team": "NYY",
+   "pos": "2B",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 668909,
+   "slug": "gavin-williams",
+   "name": "Gavin Williams",
+   "team": "CLE",
+   "pos": "SP",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 671976,
+   "slug": "tristan-peters",
+   "name": "Tristan Peters",
+   "team": "CWS",
+   "pos": "CF",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 677952,
+   "slug": "braxton-ashcraft",
+   "name": "Braxton Ashcraft",
+   "team": "PIT",
+   "pos": "SP",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 690997,
+   "slug": "nolan-mclean",
+   "name": "Nolan McLean",
+   "team": "NYM",
+   "pos": "SP",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 800050,
+   "slug": "chase-delauter",
+   "name": "Chase DeLauter",
+   "team": "CLE",
+   "pos": "RF",
+   "war": 3.5,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 543243,
+   "slug": "sonny-gray",
+   "name": "Sonny Gray",
+   "team": "BOS",
+   "pos": "SP",
+   "war": 3.4,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 621020,
+   "slug": "dansby-swanson",
+   "name": "Dansby Swanson",
+   "team": "CHC",
+   "pos": "SS",
+   "war": 3.4,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 665161,
+   "slug": "jeremy-pena",
+   "name": "Jeremy Peña",
+   "team": "HOU",
+   "pos": "SS",
+   "war": 3.4,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669358,
+   "slug": "shane-baz",
+   "name": "Shane Baz",
+   "team": "BAL",
+   "pos": "SP",
+   "war": 3.4,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 545361,
+   "slug": "mike-trout",
+   "name": "Mike Trout",
+   "team": "LAA",
+   "pos": "CF",
+   "war": 3.3,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 665833,
+   "slug": "oneil-cruz",
+   "name": "Oneil Cruz",
+   "team": "PIT",
+   "pos": "CF",
+   "war": 3.3,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 686948,
+   "slug": "drake-baldwin",
+   "name": "Drake Baldwin",
+   "team": "ATL",
+   "pos": "C",
+   "war": 3.3,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 593958,
+   "slug": "eduardo-rodriguez",
+   "name": "Eduardo Rodriguez",
+   "team": "AZ",
+   "pos": "SP",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 645261,
+   "slug": "sandy-alcantara",
+   "name": "Sandy Alcantara",
+   "team": "MIA",
+   "pos": "SP",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 673962,
+   "slug": "josh-jung",
+   "name": "Josh Jung",
+   "team": "TEX",
+   "pos": "3B",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 676475,
+   "slug": "alec-burleson",
+   "name": "Alec Burleson",
+   "team": "STL",
+   "pos": "1B",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 680732,
+   "slug": "sean-burke",
+   "name": "Sean Burke",
+   "team": "CWS",
+   "pos": "SP",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 682985,
+   "slug": "riley-greene",
+   "name": "Riley Greene",
+   "team": "DET",
+   "pos": "LF",
+   "war": 3.2,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 592332,
+   "slug": "kevin-gausman",
+   "name": "Kevin Gausman",
+   "team": "CHC",
+   "pos": "SP",
+   "war": 3.1,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 657277,
+   "slug": "logan-webb",
+   "name": "Logan Webb",
+   "team": "SF",
+   "pos": "SP",
+   "war": 3.1,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 665742,
+   "slug": "juan-soto",
+   "name": "Juan Soto",
+   "team": "NYM",
+   "pos": "LF",
+   "war": 3.1,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669003,
+   "slug": "garrett-mitchell",
+   "name": "Garrett Mitchell",
+   "team": "MIL",
+   "pos": "CF",
+   "war": 3.1,
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 686973,
@@ -396,7 +919,38 @@
    "team": "TOR",
    "pos": "RP",
    "war": 3.1,
+   "tier": "CORE",
    "why": "RP 保底"
+  },
+  {
+   "id": 666018,
+   "slug": "jonathan-aranda",
+   "name": "Jonathan Aranda",
+   "team": "TB",
+   "pos": "1B",
+   "war": 3.0,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 672960,
+   "slug": "kazuma-okamoto",
+   "name": "Kazuma Okamoto",
+   "team": "TOR",
+   "pos": "3B",
+   "war": 3.0,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 689414,
+   "slug": "liam-hicks",
+   "name": "Liam Hicks",
+   "team": "TB",
+   "pos": "C",
+   "war": 3.0,
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 807712,
@@ -405,7 +959,18 @@
    "team": "MIN",
    "pos": "2B",
    "war": 3.0,
+   "tier": "CORE",
    "why": "球隊代表"
+  },
+  {
+   "id": 607259,
+   "slug": "nick-martinez",
+   "name": "Nick Martinez",
+   "team": "TB",
+   "pos": "SP",
+   "war": 2.9,
+   "tier": "CORE",
+   "why": "每隊補人"
   },
   {
    "id": 661395,
@@ -414,16 +979,58 @@
    "team": "PHI",
    "pos": "RP",
    "war": 2.9,
+   "tier": "CORE",
    "why": "RP 保底"
   },
   {
-   "id": 703607,
-   "slug": "henry-bolte",
-   "name": "Henry Bolte",
-   "team": "ATH",
-   "pos": "CF",
+   "id": 668804,
+   "slug": "bryan-reynolds",
+   "name": "Bryan Reynolds",
+   "team": "PIT",
+   "pos": "LF",
+   "war": 2.9,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669302,
+   "slug": "logan-gilbert",
+   "name": "Logan Gilbert",
+   "team": "SEA",
+   "pos": "SP",
+   "war": 2.9,
+   "tier": "CORE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 808959,
+   "slug": "munetaka-murakami",
+   "name": "Munetaka Murakami",
+   "team": "CWS",
+   "pos": "1B",
+   "war": 2.9,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 665926,
+   "slug": "andres-gimenez",
+   "name": "Andrés Giménez",
+   "team": "TOR",
+   "pos": "SS",
    "war": 2.8,
-   "why": "球隊代表"
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669022,
+   "slug": "mackenzie-gore",
+   "name": "MacKenzie Gore",
+   "team": "TEX",
+   "pos": "SP",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
   },
   {
    "id": 670970,
@@ -432,7 +1039,78 @@
    "team": "SD",
    "pos": "RP",
    "war": 2.8,
+   "tier": "ROLE",
    "why": "RP 保底"
+  },
+  {
+   "id": 671737,
+   "slug": "taj-bradley",
+   "name": "Taj Bradley",
+   "team": "MIN",
+   "pos": "SP",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 672386,
+   "slug": "alejandro-kirk",
+   "name": "Alejandro Kirk",
+   "team": "TOR",
+   "pos": "C",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 686527,
+   "slug": "dominic-canzone",
+   "name": "Dominic Canzone",
+   "team": "SEA",
+   "pos": "RF",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 686797,
+   "slug": "brooks-lee",
+   "name": "Brooks Lee",
+   "team": "MIN",
+   "pos": "3B",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 691594,
+   "slug": "javier-sanoja",
+   "name": "Javier Sanoja",
+   "team": "MIA",
+   "pos": "3B",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 702070,
+   "slug": "noah-cameron",
+   "name": "Noah Cameron",
+   "team": "KC",
+   "pos": "SP",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 703607,
+   "slug": "henry-bolte",
+   "name": "Henry Bolte",
+   "team": "ATH",
+   "pos": "CF",
+   "war": 2.8,
+   "tier": "ROLE",
+   "why": "球隊代表"
   },
   {
    "id": 664983,
@@ -441,7 +1119,268 @@
    "team": "COL",
    "pos": "LF",
    "war": 2.7,
+   "tier": "ROLE",
    "why": "球隊代表"
+  },
+  {
+   "id": 669467,
+   "slug": "andre-pallante",
+   "name": "Andre Pallante",
+   "team": "STL",
+   "pos": "SP",
+   "war": 2.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 680869,
+   "slug": "zack-gelof",
+   "name": "Zack Gelof",
+   "team": "ATH",
+   "pos": "3B",
+   "war": 2.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 691023,
+   "slug": "jordan-walker",
+   "name": "Jordan Walker",
+   "team": "STL",
+   "pos": "RF",
+   "war": 2.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 694671,
+   "slug": "wyatt-langford",
+   "name": "Wyatt Langford",
+   "team": "TEX",
+   "pos": "LF",
+   "war": 2.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 621439,
+   "slug": "byron-buxton",
+   "name": "Byron Buxton",
+   "team": "MIN",
+   "pos": "CF",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 677594,
+   "slug": "julio-rodriguez",
+   "name": "Julio Rodríguez",
+   "team": "SEA",
+   "pos": "CF",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 680777,
+   "slug": "ryan-jeffers",
+   "name": "Ryan Jeffers",
+   "team": "MIN",
+   "pos": "C",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 681198,
+   "slug": "tj-rumfield",
+   "name": "TJ Rumfield",
+   "team": "COL",
+   "pos": "1B",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 681517,
+   "slug": "kyle-leahy",
+   "name": "Kyle Leahy",
+   "team": "STL",
+   "pos": "SP",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 695506,
+   "slug": "jac-caglianone",
+   "name": "Jac Caglianone",
+   "team": "KC",
+   "pos": "RF",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 700712,
+   "slug": "walbert-urena",
+   "name": "Walbert Ureña",
+   "team": "LAA",
+   "pos": "SP",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 701762,
+   "slug": "nick-kurtz",
+   "name": "Nick Kurtz",
+   "team": "ATH",
+   "pos": "1B",
+   "war": 2.6,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 672456,
+   "slug": "keider-montero",
+   "name": "Keider Montero",
+   "team": "DET",
+   "pos": "SP",
+   "war": 2.5,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 674841,
+   "slug": "andrew-alvarez",
+   "name": "Andrew Alvarez",
+   "team": "WSH",
+   "pos": "SP",
+   "war": 2.5,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 694738,
+   "slug": "landen-roupp",
+   "name": "Landen Roupp",
+   "team": "SF",
+   "pos": "SP",
+   "war": 2.5,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 696100,
+   "slug": "hunter-goodman",
+   "name": "Hunter Goodman",
+   "team": "COL",
+   "pos": "C",
+   "war": 2.5,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 805300,
+   "slug": "jakob-marsee",
+   "name": "Jakob Marsee",
+   "team": "MIA",
+   "pos": "CF",
+   "war": 2.5,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 608379,
+   "slug": "michael-wacha",
+   "name": "Michael Wacha",
+   "team": "KC",
+   "pos": "SP",
+   "war": 2.4,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 643289,
+   "slug": "mauricio-dubon",
+   "name": "Mauricio Dubón",
+   "team": "ATL",
+   "pos": "LF",
+   "war": 2.4,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 663567,
+   "slug": "peter-lambert",
+   "name": "Peter Lambert",
+   "team": "HOU",
+   "pos": "SP",
+   "war": 2.4,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 691587,
+   "slug": "eury-perez",
+   "name": "Eury Pérez",
+   "team": "MIA",
+   "pos": "SP",
+   "war": 2.4,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669127,
+   "slug": "shea-langeliers",
+   "name": "Shea Langeliers",
+   "team": "ATH",
+   "pos": "C",
+   "war": 2.3,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 696285,
+   "slug": "jacob-young",
+   "name": "Jacob Young",
+   "team": "WSH",
+   "pos": "CF",
+   "war": 2.3,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 596019,
+   "slug": "francisco-lindor",
+   "name": "Francisco Lindor",
+   "team": "NYM",
+   "pos": "SS",
+   "war": 2.2,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 681035,
+   "slug": "christian-scott",
+   "name": "Christian Scott",
+   "team": "NYM",
+   "pos": "SP",
+   "war": 2.1,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 681297,
+   "slug": "colton-cowser",
+   "name": "Colton Cowser",
+   "team": "BAL",
+   "pos": "CF",
+   "war": 2.1,
+   "tier": "ROLE",
+   "why": "每隊補人"
   },
   {
    "id": 592450,
@@ -450,7 +1389,118 @@
    "team": "NYY",
    "pos": "RF",
    "war": 2.0,
+   "tier": "STAR",
    "why": "一定收"
+  },
+  {
+   "id": 664285,
+   "slug": "framber-valdez",
+   "name": "Framber Valdez",
+   "team": "DET",
+   "pos": "SP",
+   "war": 2.0,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 685133,
+   "slug": "wade-meckler",
+   "name": "Wade Meckler",
+   "team": "LAA",
+   "pos": "LF",
+   "war": 2.0,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 691720,
+   "slug": "kyle-karros",
+   "name": "Kyle Karros",
+   "team": "COL",
+   "pos": "3B",
+   "war": 2.0,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 701398,
+   "slug": "sal-stewart",
+   "name": "Sal Stewart",
+   "team": "CIN",
+   "pos": "1B",
+   "war": 2.0,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 669477,
+   "slug": "casey-schmitt",
+   "name": "Casey Schmitt",
+   "team": "SF",
+   "pos": "LF",
+   "war": 1.9,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 686613,
+   "slug": "hunter-brown",
+   "name": "Hunter Brown",
+   "team": "HOU",
+   "pos": "SP",
+   "war": 1.9,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 805811,
+   "slug": "bryce-eldridge",
+   "name": "Bryce Eldridge",
+   "team": "SF",
+   "pos": "1B",
+   "war": 1.8,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 694249,
+   "slug": "cole-carrigg",
+   "name": "Cole Carrigg",
+   "team": "COL",
+   "pos": "CF",
+   "war": 1.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 695611,
+   "slug": "gage-jump",
+   "name": "Gage Jump",
+   "team": "ATH",
+   "pos": "SP",
+   "war": 1.7,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 671096,
+   "slug": "andrew-abbott",
+   "name": "Andrew Abbott",
+   "team": "CIN",
+   "pos": "SP",
+   "war": 1.4,
+   "tier": "ROLE",
+   "why": "每隊補人"
+  },
+  {
+   "id": 668709,
+   "slug": "jj-bleday",
+   "name": "JJ Bleday",
+   "team": "CIN",
+   "pos": "LF",
+   "war": 1.3,
+   "tier": "ROLE",
+   "why": "每隊補人"
   }
  ]
 }

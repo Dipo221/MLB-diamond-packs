@@ -78,7 +78,7 @@ def main():
     got, skip, none = [], [], []
     for c in cards:
         slug = c["slug"]
-        have = [p for p in DIR.glob(f"{slug}.*")]
+        have = [p for p in DIR.glob(f"{slug}.*")] + [p for p in (DIR / "_unusable").glob(f"{slug}.*")]  # 看過不能用的也不重抓
         if have and not args.force:
             skip.append(slug)
             continue

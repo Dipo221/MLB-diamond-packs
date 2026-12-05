@@ -33,6 +33,7 @@ function migrate(s) {
   s.season ??= null;                                   // 進行中的球季（GAME_DESIGN.md §6.6）
   s.seasonRec ??= { milestones: [], badges: {}, history: [] };
   s.shards ??= 0;                                      // 鑽石碎片（GAME_DESIGN.md §4.5）
+  s.pity ??= 0;                                        // 連續幾包沒開到明星（保底，GAME_DESIGN.md §3.1）
   return s;
 }
 
@@ -126,12 +127,37 @@ export function demoPulls(cards, n, rarity) {
   });
 }
 
+// 球員星等（GAME_DESIGN.md §3.1）：開卡先擲星等再從那一等平均抽。
+// 每位球員的權重＝星等機率 ÷ 整個卡池（含還沒畫好的）那一等的人數，
+// 所以還有球員沒上線時，已上線的人不會因為同等人少就被抽爆；全部畫好時剛好是 10%／30%／60%。
+export const TIER_ODDS = { STAR: 0.10, CORE: 0.30, ROLE: 0.60 };
+export const STAR_PITY = 10;  // 每 10 包內保底一位明星（2026-12-05 使用者決定）
+let tierSize = {};
+export function setTierSizes(allCards) {
+  tierSize = {};
+  for (const c of allCards) tierSize[c.tier] = (tierSize[c.tier] || 0) + 1;
+}
+const weight = (c) => (TIER_ODDS[c.tier] ?? 0.1) / (tierSize[c.tier] || 1);
+export function pickCard(cards) {
+  const total = cards.reduce((s, c) => s + weight(c), 0);
+  let r = rand() * total;
+  for (const c of cards) {
+    r -= weight(c);
+    if (r < 0) return c;
+  }
+  return cards[cards.length - 1];
+}
+
 // 開 n 包：先寫進存檔再播動畫，中途重新整理也不會掉卡
 export function openPacks(state, cards, n) {
   const out = [];
   const owned = new Set(state.cards.map((c) => c.pid));
+  const stars = cards.filter((c) => c.tier === "STAR");
   for (let i = 0; i < n && state.packs > 0; i++) {
-    const card = cards[randInt(cards.length)];
+    // 保底：前面連續 STAR_PITY−1 包都沒有明星，這包一定是明星（不管一次開幾包都一樣算）
+    const pity = state.pity >= STAR_PITY - 1 && stars.length > 0;
+    const card = pity ? stars[randInt(stars.length)] : pickCard(cards);
+    state.pity = card.tier === "STAR" ? 0 : state.pity + 1;
     const inst = makeInstance(card, state.nextSerial++, rollRarity());
     state.packs--;
     state.cards.push(inst);
