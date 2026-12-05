@@ -5,9 +5,10 @@
 #       彩色球衣不配灰褲（灰褲是客場，配起來很怪）。
 # 一律不畫隊徽、隊名字樣、帽子字母；背號由提示詞另外加。
 # 2026-12-04 使用者改：白襪改黑色球衣（白底條紋跟洋基太像）；守護者改紅色球衣（海軍藍球衣要配紅帽，不是藍帽）。
+# 2026-12-05 使用者改：紅襪改白色主場（白衣白褲配紅色滾邊）；教士改條紋主場（白底咖啡細條紋，咖啡色球衣留作另一個版本，要畫的話用淺一點的暖咖啡色）；紅人戴紅帽。
 # 第一版插畫（gemini-01）穿這套；之後的版本（gemini-02…）可以換別款（GAME_DESIGN §8）。
 NYY	white home jersey with thin navy pinstripes, NO number or lettering on the front (number on the back only)	white pants with thin navy pinstripes	navy socks
-BOS	red jersey with navy trim	plain white pants with navy piping	navy socks
+BOS	white home jersey with red trim	plain white pants with red piping	red socks
 TOR	royal blue jersey with white and red trim	plain white pants with royal blue piping	royal blue socks
 BAL	orange jersey with black trim	plain white pants with orange and black piping	black socks
 TB	navy jersey with light blue trim	plain white pants with navy piping	navy socks
@@ -32,7 +33,7 @@ MIL	cream home jersey with navy and gold trim	cream pants with navy piping	navy 
 PIT	black jersey with gold trim	plain white pants with black and gold piping	black socks
 STL	white home jersey with red trim	plain white pants with red piping	red socks
 LAD	white home jersey with Dodger blue trim and a red number on the front	plain white pants with Dodger blue piping	Dodger blue socks
-SD	brown jersey with gold trim	plain white pants with brown piping	brown socks
+SD	white home jersey with thin brown pinstripes and gold trim	white pants with thin brown pinstripes	brown socks
 SF	orange jersey with black trim	cream pants with black and orange piping	black socks
 AZ	Sedona red (brick red) jersey with black trim	plain white pants with red piping	black socks
 COL	purple jersey with black and silver trim	plain white pants with purple piping	black socks

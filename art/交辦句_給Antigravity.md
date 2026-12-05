@@ -1,20 +1,24 @@
 # 交辦句：請 Antigravity 畫無字插畫
 
-在 Antigravity 打開 `MLB-diamond-packs` 資料夾，把下面「交辦句」整段貼上。額度用完（HTTP 429）就停，下次從還沒畫的球員繼續。
+在 Antigravity 打開 `MLB-diamond-packs` 資料夾，把下面「交辦句」整段貼上。額度用完（HTTP 429）就停，下次從還沒畫的球員繼續（同一段再貼一次就好）。
+畫好的球員跑完 `build_cards.py` 就自動上線（卡池 150 位，還沒有插畫的球員遊戲裡不會出現）。
 
 ## 交辦句
 
 ```
-請先讀 AGENTS.md，然後依照第 5 節「畫插畫」的規則，幫卡池畫無字插畫。
+請先讀 AGENTS.md，然後依照第 5 節「畫插畫」的規則，幫卡池新增的球員畫無字插畫。
 
-順序：
-1. 先畫 aaron-judge、paul-skenes、shohei-ohtani（取代 HW12 裁切的暫用圖）。
-2. 再依 python3 scripts/art_todo.py 列出的順序，畫還沒有插畫的球員。
+順序：先處理 art/修改清單.md 的待修改項目（如果有），
+再依 python3 scripts/art_todo.py 列出的順序，畫還沒有插畫的球員。
 
-每位球員畫 1 張，存成 art/<slug>/gemini-01.png。
+每位球員畫 1 張，存成 art/<slug>/gemini-01.png：
+- 制服照 art_todo.py 列的那一套（data/uniforms.txt），有「個人特色」的一定要畫。
+- art/_reference/photos/<slug>.jpg 有本人照片就附上當臉部參考（只參考臉，不照抄動作、背景、隊徽）；沒有就照你認得的長相畫。
+- 打者不要畫從背後看的揮完棒（用正面斜角或側面，臉和握棒要看得清楚）。
 每畫完一張：把圖讀回來檢查（不能有任何字、字母、隊徽、浮水印），
 通過後跑 python3 scripts/build_cards.py，再畫下一位。
-碰到生圖額度上限就停下來，告訴我畫到哪裡。
+左右手對不對由我檢查，不用為了這個重畫。
+碰到生圖額度上限就停下來，在 AGENTS.md 第 8 節記一行畫到哪裡，並告訴我。
 ```
 
 ## 想幫同一位球員多畫一個版本時

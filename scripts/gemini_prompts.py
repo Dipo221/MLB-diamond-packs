@@ -88,9 +88,12 @@ PIT_POSES = [
      "three-quarter side view from slightly low"),
     ("跨步、手臂拉到最後面",
      "in a long stride toward home plate with his {arm} arm cocked back high behind his head holding the ball and "
-     "his glove arm pointing at the target",
+     "his glove arm pointing at the target; his {glove} foot is the one striding forward and planted in front, his "
+     "{arm} foot pushing off the rubber behind him",  # 2026-12-05 使用者指出 Tolle（左投）前後腳畫反
      "side view, wide shot showing the full stride"),
 ]
+
+CAP = {"CIN": "#C6011F"}  # 帽子不是隊色裡較深那個的球隊（2026-12-05 使用者：紅人是紅帽）
 
 NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini 比較不會看錯
     "black": "#111111", "white": "#F5F5F5", "light gray": "#C8C8C8", "silver": "#C4CED4", "gray": "#808080",
@@ -174,13 +177,15 @@ def prompt(c, k, bio=None):
     dark = p if lum(p) <= lum(s) else s
     num = c["number"]
     num_color = f"white with a {cname(s)} outline" if lum(p) < 0.55 else f"{cname(s)}"
+    if UNIFORMS[c["team"]][0].startswith("white"):  # 白色球衣：背號用隊色（不然白底白字看不到）
+        num_color = f"{cname(p)} with a {cname(s)} outline"
     if pitcher:
         arm, glove = ("left", "right") if throws == "L" else ("right", "left")
         _, action, camera = PIT_POSES[k % len(PIT_POSES)]
         who = (f"MLB pitcher {c['name']}, a {arm.upper()}-handed pitcher (throws with his {arm.upper()} hand, "
                f"glove on his {glove.upper()} hand)")
         action = action.format(arm=arm, glove=glove)
-        gear = f"plain {color(dark)} baseball cap with NO logo or letter, plain brown leather glove with no logo"
+        gear = f"plain {color(CAP.get(c['team'], dark))} baseball cap with NO logo or letter, plain brown leather glove with no logo"
     else:
         hand = "LEFT" if bats == "L" else "RIGHT"
         front, back = ("right", "left") if hand == "LEFT" else ("left", "right")

@@ -1339,7 +1339,9 @@
    ],
    "war": 4.5,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/seiya-suzuki/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1459,7 +1461,9 @@
    ],
    "war": 4.4,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/isaac-paredes/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1541,7 +1545,9 @@
    ],
    "war": 4.3,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/jacob-degrom/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1578,7 +1584,9 @@
    ],
    "war": 4.3,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/chase-burns/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1658,7 +1666,9 @@
    ],
    "war": 4.2,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/corbin-carroll/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1775,7 +1785,10 @@
    ],
    "war": 4.2,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/jackson-merrill/gemini-01.png",
+    "art/jackson-merrill/gemini-02.png"
+   ],
    "provisional": false
   },
   {
@@ -1813,7 +1826,9 @@
    ],
    "war": 4.1,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/max-muncy/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1851,7 +1866,9 @@
    ],
    "war": 4.1,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/luis-arraez/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1929,7 +1946,9 @@
    ],
    "war": 4.1,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/bryan-woo/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1966,7 +1985,10 @@
    ],
    "war": 4.1,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/payton-tolle/gemini-01.png",
+    "art/payton-tolle/gemini-02.png"
+   ],
    "provisional": false
   },
   {
