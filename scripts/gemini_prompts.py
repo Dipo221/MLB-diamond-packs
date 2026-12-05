@@ -96,6 +96,9 @@ PIT_POSES = [
 # 帽子不是「隊色裡較深那個的素色帽」的球隊：色碼＝素色帽；文字＝整句帽子描述（打者頭盔仍用素色深隊色）
 CAP = {"CIN": "#C6011F",  # 2026-12-05 使用者：紅人是紅帽
        "WSH": "#AB0003",  # 國民主場紅帽（使用者給的 Cavalli 照片）
+       "PHI": "#E81828", "STL": "#C41E3A",  # 2026-12-05 使用者確認：費城人、紅雀主場紅帽
+       "MIA": "#111111",  # 馬林魚黑帽（隊色較深的是紅色，會被畫成粉紅帽）
+       "CHC": "#0E3386",  # 小熊藍帽（顏色名另外在 NAME_FIX 修正）
        "BAL": "black baseball cap with a plain WHITE front panel and an orange brim"}  # 2026-12-05 使用者：金鶯帽子前片是白的
 
 NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini 比較不會看錯
@@ -106,6 +109,8 @@ NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini �
     "tan": "#C8A97E", "pink": "#E91E63",
 }
 NEUTRAL = ("black", "gray", "light gray", "silver", "white")
+NAME_FIX = {"#0E3386": "royal blue",  # 自動配色名配錯的色碼（小熊藍被叫成紫色）
+            "#EF3E42": "red", "#EF3340": "red", "#E3D4AD": "sand"}  # 道奇／馬林魚的紅被叫成粉紅、響尾蛇沙色被叫成淺灰
 
 
 def rgb(h):
@@ -114,6 +119,8 @@ def rgb(h):
 
 
 def cname(h):
+    if h.upper() in NAME_FIX:
+        return NAME_FIX[h.upper()]
     r, g, b = rgb(h)
     # 幾乎沒有色彩的顏色（例如巨人隊的 #27251F）只跟黑白灰比，免得被叫成棕色
     names = NEUTRAL if max(r, g, b) - min(r, g, b) < 12 else NAMES

@@ -2,6 +2,7 @@
 """從 data/league-2026.json 選出卡池，存成 data/pool.json。
 
 選法（寫在 GAME_DESIGN.md §3）：
+0. data/pool_swap.txt：使用者指定的換人（舊球員移出、新球員加入）。
 1. 一定收：data/pool_must.txt 列的球員（HW12 已有插畫的 Judge／Skenes／Ohtani 等）。
 2. 每隊 WAR 最高的 1 位（30 位，保證每隊都有代表）。
 3. 守位保底：每個守位至少 MIN_POS 位、SP 至少 MIN_SP 位、RP 至少 MIN_RP 位，不夠就補該守位 WAR 最高的。
@@ -54,8 +55,15 @@ def main():
     by_name = {p["name"]: p for p in players}
     chosen = {}
 
+    def names(fn):  # 一行一個球員名字，# 開頭是註解
+        f = ROOT / "data" / fn
+        return [l.split("#")[0].strip() for l in f.read_text(encoding="utf-8").splitlines()
+                if l.split("#")[0].strip()] if f.exists() else []
+    swaps = [l.split("->") for l in names("pool_swap.txt")]  # 「舊球員 -> 新球員」：使用者指定換人（新球員照 WAR 分星等）
+    drop = {by_name[o.strip()]["id"] for o, _ in swaps}
+
     def add(p, why):
-        if p["id"] not in chosen:
+        if p["id"] not in chosen and p["id"] not in drop:
             chosen[p["id"]] = (p, why)
 
     by_id = {p["id"]: p for p in players}
@@ -66,6 +74,8 @@ def main():
         size = len(chosen)  # 不再依 WAR 補滿，只做每隊補人
     for n in must:
         add(by_name[n], "一定收")
+    for _, n in swaps:
+        add(by_name[n.strip()], "使用者指定")
     for abbr in sorted({p["team"] for p in players}):
         add(max((p for p in players if p["team"] == abbr), key=lambda p: p["war"]), "球隊代表")
 

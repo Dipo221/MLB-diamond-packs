@@ -1,0 +1,2 @@
+# 使用者指定換人：一行「舊球員 -> 新球員」（名字照 data/league-2026.json）。舊球員移出卡池，新球員照 2026 WAR 分星等。
+Wade Meckler -> Yusei Kikuchi  # 2026-12-05 使用者：不認識 Meckler，天使改收菊池雄星

@@ -170,4 +170,6 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
   2. 完成 5 位新球員（`gemini-01.png`，全數照最新 `data/uniforms.txt` 制服）：`zack-wheeler`、`willson-contreras`（紅襪白色主場）、`matt-olson`（附照）、`trevor-rogers`（卡池資料無背號，正面素面無號）、`cade-cavalli`，累計進度 **65 / 150**（還差 85 位）。
   3. 第 6 位新球員 `zach-neto` 碰到生圖週額度上限（HTTP 429，約 **145 小時 39 分**後重置，約 2026-12-11 18:01）暫停；因距離重置超過 6 天，暫未自動排程，待使用者決定是否排 6 天後接力或改用 API。
 - 2026-12-05：使用者審 Antigravity 16:10 這批：Wheeler、Contreras、Olson、教士條紋 3 張通過（Wheeler 鞋上小勾勾不用修）。`cade-cavalli`、`trevor-rogers` 依使用者照片用 API 重畫：Cavalli 用抬腿那張，裁邊後修成紅帽、長褲不露襪子；Rogers v1＝跨步拉臂、v2＝抬腿那張畫成右投 → 水平翻轉＋修回背號 28。`build_cards.py` 加 `NUMBER_FIX`（Rogers 資料沒有背號，使用者給 28）；提示詞 `CAP`：國民紅帽、金鶯黑帽白前片橘帽簷。API 累計約 2.15 美元。
+- 2026-12-05：使用者不認識 Wade Meckler → 新增 `data/pool_swap.txt`（「舊球員 -> 新球員」，`build_pool.py` 讀），天使改收菊池雄星 Yusei Kikuchi（左投 #16，WAR 1.1，角色）。
+- 2026-12-05：使用者用壓縮檔提供 60 張照片，現在還沒畫的 85 位全部有照片（`art/_reference/photos/`，不推）。API 帽子顏色逐隊檢查：`CAP` 加費城人、紅雀紅帽，馬林魚黑帽，小熊皇家藍（使用者確認；遊騎兵維持海軍藍）；`NAME_FIX` 修自動配色名（小熊藍不是紫、道奇／馬林魚的紅不是粉紅、響尾蛇沙色）。用 API 畫 Alcantara、Pallante、Gore 各 1 張驗證帽子，使用者通過直接當 `gemini-01`；Gausman 自動抓的是年輕時的照片，改用使用者給的今年照片重畫，v1＝抬腿、v2＝跨步。API 累計約 2.35 美元。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `zach-neto` 繼續畫剩餘 85 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

@@ -3299,7 +3299,9 @@
    ],
    "war": 3.2,
    "tier": "CORE",
-   "art": [],
+   "art": [
+    "art/sandy-alcantara/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -3487,7 +3489,10 @@
    ],
    "war": 3.1,
    "tier": "CORE",
-   "art": [],
+   "art": [
+    "art/kevin-gausman/gemini-01.png",
+    "art/kevin-gausman/gemini-02.png"
+   ],
    "provisional": false
   },
   {
@@ -4062,7 +4067,9 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/mackenzie-gore/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -4453,7 +4460,9 @@
    ],
    "war": 2.7,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/andre-pallante/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -5486,45 +5495,6 @@
    "provisional": false
   },
   {
-   "id": 685133,
-   "slug": "wade-meckler",
-   "name": "Wade Meckler",
-   "team": "LAA",
-   "primary": "#BA0021",
-   "secondary": "#003263",
-   "pos": "LF",
-   "eligible": [
-    "LF",
-    "RF",
-    "DH"
-   ],
-   "number": "53",
-   "bt": "L/R",
-   "line": "2026 · 98 G",
-   "stats": [
-    [
-     "AVG",
-     ".300"
-    ],
-    [
-     "HR",
-     "3"
-    ],
-    [
-     "OPS",
-     ".760"
-    ],
-    [
-     "WAR",
-     "2.0"
-    ]
-   ],
-   "war": 2.0,
-   "tier": "ROLE",
-   "art": [],
-   "provisional": false
-  },
-  {
    "id": 691720,
    "slug": "kyle-karros",
    "name": "Kyle Karros",
@@ -5864,6 +5834,43 @@
     ]
    ],
    "war": 1.3,
+   "tier": "ROLE",
+   "art": [],
+   "provisional": false
+  },
+  {
+   "id": 579328,
+   "slug": "yusei-kikuchi",
+   "name": "Yusei Kikuchi",
+   "team": "LAA",
+   "primary": "#BA0021",
+   "secondary": "#003263",
+   "pos": "SP",
+   "eligible": [
+    "SP"
+   ],
+   "number": "16",
+   "bt": "L/L",
+   "line": "2026 · 14 GS · 67.2 IP",
+   "stats": [
+    [
+     "ERA",
+     "4.92"
+    ],
+    [
+     "SO",
+     "67"
+    ],
+    [
+     "WHIP",
+     "1.54"
+    ],
+    [
+     "WAR",
+     "1.1"
+    ]
+   ],
+   "war": 1.1,
    "tier": "ROLE",
    "art": [],
    "provisional": false
