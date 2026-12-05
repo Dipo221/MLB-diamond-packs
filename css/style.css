@@ -240,6 +240,7 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .dex-stats { color: var(--muted); font-family: "Oswald"; letter-spacing: .5px; }
 .dex-group { grid-column: 1 / -1; margin: 8px 0 -4px; font-family: "Oswald"; font-size: 15px; letter-spacing: 1px; color: var(--accent);
   border-bottom: 1px solid #2c3440; padding-bottom: 4px; }
+.dex-group.LEGEND { color: var(--gold); } .dex-group.RARE { color: var(--silver); } .dex-group.COMMON { color: var(--muted); }
 .dex-empty { grid-column: 1 / -1; text-align: center; padding: 40px 0; }
 .dex-item { cursor: pointer; }
 .dex-item .di-nm { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -580,6 +581,8 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .dz-tile.LEGEND small:first-of-type { color: var(--gold); }
 .fav-btn.on { color: #ff8fa3; border-color: #ff8fa3; }
 .fav-mark { font-style: normal; color: #ff8fa3; margin-right: 6px; }
+.dex-fav { position: absolute; top: -7px; left: -7px; z-index: 2; width: 20px; height: 20px; border-radius: 50%;
+  background: #2a1a20; color: #ff8fa3; font-size: 12px; line-height: 20px; text-align: center; box-shadow: 0 1px 4px #0008; }
 
 /* ── 手機（放在最後，蓋過上面各區的設定）── */
 @media (max-width: 700px) {

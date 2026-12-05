@@ -163,4 +163,5 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-05：使用者審 Antigravity 這批：`luis-arraez` 左打畫成右打 → 原圖水平翻轉＋API 修回背號；`jackson-merrill`（附使用者照片）重畫，v1＝擊球（API 修球的方向、咖啡色調淺）、v2＝仰角揮棒翻成左打再修背號；`payton-tolle`（附使用者照片）改穿紅襪白色主場重畫，v1／v2 都是跨步拉臂；`chase-burns`（附使用者照片）重畫後帽子改紅。提示詞：跨步投球寫明手套側的腳在前（Tolle 前後腳畫反）、紅人固定紅帽（`CAP`）、白色球衣背號用隊色；`data/uniforms.txt`：紅襪改白色主場、教士咖啡色調淺。API 累計約 1.95 美元。
 - 2026-12-05：使用者決定教士改條紋主場（`data/uniforms.txt` SD），咖啡色那款當另一個版本；Tatis、Miller、Merrill 的條紋版列進 `art/修改清單.md` 給 Antigravity 畫。
 - 2026-12-05：使用者要求拿掉設定頁的「開包動畫預覽」（連同 `demoPulls`、GAME_DESIGN §7 第 8 點），設定頁只留音效開關；球季挑戰對手先發的成績改到名字下一行；球季成績表太寬時只在表格內左右滑（`.tbl-scroll`，名字欄固定），不再撐寬整頁讓區塊寬窄不一。
+- 2026-12-05：圖鑑排序拿掉「依球隊」（使用者：照字母排找不到人），改加「依稀有度」（依最好那張 LEGEND→RARE→COMMON，分組標題用稀有度顏色）與「收藏優先」（有收藏的在上面，兩種都有時分「♥ 收藏／其他」）；有收藏的球員縮圖左上角加 ♥（GAME_DESIGN §4.6）。
 - 下一步：額度重置後，Antigravity 依 `python3 scripts/art_todo.py` 從 `zack-wheeler` 繼續畫剩餘 90 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

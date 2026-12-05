@@ -212,14 +212,23 @@ async function renderDex() {
   const lastSerial = (c) => Math.max(...mine.get(c.id).map((i) => i.serial));
   const chipIdx = (c) => CHIPS[side].findIndex(([k]) => k === chipOf(c, side));
   const byWar = (a, b) => b.war - a.war || a.name.localeCompare(b.name);
+  const byRecent = (a, b) => lastSerial(b) - lastSerial(a);
+  const topRarity = (c) => bestOf(mine.get(c.id)).rarity;
+  const isFav = (c) => mine.get(c.id).some((i) => i.fav);
   list.sort({
-    recent: (a, b) => lastSerial(b) - lastSerial(a),
+    recent: byRecent,
     war: byWar,
-    team: (a, b) => a.team.localeCompare(b.team) || byWar(a, b),
+    rarity: (a, b) => RANK[topRarity(b)] - RANK[topRarity(a)] || byWar(a, b),
+    fav: (a, b) => isFav(b) - isFav(a) || byRecent(a, b),
     pos: (a, b) => chipIdx(a) - chipIdx(b) || byWar(a, b),
   }[dexUI.sort]);
-  // 分組小標題：依守位都有；依球隊只在清單模式（卡片格子一隊常只有 1～2 張，換行會空很多）
-  const groupOf = { team: dexUI.mode === "list" ? (c) => c.team : null, pos: (c) => chipLabel(side, chipOf(c, side)) }[dexUI.sort];
+  // 分組小標題：依稀有度看最好的那張；收藏優先只在「有收藏也有沒收藏」時才分組
+  const favSplit = list.some(isFav) && !list.every(isFav);
+  const groupOf = {
+    rarity: topRarity,
+    fav: favSplit ? (c) => (isFav(c) ? "♥ 收藏" : "其他") : null,
+    pos: (c) => chipLabel(side, chipOf(c, side)),
+  }[dexUI.sort];
 
   grid.className = `dex-grid mode-${dexUI.mode}`;
   grid.innerHTML = "";
@@ -233,7 +242,7 @@ async function renderDex() {
       const g = groupOf(c);
       if (g !== lastGroup) {
         const h = document.createElement("h4");
-        h.className = "dex-group";
+        h.className = `dex-group ${RANK[g] ? g : ""}`;
         h.textContent = g;
         grid.append(h);
         lastGroup = g;
@@ -244,7 +253,8 @@ async function renderDex() {
     const role = roleFor(c, side);
     const face = asRole(c, role);
     const item = document.createElement("div");
-    const count = insts.length > 1 ? `<span class="count">×${insts.length}</span>` : "";
+    const count = (insts.length > 1 ? `<span class="count">×${insts.length}</span>` : "") +
+      (insts.some((i) => i.fav) ? '<span class="dex-fav" title="有收藏的卡">♥</span>' : "");
     if (dexUI.mode === "list") {
       item.className = `dex-row ${best.rarity}`;
       item.innerHTML = `<div class="th">${count}</div>
