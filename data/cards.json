@@ -38,7 +38,8 @@
    ],
    "war": 10.6,
    "art": [
-    "art/pete-crow-armstrong/gemini-01.png"
+    "art/pete-crow-armstrong/gemini-01.png",
+    "art/pete-crow-armstrong/gemini-02.png"
    ],
    "provisional": false
   },
@@ -77,7 +78,8 @@
    ],
    "war": 7.0,
    "art": [
-    "art/bobby-witt-jr/gemini-01.png"
+    "art/bobby-witt-jr/gemini-01.png",
+    "art/bobby-witt-jr/gemini-02.png"
    ],
    "provisional": false
   },
@@ -332,7 +334,8 @@
    ],
    "war": 6.2,
    "art": [
-    "art/cristopher-sanchez/gemini-01.png"
+    "art/cristopher-sanchez/gemini-01.png",
+    "art/cristopher-sanchez/gemini-02.png"
    ],
    "provisional": false
   },
@@ -1545,7 +1548,8 @@
    ],
    "war": 4.1,
    "art": [
-    "art/ceddanne-rafaela/gemini-01.jpeg"
+    "art/ceddanne-rafaela/gemini-01.jpeg",
+    "art/ceddanne-rafaela/gemini-02.png"
    ],
    "provisional": false
   },
@@ -1738,7 +1742,9 @@
     ]
    ],
    "war": 3.1,
-   "art": [],
+   "art": [
+    "art/louis-varland/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1777,7 +1783,9 @@
     ]
    ],
    "war": 3.0,
-   "art": [],
+   "art": [
+    "art/luke-keaschall/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1813,7 +1821,9 @@
     ]
    ],
    "war": 2.9,
-   "art": [],
+   "art": [
+    "art/jhoan-duran/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1851,7 +1861,9 @@
     ]
    ],
    "war": 2.8,
-   "art": [],
+   "art": [
+    "art/henry-bolte/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -1887,7 +1899,10 @@
     ]
    ],
    "war": 2.8,
-   "art": [],
+   "art": [
+    "art/adrian-morejon/gemini-01.png",
+    "art/adrian-morejon/gemini-02.png"
+   ],
    "provisional": false
   },
   {

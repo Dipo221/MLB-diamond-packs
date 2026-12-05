@@ -3,6 +3,7 @@
 用法（要用裝了 google-genai 的 venv）：
   ~/.venvs/gemini/bin/python scripts/gemini_api_draw.py <slug> [--model pro|2.1|2|lite] [--pose N] [--out 路徑] [--max N]
   二刀流投手版：... <slug> --pitcher --pose N
+  其他款制服：... <slug> --uniform "jersey|pants|socks"（只影響這次，不改 data/uniforms.txt）
   局部修改：... <slug> --edit "Change ONLY ..."  [--src art/<slug>/gemini-01.png]
             （輸出預設 art/<slug>/_api-edit.png，給使用者看過新舊對照、同意了才換掉 gemini-01，原圖備份成 _old-NN）
 
@@ -14,6 +15,7 @@
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -69,6 +71,7 @@ def main():
     ap.add_argument("--src", help="要修改的原圖，預設 art/<slug>/gemini-01.png")
     ap.add_argument("--no-photo", action="store_true", help="就算有本人照片也不用（比較用）")
     ap.add_argument("--pitcher", action="store_true", help="二刀流畫投手版（--pose 用投手動作編號）")
+    ap.add_argument("--uniform", help='這次改穿別款制服（畫 gemini-02 等其他版本用），格式 "球衣|褲子|襪子[|背號顏色]"（英文），不改制服表')
     args = ap.parse_args()
     if args.n > args.max:
         sys.exit(f"要畫 {args.n} 張超過上限 --max {args.max}，不畫。")
@@ -77,6 +80,11 @@ def main():
     c = {x["slug"]: x for x in cards}[args.slug]
     if args.pitcher:  # 二刀流當投手畫：提示詞照投手寫
         c = dict(c, pos="SP")
+    if args.uniform:
+        parts3 = [s.strip() for s in args.uniform.split("|")]
+        if len(parts3) not in (3, 4):
+            sys.exit('--uniform 要寫成 "球衣|褲子|襪子"，可以再加 "|背號顏色"')
+        gp.UNIFORMS[c["team"]] = tuple(parts3[:3])
     gp.make_swatch()
     photo = None if args.no_photo else find_photo(args.slug)
     if args.edit:
@@ -86,6 +94,8 @@ def main():
                 f"Do not add any text, letters, logos, border or frame.")
     else:
         text = build_text(c, args.pose, photo)
+        if args.uniform and len(parts3) == 4:  # 白底球衣配白色背號會看不到，改用指定的背號顏色
+            text = re.sub(r"jersey number (\S+) in [^,]+,", lambda m: f"jersey number {m.group(1)} in {parts3[3]},", text, count=1)
     if args.dry:
         print(text)
         return
