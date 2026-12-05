@@ -1,5 +1,5 @@
 import { fontsReady, renderCard, asRole } from "./card.js";
-import { load, save, openPacks, demoPulls, claimDaily, lockNewArt, today, DAILY_PACKS,
+import { load, save, openPacks, claimDaily, lockNewArt, today, DAILY_PACKS,
   SHARD_VALUE, SHARD_PACK, SHARD_UPGRADE, SHARD_CRAFT, lockReason, disassemble, extraCopies,
   shardsToPack, upgradeCard, craftRandom, toggleFav, setTierSizes, STAR_PITY } from "./store.js";
 import { playOpening, makeCard3d, downloadCard } from "./pack.js";
@@ -60,13 +60,6 @@ async function init() {
   initDexBar();
   $("#detail").addEventListener("click", (e) => { if (e.target.id === "detail") closeDetail(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
-  document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => {
-    const r = b.dataset.demo;
-    // 只用已經有的球員預覽（不洩露卡池）；還沒有任何卡時才用整個卡池
-    const owned = new Set(state.cards.map((c) => c.pid));
-    const pool = CARDS.filter((c) => owned.has(c.id));
-    playOpening(demoPulls(pool.length ? pool : CARDS, r === "MIX" ? 10 : 1, r), { onDownload: downloadCard });
-  }));
   $("#soundToggle").checked = soundOn();
   $("#soundToggle").addEventListener("change", (e) => setSound(e.target.checked));
   $("#exportSave").addEventListener("click", exportSave);

@@ -117,16 +117,6 @@ function makeInstance(card, serial, rarity) {
   };
 }
 
-// 動畫預覽：不扣卡包、不存檔。rarity = "MIX" 時照正常機率擲
-export function demoPulls(cards, n, rarity) {
-  const withArt = cards.filter((c) => c.art.length);
-  const src = rarity !== "MIX" && withArt.length ? withArt : cards;
-  return Array.from({ length: n }, () => {
-    const card = src[randInt(src.length)];
-    return { card, inst: makeInstance(card, 0, rarity === "MIX" ? rollRarity() : rarity), isNew: false };
-  });
-}
-
 // 球員星等（GAME_DESIGN.md §3.1）：開卡先擲星等再從那一等平均抽。
 // 每位球員的權重＝星等機率 ÷ 整個卡池（含還沒畫好的）那一等的人數，
 // 所以還有球員沒上線時，已上線的人不會因為同等人少就被抽爆；全部畫好時剛好是 10%／30%／60%。

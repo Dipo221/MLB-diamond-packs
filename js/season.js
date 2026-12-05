@@ -175,14 +175,14 @@ function statsTables(se) {
   const pits = Object.entries(se.pit).sort((a, b) => b[1].outs - a[1].outs);
   if (!bats.length && !pits.length) return `<p class="hint">還沒有你的卡片球員上場（臨時球員不列入）。</p>`;
   const ip = (o) => `${Math.floor(o / 3)}.${o % 3}`;
-  return `<h4>打擊 <small class="hint">只列你的卡片球員</small></h4><table class="sea-table"><tr><th>球員</th><th>G</th><th>AB</th><th>H</th><th>HR</th><th>RBI</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th></tr>
+  return `<h4>打擊 <small class="hint">只列你的卡片球員</small></h4><div class="tbl-scroll"><table class="sea-table stats"><tr><th>球員</th><th>G</th><th>AB</th><th>H</th><th>HR</th><th>RBI</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th></tr>
     ${bats.map(([pid, x]) => {
       const tb = x.H + x["2B"] + 2 * x["3B"] + 3 * x.HR, obpD = x.AB + x.BB + x.HBP + x.SF;
       const obp = obpD ? (x.H + x.BB + x.HBP) / obpD : 0, slg = x.AB ? tb / x.AB : 0;
       return `<tr><td>${pname(pid)}</td><td>${x.G}</td><td>${x.AB}</td><td>${x.H}</td><td>${x.HR}</td><td>${x.RBI}</td><td>${rate(x.H, x.AB)}</td><td>${rate(x.H + x.BB + x.HBP, obpD)}</td><td>${rate(tb, x.AB)}</td><td>${x.AB ? (obp + slg).toFixed(3).replace(/^0\./, ".") : "—"}</td></tr>`;
-    }).join("")}</table>
-    <h4>投球</h4><table class="sea-table"><tr><th>投手</th><th>G</th><th>GS</th><th>IP</th><th>H</th><th>BB</th><th>SO</th><th>HR</th><th title="每 9 局失分（模擬不分責失）">RA9</th></tr>
-    ${pits.map(([pid, x]) => `<tr><td>${pname(pid)}</td><td>${x.G}</td><td>${x.GS}</td><td>${ip(x.outs)}</td><td>${x.H}</td><td>${x.BB}</td><td>${x.SO}</td><td>${x.HR}</td><td>${x.outs ? (x.R * 27 / x.outs).toFixed(2) : "—"}</td></tr>`).join("")}</table>`;
+    }).join("")}</table></div>
+    <h4>投球</h4><div class="tbl-scroll"><table class="sea-table stats"><tr><th>投手</th><th>G</th><th>GS</th><th>IP</th><th>H</th><th>BB</th><th>SO</th><th>HR</th><th title="每 9 局失分（模擬不分責失）">RA9</th></tr>
+    ${pits.map(([pid, x]) => `<tr><td>${pname(pid)}</td><td>${x.G}</td><td>${x.GS}</td><td>${ip(x.outs)}</td><td>${x.H}</td><td>${x.BB}</td><td>${x.SO}</td><td>${x.HR}</td><td>${x.outs ? (x.R * 27 / x.outs).toFixed(2) : "—"}</td></tr>`).join("")}</table></div>`;
 }
 
 function recentSeries(se, n = 8) {
@@ -241,7 +241,7 @@ function renderActive(el, S) {
         <table class="sea-table"><tr><th>日期</th><th>對手先發（那天真的投）</th><th>我方先發</th></tr>
           ${games.map((g, i) => {
             const sp = s.home ? g[G.asp] : g[G.hsp], mine = mySpec(se.rot + i).sp;
-            return `<tr><td>${md(g[G.date])}</td><td>${DATA.players[sp].name} <small class="hint">${DATA.players[sp].pline || ""}</small></td>
+            return `<tr><td>${md(g[G.date])}</td><td>${DATA.players[sp].name}${DATA.players[sp].pline ? `<br><small class="hint">${DATA.players[sp].pline}</small>` : ""}</td>
               <td>先發${(se.rot + i) % 5 + 1} ${mine ? DATA.players[mine.pid].name : '<i class="hint">電腦補</i>'}</td></tr>`;
           }).join("")}</table>
         <div class="row">

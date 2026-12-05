@@ -518,6 +518,12 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 .sea-table th:first-child, .sea-table td:first-child { text-align: left; }
 .sea-table th { color: var(--muted); font-weight: 500; }
 .sea-table tr.me td { color: var(--gold); font-weight: 700; }
+.sea-grid > * { min-width: 0; }
+.sea-table th:first-child { white-space: nowrap; }
+/* 成績表欄位多：太寬時只在表格裡左右滑，不要撐寬整頁；球員名字固定在左邊 */
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 10px; }
+.tbl-scroll .sea-table { margin-bottom: 0; }
+.sea-table.stats td:first-child, .sea-table.stats th:first-child { position: sticky; left: 0; background: var(--bg); white-space: nowrap; }
 .sea-recent { list-style: none; padding: 0; margin: 0; font-size: 14px; }
 .sea-recent li { padding: 4px 0; border-bottom: 1px solid #262e3a; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .sea-recent small { color: var(--muted); font-family: "Oswald"; }
@@ -637,3 +643,9 @@ nav button.active, nav button:hover { background: #2a3240; color: var(--text); }
 #opening { touch-action: none; }
 .overlay { overscroll-behavior: contain; }
 #detail { overflow-y: auto; align-items: safe center; }
+
+/* 手機：球季成績表縮小間距，盡量一眼看完 */
+@media (max-width: 700px) {
+  .sea-table { font-size: 13px; }
+  .sea-table th, .sea-table td { padding: 4px 5px; }
+}
