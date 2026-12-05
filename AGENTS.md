@@ -164,4 +164,5 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-05：使用者決定教士改條紋主場（`data/uniforms.txt` SD），咖啡色那款當另一個版本；Tatis、Miller、Merrill 的條紋版列進 `art/修改清單.md` 給 Antigravity 畫。
 - 2026-12-05：使用者要求拿掉設定頁的「開包動畫預覽」（連同 `demoPulls`、GAME_DESIGN §7 第 8 點），設定頁只留音效開關；球季挑戰對手先發的成績改到名字下一行；球季成績表太寬時只在表格內左右滑（`.tbl-scroll`，名字欄固定），不再撐寬整頁讓區塊寬窄不一。
 - 2026-12-05：圖鑑排序拿掉「依球隊」（使用者：照字母排找不到人），改加「依稀有度」（依最好那張 LEGEND→RARE→COMMON，分組標題用稀有度顏色）與「收藏優先」（有收藏的在上面，兩種都有時分「♥ 收藏／其他」）；有收藏的球員縮圖左上角加 ♥（GAME_DESIGN §4.6）。
+- 2026-12-05：牛棚只放後援投手（使用者要求，GAME_DESIGN §6.1）：先發投手 2026 救援 ≥10 場或佔出賽 20% 以上才加 `RP`（`build_cards.py`，目前 Montero、Alvarez）；野手上去投的（Sanoja）不算投手；二刀流不能進牛棚。舊存檔牛棚裡不符合的人在 `renderBattle` 讀隊伍時清空。這次 `cards.json` 只改了 eligible，沒把工作區裡還沒提交的新插畫帶進去。
 - 下一步：額度重置後，Antigravity 依 `python3 scripts/art_todo.py` 從 `zack-wheeler` 繼續畫剩餘 90 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

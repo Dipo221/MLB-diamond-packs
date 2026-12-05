@@ -52,7 +52,7 @@ function runValue(pid) {  // 類 wOBA，用來自動排打序
 const isSP = (slot) => slot.startsWith("SP");
 function canPlay(card, slot) {
   if (isSP(slot)) return card.eligible.includes("SP");
-  if (slot.startsWith("RP")) return card.eligible.includes("SP") || card.eligible.includes("RP");
+  if (slot.startsWith("RP")) return card.eligible.includes("RP");  // 牛棚只放後援（§6.1，2026-12-05）
   if (slot === "DH") return card.eligible.includes("DH");
   return card.eligible.includes(slot);
 }
@@ -109,7 +109,7 @@ export function mySpec(gameNo = 0) {
       return e ? one(e, { pos: slot }) : { pos: slot, empty: true };
     }),
     sp: sp ? one(sp) : null,
-    pen: ["RP1", "RP2", "RP3"].map((k) => (entry(k) ? one(entry(k)) : null)),
+    pen: ["RP1", "RP2", "RP3"].map((k) => { const e = entry(k); return e && e.card && canPlay(e.card, k) ? one(e) : null; }),
   };
 }
 
@@ -119,6 +119,13 @@ export async function renderBattle() {
   await data();
   // 收藏裡已經不存在的卡（例如重新開始）就從隊伍拿掉
   for (const [k, v] of Object.entries(S.team.slots)) if (v != null && !inst(v)) S.team.slots[k] = null;
+  // 規則改過（例如牛棚不能放先發）：不符合的格子清空，由電腦補
+  let fixed = false;
+  for (const k of Object.keys(S.team.slots)) {
+    const e = entry(k);
+    if (e && e.card && !canPlay(e.card, k)) { S.team.slots[k] = null; fixed = true; }
+  }
+  if (fixed) save(S);
   const root = $("#view-battle");
   root.innerHTML = `<div class="bt-tabs">
       <button data-bt="team" class="${tab === "team" ? "active" : ""}">我的隊伍</button>
@@ -216,8 +223,7 @@ function autoTeam() {
   for (const k of Object.keys(S.team.slots)) S.team.slots[k] = null;
   const order = [...SP_SLOTS, "RP1", "RP2", "RP3", "C", "SS", "CF", "2B", "3B", "RF", "LF", "1B", "DH"];
   for (const slot of order) {
-    const cands = players.filter((p) => canPlay(p.card, slot) && !conflict(p.card, slot) &&
-      !(slot.startsWith("RP") && p.card.pos === "TWP"))
+    const cands = players.filter((p) => canPlay(p.card, slot) && !conflict(p.card, slot))
       .sort((a, b) => {  // 牛棚優先用真正的後援投手
         if (slot.startsWith("RP")) return (b.card.pos === "RP") - (a.card.pos === "RP") || value(b) - value(a);
         return value(b) - value(a);

@@ -61,10 +61,18 @@ def main():
         pitch_arts = [f"art/{e['slug']}/{n}" for n in files if n.startswith("pitch-")]
         final = [a for a in arts if "hw12" not in a]
         t = teams[e["team"]]
+        eligible = list(p["pos"])
+        if e["pos"] not in ("SP", "RP", "TWP"):  # 野手偶爾上去投（垃圾時間）不算投手，不能放先發、牛棚
+            eligible = [x for x in eligible if x not in ("SP", "RP")]
+        # 牛棚（GAME_DESIGN.md §6.1）：先發投手 2026 救援出賽 ≥10 場或佔出賽 20% 以上，也可以放牛棚
+        pit = p.get("pit") or {}
+        relief = pit.get("G", 0) - pit.get("GS", 0)
+        if e["pos"] == "SP" and "RP" not in eligible and (relief >= 10 or relief / max(pit.get("G", 0), 1) >= 0.2):
+            eligible.append("RP")
         cards.append({
             "id": e["id"], "slug": e["slug"], "name": p["name"], "team": e["team"],
             "primary": t["primary"], "secondary": t["secondary"],
-            "pos": e["pos"], "eligible": p["pos"], "number": p.get("number") or "",
+            "pos": e["pos"], "eligible": eligible, "number": p.get("number") or "",
             "bt": f"{p.get('bats') or '?'}/{p.get('throws') or '?'}",
             "line": season_line(p, kind, lg["season"]), "stats": stats,
             "war": p["war"], "tier": e.get("tier", "STAR"), "art": final or arts, "provisional": not final and bool(arts),

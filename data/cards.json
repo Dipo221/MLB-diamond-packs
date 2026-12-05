@@ -661,7 +661,8 @@
    "war": 5.4,
    "tier": "STAR",
    "art": [
-    "art/fernando-tatis-jr/gemini-01.png"
+    "art/fernando-tatis-jr/gemini-01.png",
+    "art/fernando-tatis-jr/gemini-02.png"
    ],
    "provisional": false
   },
@@ -1787,7 +1788,8 @@
    "tier": "STAR",
    "art": [
     "art/jackson-merrill/gemini-01.png",
-    "art/jackson-merrill/gemini-02.png"
+    "art/jackson-merrill/gemini-02.png",
+    "art/jackson-merrill/gemini-03.png"
    ],
    "provisional": false
   },
@@ -2025,7 +2027,9 @@
    ],
    "war": 4.0,
    "tier": "STAR",
-   "art": [],
+   "art": [
+    "art/zack-wheeler/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -2063,7 +2067,9 @@
    ],
    "war": 4.0,
    "tier": "CORE",
-   "art": [],
+   "art": [
+    "art/willson-contreras/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -2101,7 +2107,9 @@
    ],
    "war": 4.0,
    "tier": "CORE",
-   "art": [],
+   "art": [
+    "art/matt-olson/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -2407,7 +2415,8 @@
    "war": 3.7,
    "tier": "CORE",
    "art": [
-    "art/mason-miller/gemini-01.png"
+    "art/mason-miller/gemini-01.png",
+    "art/mason-miller/gemini-02.png"
    ],
    "provisional": false
   },
@@ -4257,8 +4266,7 @@
     "SS",
     "LF",
     "RF",
-    "DH",
-    "RP"
+    "DH"
    ],
    "number": "8",
    "bt": "R/R",
@@ -4873,7 +4881,8 @@
    "secondary": "#FA4616",
    "pos": "SP",
    "eligible": [
-    "SP"
+    "SP",
+    "RP"
    ],
    "number": "54",
    "bt": "R/R",
@@ -4910,7 +4919,8 @@
    "secondary": "#14225A",
    "pos": "SP",
    "eligible": [
-    "SP"
+    "SP",
+    "RP"
    ],
    "number": "54",
    "bt": "L/L",
