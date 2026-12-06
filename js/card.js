@@ -85,22 +85,114 @@ export function seeded(seed) {
   let s = (Math.abs(seed) % 2147483646) + 1;
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
+// 翡翠卡的寶石切面（卡片座標，預設是插圖區）：卡面畫的和網頁上動態光用的是同一組三角形
+// 每片：p＝三個頂點、k＝離中間多遠（0＝球員所在、不蓋）、al＝亮度、light＝偏白還是偏綠
+export const ART_BOX = [50, 112, 650, 540];
+export function emeraldFacets(inst, x = ART_BOX[0], y = ART_BOX[1], w = ART_BOX[2], h = ART_BOX[3]) {
+  const rnd = seeded(inst.artSeed + 11);
+  const cx = x + w / 2, cy = y + h * 0.45, step = 62;
+  const nx = Math.ceil(w / step), ny = Math.ceil(h / step), pts = [];
+  for (let j = 0; j <= ny; j++) {
+    pts.push([]);
+    for (let i = 0; i <= nx; i++) {
+      const edge = i === 0 || j === 0 || i === nx || j === ny;
+      pts[j].push([Math.min(x + i * step, x + w) + (edge ? 0 : (rnd() - 0.5) * step * 0.7),
+        Math.min(y + j * step, y + h) + (edge ? 0 : (rnd() - 0.5) * step * 0.7)]);
+    }
+  }
+  const out = [];
+  const tri = (a, b, c) => {
+    const d = Math.hypot(((a[0] + b[0] + c[0]) / 3 - cx) / w, ((a[1] + b[1] + c[1]) / 3 - cy) / h);
+    const k = Math.min(Math.max((d - 0.22) / 0.4, 0), 1);
+    if (k) out.push({ p: [a, b, c], k, al: k * (0.06 + rnd() * 0.26), light: rnd() < 0.3 });
+  };
+  for (let j = 0; j < ny; j++) {
+    for (let i = 0; i < nx; i++) {
+      const [p1, p2, p3, p4] = [pts[j][i], pts[j][i + 1], pts[j + 1][i], pts[j + 1][i + 1]];
+      if ((i + j) % 2) { tri(p1, p2, p4); tri(p1, p4, p3); } else { tri(p1, p2, p3); tri(p2, p4, p3); }
+    }
+  }
+  return out;
+}
+
+// 閃光點的位置（避開中間的球員）：卡面畫的和網頁上一閃一閃的是同一批
+export function sparkleSpots(inst, seed, n, rMin, rMax, hole, [x, y, w, h] = ART_BOX) {
+  const rnd = seeded(inst.artSeed + seed), cx = x + w / 2, cy = y + h * 0.45, out = [];
+  for (let i = 0; i < n; i++) {
+    const sx = x + rnd() * w, sy = y + rnd() * h, r = rMin + rnd() * (rMax - rMin);
+    if (Math.hypot((sx - cx) / w, (sy - cy) / h) >= hole) out.push([sx, sy, r]);
+  }
+  return out;
+}
+// 黑金卡的金箔碎片（卡片座標）：紙面邊緣一圈＋插圖外圍。網頁上的金光只照亮這些碎片
+function flakePoly(x, y, r, rnd) {
+  const n = 5 + Math.floor(rnd() * 3), a0 = rnd() * Math.PI, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (i / n) * Math.PI * 2, rr2 = r * (0.45 + rnd() * 0.7);
+    pts.push([x + Math.cos(a) * rr2, y + Math.sin(a) * rr2 * 0.7]);
+  }
+  return pts;
+}
+export function goldFlakes(inst) {
+  const B = 26, edge = [], art = [];
+  let rnd = seeded(inst.artSeed + 5);
+  for (let i = 0; i < 46; i++) {
+    const side = i % 4, t = rnd();
+    const fx = side < 2 ? B + 4 + rnd() * 18 + (side ? W - 2 * B - 30 : 0) : B + t * (W - 2 * B);
+    const fy = side < 2 ? B + t * (H - 2 * B) : B + 4 + rnd() * 18 + (side === 3 ? H - 2 * B - 30 : 0);
+    const alpha = 0.5 + rnd() * 0.5, color = GOLDS[Math.floor(rnd() * GOLDS.length)];
+    edge.push({ pts: flakePoly(fx, fy, 2 + rnd() * 5, rnd), alpha, color });
+  }
+  const [x, y, w, h] = ART_BOX, cx = x + w / 2, cy = y + h * 0.45;
+  rnd = seeded(inst.artSeed + 23);
+  for (let i = 0; i < 70; i++) {
+    const fx = x + rnd() * w, fy = y + rnd() * h;
+    const d = Math.hypot((fx - cx) / w, (fy - cy) / h);
+    if (d < 0.32 + rnd() * 0.08) continue;
+    const alpha = 0.55 + rnd() * 0.45, color = GOLDS[Math.floor(rnd() * GOLDS.length)];
+    art.push({ pts: flakePoly(fx, fy, 3 + rnd() * (d > 0.5 ? 12 : 6), rnd), alpha, color });
+  }
+  return { edge, art };
+}
+export function fillPoly(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...p));
+  ctx.closePath();
+  ctx.fill();
+}
+// 1/1 的全像防偽膜（插圖大小）：mode "card"＝卡面用（彩虹斜帶＋淡淡的微字）、"mask"＝網頁上光照的遮罩（只有微字）
+export function holoFilm(inst, w, h, mode = "card") {
+  const off = document.createElement("canvas");
+  off.width = w; off.height = h;
+  const g = off.getContext("2d");
+  g.save();
+  g.translate(w / 2, h / 2);
+  g.rotate((inst.foil.angle * Math.PI) / 180);
+  if (mode === "card") {
+    for (let i = -9; i <= 9; i++) {
+      g.fillStyle = `hsla(${(inst.foil.hue + i * 40 + 720) % 360},95%,62%,0.22)`;
+      g.fillRect(i * 64 - 30, -h, 58, h * 2);
+    }
+  }
+  g.rotate(-0.25);
+  g.font = '600 15px "Oswald"';
+  g.fillStyle = mode === "card" ? "rgba(255,255,255,0.35)" : "#fff";
+  for (let r = -26; r <= 26; r++) g.fillText("1 OF 1 · ONE OF ONE · ".repeat(8), -w * 1.2 + (r % 2) * 40, r * 26);
+  g.restore();
+  g.globalCompositeOperation = "destination-out";  // 中間淡掉，球員保持清楚
+  const hole = g.createRadialGradient(w / 2, h * 0.45, w * 0.12, w / 2, h * 0.45, w * 0.55);
+  hole.addColorStop(0, "rgba(0,0,0,0.85)");
+  hole.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = hole;
+  g.fillRect(0, 0, w, h);
+  return off;
+}
+
 // 四芒星（閃光）
 export function sparkle(ctx, x, y, r) {
   ctx.beginPath();
   ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
   ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.closePath();
-  ctx.fill();
-}
-// 金箔碎片：不規則的小多邊形
-export function flake(ctx, x, y, r, rnd) {
-  const n = 5 + Math.floor(rnd() * 3), a0 = rnd() * Math.PI;
-  ctx.beginPath();
-  for (let i = 0; i < n; i++) {
-    const a = a0 + (i / n) * Math.PI * 2, rr2 = r * (0.45 + rnd() * 0.7);
-    ctx[i ? "lineTo" : "moveTo"](x + Math.cos(a) * rr2, y + Math.sin(a) * rr2 * 0.7);
-  }
-  ctx.closePath();
   ctx.fill();
 }
 const GOLDS = ["#f8e08a", "#d6a93a", "#fff1b8", "#b8861b", "#ffd86b"];
@@ -311,46 +403,20 @@ function foilArt(ctx, rarity, inst, x, y, w, h) {
     ctx.fillStyle = vg;
     ctx.fillRect(x, y, w, h);
   } else if (rarity === "EMERALD") {
-    // 寶石切面：三角形的切面反光，越靠外圍越亮，中間（球員）不蓋
-    const rnd = seeded(inst.artSeed + 11);
-    const cx = x + w / 2, cy = y + h * 0.45, step = 62;
-    const pts = [];
-    for (let j = 0; j <= Math.ceil(h / step); j++) {
-      pts.push([]);
-      for (let i = 0; i <= Math.ceil(w / step); i++) {
-        const edge = i === 0 || j === 0 || i === Math.ceil(w / step) || j === Math.ceil(h / step);
-        pts[j].push([x + i * step + (edge ? 0 : (rnd() - 0.5) * step * 0.7), y + j * step + (edge ? 0 : (rnd() - 0.5) * step * 0.7)]);
-      }
-    }
+    // 寶石切面：三角形的切面反光，越靠外圍越亮，中間（球員）不蓋（網頁上的動態光用同一組切面，§4.3）
     ctx.globalCompositeOperation = "screen";
-    const tri = (a, b, c) => {
-      const mx = (a[0] + b[0] + c[0]) / 3, my = (a[1] + b[1] + c[1]) / 3;
-      const d = Math.hypot((mx - cx) / w, (my - cy) / h);
-      const k = Math.min(Math.max((d - 0.22) / 0.4, 0), 1);
-      if (!k) return;
-      const al = k * (0.06 + rnd() * 0.26);
-      ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.closePath();
-      ctx.fillStyle = rnd() < 0.3 ? `rgba(225,255,238,${al})` : `rgba(60,225,145,${al})`;
+    for (const f of emeraldFacets(inst, x, y, w, h)) {
+      ctx.beginPath(); ctx.moveTo(...f.p[0]); ctx.lineTo(...f.p[1]); ctx.lineTo(...f.p[2]); ctx.closePath();
+      ctx.fillStyle = f.light ? `rgba(225,255,238,${f.al})` : `rgba(60,225,145,${f.al})`;
       ctx.fill();
-      ctx.strokeStyle = `rgba(200,255,225,${k * 0.35})`;
+      ctx.strokeStyle = `rgba(200,255,225,${f.k * 0.35})`;
       ctx.lineWidth = 1.2;
       ctx.stroke();
-    };
-    for (let j = 0; j < pts.length - 1; j++) {
-      for (let i = 0; i < pts[j].length - 1; i++) {
-        const [p1, p2, p3, p4] = [pts[j][i], pts[j][i + 1], pts[j + 1][i], pts[j + 1][i + 1]];
-        if ((i + j) % 2) { tri(p1, p2, p4); tri(p1, p4, p3); } else { tri(p1, p2, p3); tri(p2, p4, p3); }
-      }
     }
     ctx.fillStyle = "rgba(235,255,245,0.95)";
-    for (let i = 0; i < 9; i++) {
-      const sx = x + rnd() * w, sy = y + rnd() * h;
-      if (Math.hypot((sx - cx) / w, (sy - cy) / h) < 0.3) continue;
-      sparkle(ctx, sx, sy, 6 + rnd() * 10);
-    }
+    for (const [sx, sy, r] of sparkleSpots(inst, 12, 9, 6, 16, 0.3)) sparkle(ctx, sx, sy, r);
   } else if (rarity === "BLACKGOLD") {
     // 金箔：四周壓暗、外圍散落金箔碎片、一道斜斜的金色光帶
-    const rnd = seeded(inst.artSeed + 23);
     const cx = x + w / 2, cy = y + h * 0.45;
     ctx.globalCompositeOperation = "multiply";
     const dv = ctx.createRadialGradient(cx, cy, w * 0.32, cx, cy, w * 0.85);
@@ -368,48 +434,18 @@ function foilArt(ctx, rarity, inst, x, y, w, h) {
     ctx.fillStyle = band;
     ctx.fillRect(x, y, w, h);
     ctx.globalCompositeOperation = "source-over";
-    for (let i = 0; i < 70; i++) {
-      const fx = x + rnd() * w, fy = y + rnd() * h;
-      const d = Math.hypot((fx - cx) / w, (fy - cy) / h);
-      if (d < 0.32 + rnd() * 0.08) continue;
-      ctx.globalAlpha = 0.55 + rnd() * 0.45;
-      ctx.fillStyle = GOLDS[Math.floor(rnd() * GOLDS.length)];
-      flake(ctx, fx, fy, 3 + rnd() * (d > 0.5 ? 12 : 6), rnd);
+    for (const f of goldFlakes(inst).art) {
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.color;
+      fillPoly(ctx, f.pts);
     }
     ctx.globalAlpha = 1;
   } else if (rarity === "ONEOFONE") {
     // 全像防偽膜：彩虹斜帶＋重複的「1 OF 1」微字＋星光，中間（球員）淡掉
-    const cx = x + w / 2, cy = y + h * 0.45;
-    const off = document.createElement("canvas");
-    off.width = w; off.height = h;
-    const g = off.getContext("2d");
-    g.save();
-    g.translate(w / 2, h / 2);
-    g.rotate((inst.foil.angle * Math.PI) / 180);
-    for (let i = -9; i <= 9; i++) {
-      g.fillStyle = `hsla(${(inst.foil.hue + i * 40 + 720) % 360},95%,62%,0.22)`;
-      g.fillRect(i * 64 - 30, -h, 58, h * 2);
-    }
-    g.rotate(-0.25);
-    g.font = '600 15px "Oswald"';
-    g.fillStyle = "rgba(255,255,255,0.35)";
-    for (let r = -26; r <= 26; r++) g.fillText("1 OF 1 · ONE OF ONE · ".repeat(8), -w * 1.2 + (r % 2) * 40, r * 26);
-    g.restore();
-    g.globalCompositeOperation = "destination-out";  // 中間淡掉，球員保持清楚
-    const hole = g.createRadialGradient(w / 2, h * 0.45, w * 0.12, w / 2, h * 0.45, w * 0.55);
-    hole.addColorStop(0, "rgba(0,0,0,0.85)");
-    hole.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = hole;
-    g.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = "screen";
-    ctx.drawImage(off, x, y);
-    const rnd = seeded(inst.artSeed + 37);
+    ctx.drawImage(holoFilm(inst, w, h, "card"), x, y);
     ctx.fillStyle = "rgba(255,255,255,0.95)";
-    for (let i = 0; i < 22; i++) {
-      const sx = x + rnd() * w, sy = y + rnd() * h;
-      if (Math.hypot((sx - cx) / w, (sy - cy) / h) < 0.28) continue;
-      sparkle(ctx, sx, sy, 4 + rnd() * 9);
-    }
+    for (const [sx, sy, r] of sparkleSpots(inst, 37, 22, 4, 13, 0.28)) sparkle(ctx, sx, sy, r);
   }
   ctx.restore();
 }
@@ -453,14 +489,10 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   ctx.fillStyle = paper(ctx, pal.paper);
   ctx.fill();
   if (rarity === "BLACKGOLD") {
-    const rnd = seeded(inst.artSeed + 5);
-    for (let i = 0; i < 46; i++) {
-      const side = i % 4, t = rnd();
-      const fx = side < 2 ? B + 4 + rnd() * 18 + (side ? W - 2 * B - 30 : 0) : B + t * (W - 2 * B);
-      const fy = side < 2 ? B + t * (H - 2 * B) : B + 4 + rnd() * 18 + (side === 3 ? H - 2 * B - 30 : 0);
-      ctx.globalAlpha = 0.5 + rnd() * 0.5;
-      ctx.fillStyle = GOLDS[Math.floor(rnd() * GOLDS.length)];
-      flake(ctx, fx, fy, 2 + rnd() * 5, rnd);
+    for (const f of goldFlakes(inst).edge) {
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.color;
+      fillPoly(ctx, f.pts);
     }
     ctx.globalAlpha = 1;
   }

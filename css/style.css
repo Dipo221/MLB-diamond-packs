@@ -345,30 +345,40 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   radial-gradient(circle at var(--mx) var(--my), rgba(255,250,215,.6), rgba(255,205,80,.22) 25%, transparent 50%),
   repeating-linear-gradient(125deg, rgba(255,215,90,0) 0 3%, rgba(255,230,140,.3) 5%, rgba(255,215,90,0) 7%);
   background-size: 100% 100%, 250% 250%; background-position: center, var(--mx) var(--my); }
-/* 限量卡的專屬動態特效：跟 RARE／LEGEND 完全不同 */
+/* 限量卡的專屬動態特效：跟 RARE／LEGEND 完全不同。
+   光在 ::before，用遮罩只照亮卡面上的切面／金箔／微字（遮罩固定在卡上，不跟著手指滑）；::after 是卡面星星的位置一閃一閃 */
 .card3d.live .foil.BLACKGOLD { opacity: .85; }
-.card3d.live .foil.EMERALD, .card3d.live .foil.ONEOFONE { opacity: .7; }
-.foil.EMERALD::before, .foil.EMERALD::after, .foil.BLACKGOLD::before, .foil.ONEOFONE::before, .foil.ONEOFONE::after {
-  content: ""; position: absolute; pointer-events: none; }
-/* 翡翠：寶石切面跟著手指移動反光＋綠白閃光一閃一閃 */
-.foil.EMERALD { mix-blend-mode: screen; background:
-  radial-gradient(circle at var(--mx) var(--my), rgba(210,255,230,.35), transparent 28%), var(--tex-facet);
-  background-size: 100% 100%, 190% 190%; background-position: center, var(--mx) var(--my); }
-.foil.EMERALD::after { inset: 0; background: var(--tex-spark-green) center / 130% 130%; animation: twinkle 1.7s ease-in-out infinite alternate; }
-/* 黑金：金箔跟著手指移動＋一道金光定時掃過整張卡 */
-.foil.BLACKGOLD { mix-blend-mode: screen; background: var(--tex-flake); background-size: 170% 170%; background-position: var(--mx) var(--my); }
-.foil.BLACKGOLD::before { inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,214,120,.5) 47%, rgba(255,250,222,.9) 50%, rgba(255,214,120,.5) 53%, transparent 60%);
-  background-size: 260% 100%; animation: goldSweep 3.4s ease-in-out infinite; }
-/* 1/1：全像防偽膜——彩虹會自己變色、「1 OF 1」微字跟著手指移動、白色星光閃爍 */
+.card3d.live .foil.EMERALD, .card3d.live .foil.ONEOFONE { opacity: .75; }
+.foil.EMERALD { mix-blend-mode: color-dodge; background: none; }
+.foil.BLACKGOLD { mix-blend-mode: screen; background: none; }
+.foil.EMERALD::before, .foil.BLACKGOLD::before, .foil.ONEOFONE::before, .foil.EMERALD::after, .foil.ONEOFONE::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.foil.EMERALD::before, .foil.BLACKGOLD::before, .foil.ONEOFONE::before {
+  -webkit-mask-image: var(--fx-mask); mask-image: var(--fx-mask);
+  background-size: 100% 100%, 260% 100%; animation: fxSweep 4.2s ease-in-out infinite; }
+.foil.EMERALD::after, .foil.ONEOFONE::after { -webkit-mask-image: var(--spark-mask); mask-image: var(--spark-mask);
+  animation: twinkle 1.6s ease-in-out infinite alternate; }
+/* 翡翠：光照到哪幾片切面，那幾片就亮；一道綠光慢慢掃過 */
+.foil.EMERALD::before { background:
+  radial-gradient(circle at var(--mx) var(--my), rgba(170,255,210,.95), rgba(80,235,160,.55) 22%, rgba(40,200,120,.15) 45%, transparent 65%),
+  linear-gradient(115deg, transparent 38%, rgba(190,255,220,.75) 50%, transparent 62%); }
+.foil.EMERALD::after { background: rgba(225,255,238,.95); }
+/* 黑金：金箔反光＋一道金光定時掃過 */
+.foil.BLACKGOLD::before { animation-duration: 3.4s; background:
+  radial-gradient(circle at var(--mx) var(--my), rgba(255,238,175,1), rgba(255,200,80,.6) 25%, transparent 55%),
+  linear-gradient(115deg, transparent 40%, rgba(255,214,120,.5) 47%, rgba(255,250,222,.9) 50%, rgba(255,214,120,.5) 53%, transparent 60%); }
+/* 1/1：彩虹光紋跟 RARE 一樣混進卡面、會自己變色；「1 OF 1」微字被光照到才亮；星星在卡面原本的位置閃 */
 .foil.ONEOFONE { mix-blend-mode: color-dodge; animation: holoHue 5s linear infinite; background:
   radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.5), transparent 32%),
   repeating-linear-gradient(120deg, hsla(0,100%,65%,.22) 0%, hsla(60,100%,65%,.22) 3%, hsla(120,100%,62%,.22) 6%,
     hsla(180,100%,65%,.22) 9%, hsla(240,100%,70%,.22) 12%, hsla(300,100%,68%,.22) 15%, hsla(360,100%,65%,.22) 18%);
   background-size: 100% 100%, 300% 300%; background-position: center, var(--mx) var(--my); }
-.foil.ONEOFONE::before { inset: -50%; transform: rotate(-28deg); background: var(--tex-holo); background-position: var(--mx) var(--my); opacity: .45; }
-.foil.ONEOFONE::after { inset: 0; background: var(--tex-spark-white) center / 120% 120%; animation: twinkle 1.3s ease-in-out infinite alternate; }
+.foil.ONEOFONE::before { background:
+  radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.95), rgba(255,255,255,.35) 25%, transparent 50%),
+  linear-gradient(115deg, transparent 40%, rgba(255,255,255,.6) 50%, transparent 60%); }
+.foil.ONEOFONE::after { background: #fff; }
+@keyframes fxSweep { 0% { background-position: 0 0, 120% 0; } 55%, 100% { background-position: 0 0, -20% 0; } }
 @keyframes twinkle { from { opacity: .1; } to { opacity: 1; } }
-@keyframes goldSweep { 0% { background-position: 120% 0; } 55%, 100% { background-position: -20% 0; } }
 @keyframes holoHue { to { filter: hue-rotate(360deg); } }
 .card3d.LEGEND::after, .card3d.EMERALD::after, .card3d.BLACKGOLD::after, .card3d.ONEOFONE::after {
   content: ""; position: absolute; inset: -3px; border-radius: 4%/2.9%; pointer-events: none; animation: pulse 2s infinite; }

@@ -1,5 +1,6 @@
 // 開包動畫（GAME_DESIGN.md §7）：卡包晃動 → 撕開 → 卡片升起 → 發光預告稀有度 → 翻牌 → 特效
-import { renderCard, seeded, sparkle, flake } from "./card.js";
+import { renderCard, seeded, sparkle, emeraldFacets, goldFlakes, holoFilm, sparkleSpots, fillPoly, ART_BOX,
+  W as CW, H as CH } from "./card.js";
 import { TIER, TIERS, RANK, edLabel } from "./store.js";
 import { zh } from "./teams.js";
 import * as sfx from "./sfx.js";
@@ -111,71 +112,69 @@ export function attachTilt(el) {
   el.addEventListener("click", (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);
 }
 
-// 限量卡在網頁上的動態特效用的材質（只產生一次，放在 CSS 變數）：
-// 翡翠＝寶石切面＋閃光、黑金＝金箔、1/1＝「1 OF 1」防偽微字
-let texturesReady = false;
-function limitedTextures() {
-  if (texturesReady) return;
-  texturesReady = true;
-  const make = (w, h, draw) => {
+// 限量卡在網頁上的動態特效（GAME_DESIGN.md §4.3）：遮罩跟卡面上畫的是同一批切面／金箔／微字／星星，
+// 固定在卡上不動，動的只有光——手指移到哪、光就照亮那裡（之前整片圖案跟著手指滑，看起來像浮在卡上）
+const masks = new Map();
+function fxMasks(inst) {
+  const key = `${inst.rarity}|${inst.artSeed}|${inst.foil.angle}`;
+  if (masks.has(key)) return masks.get(key);
+  const canvas = (draw) => {
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    draw(c.getContext("2d"), w, h);
+    c.width = CW / 2; c.height = CH / 2;
+    const g = c.getContext("2d");
+    g.scale(0.5, 0.5);
+    draw(g);
     return `url(${c.toDataURL("image/png")})`;
   };
-  const facet = make(512, 512, (g, w, h) => {
-    const rnd = seeded(91), step = 52, pts = [];
-    for (let j = 0; j <= h / step + 1; j++) {
-      pts.push([]);
-      for (let i = 0; i <= w / step + 1; i++) pts[j].push([i * step + (rnd() - 0.5) * step * 0.7, j * step + (rnd() - 0.5) * step * 0.7]);
+  // 底下先鋪一層淡淡的（整張卡都有一點光澤），每一片再挖掉重畫成比較亮的，片和片之間才有明暗
+  const pieces = (g, base, list, alpha) => {
+    g.fillStyle = `rgba(255,255,255,${base})`;
+    g.fillRect(0, 0, CW, CH);
+    for (const pts of list) {
+      g.globalCompositeOperation = "destination-out";
+      g.fillStyle = "#000"; fillPoly(g, pts);
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = `rgba(255,255,255,${alpha(pts)})`; fillPoly(g, pts);
     }
-    const tri = (a, b, c) => {
-      g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.closePath();
-      const al = 0.03 + rnd() * 0.3;
-      g.fillStyle = rnd() < 0.35 ? `rgba(230,255,240,${al})` : `rgba(70,235,155,${al})`;
-      g.fill();
-      g.strokeStyle = "rgba(210,255,230,0.35)"; g.lineWidth = 1; g.stroke();
-    };
-    for (let j = 0; j < pts.length - 1; j++) for (let i = 0; i < pts[j].length - 1; i++) {
-      tri(pts[j][i], pts[j][i + 1], pts[j + 1][i + 1]); tri(pts[j][i], pts[j + 1][i + 1], pts[j + 1][i]);
-    }
+  };
+  const stars = (seed, n, a, b, hole) => canvas((g) => {
+    g.fillStyle = "#fff";
+    for (const [x, y, r] of sparkleSpots(inst, seed, n, a, b, hole)) sparkle(g, x, y, r * 1.15);
   });
-  const spark = (color) => make(512, 512, (g, w, h) => {
-    const rnd = seeded(color.length * 7 + 3);
-    g.fillStyle = color;
-    for (let i = 0; i < 16; i++) sparkle(g, rnd() * w, rnd() * h, 5 + rnd() * 12);
-  });
-  const flakes = make(512, 512, (g, w, h) => {
-    const rnd = seeded(57), golds = ["#f8e08a", "#d6a93a", "#fff1b8", "#ffd86b"];
-    for (let i = 0; i < 110; i++) {
-      g.globalAlpha = 0.4 + rnd() * 0.6;
-      g.fillStyle = golds[Math.floor(rnd() * golds.length)];
-      flake(g, rnd() * w, rnd() * h, 2 + rnd() * 9, rnd);
-    }
-  });
-  const holo = make(200, 56, (g) => {
-    g.font = '600 16px "Oswald", sans-serif';
-    g.fillStyle = "rgba(255,255,255,0.9)";
-    g.fillText("1 OF 1", 8, 22);
-    g.fillText("1 OF 1", 108, 50);
-  });
-  const st = document.documentElement.style;
-  st.setProperty("--tex-facet", facet);
-  st.setProperty("--tex-spark-green", spark("rgba(225,255,238,0.95)"));
-  st.setProperty("--tex-spark-white", spark("rgba(255,255,255,0.95)"));
-  st.setProperty("--tex-flake", flakes);
-  st.setProperty("--tex-holo", holo);
+  let out = {};
+  if (inst.rarity === "EMERALD") {
+    const rnd = seeded(inst.artSeed + 99), facets = emeraldFacets(inst);
+    const k = new Map(facets.map((f) => [f.p, f.k]));
+    out = { fx: canvas((g) => pieces(g, 0.16, facets.map((f) => f.p), (p) => k.get(p) * (0.25 + rnd() * 0.75))),
+      spark: stars(12, 9, 6, 16, 0.3) };
+  } else if (inst.rarity === "BLACKGOLD") {
+    const { edge, art } = goldFlakes(inst);
+    out = { fx: canvas((g) => pieces(g, 0.3, [...edge, ...art].map((f) => f.pts), () => 1)) };
+  } else if (inst.rarity === "ONEOFONE") {
+    const [x, y, w, h] = ART_BOX;
+    out = { fx: canvas((g) => {
+      g.fillStyle = "rgba(255,255,255,0.18)";
+      g.fillRect(0, 0, CW, CH);
+      g.drawImage(holoFilm(inst, w, h, "mask"), x, y);
+    }), spark: stars(37, 22, 4, 13, 0.28) };
+  }
+  masks.set(key, out);
+  return out;
 }
 
 // toggle：二刀流卡片上加「看投手／看打者」小按鈕（目前顯示哪一面記在 el.dataset.role，下載照這面）
 export function makeCard3d(card, inst, { flipped = false, scale = 1, role = "B", toggle = false, onRole = null } = {}) {
-  if (["EMERALD", "BLACKGOLD", "ONEOFONE"].includes(inst.rarity)) limitedTextures();
   const el = document.createElement("div");
   el.className = `card3d ${inst.rarity}` + (flipped ? " flipped" : "");
   el.dataset.role = role;
   el.innerHTML = `<div class="flipper"><div class="face back"></div>
     <div class="face front"><div class="foil ${inst.rarity}" style="--h:${inst.foil.hue}"></div></div></div>`;
   const front = el.querySelector(".face.front");
+  if (["EMERALD", "BLACKGOLD", "ONEOFONE"].includes(inst.rarity)) {
+    const m = fxMasks(inst), foil = front.querySelector(".foil");
+    foil.style.setProperty("--fx-mask", m.fx);
+    if (m.spark) foil.style.setProperty("--spark-mask", m.spark);
+  }
   const ready = renderCard(card, inst, scale, null, role).then((cv) => front.prepend(cv));
   attachTilt(el);
   if (toggle && card.pitch) {
