@@ -474,7 +474,7 @@ export function makeGen(D, owned = []) {
         const near = focus ? F(HP).filter((p) => p.id !== x.id)
           : (isH ? H : P).filter((p) => p.id !== x.id && T[p.t].lg === lg && (isH ? (POS_ZH[p.pos] === POS_ZH[x.pos] || r() < 0.2) : p.role === x.role));
         if (near.length < 3) return null;
-        Object.assign(q, mix(x.n, sample(near, 3, r).map((p) => p.n), r));
+        q.options = mix(x.n, sample(near, 3, r).map((p) => p.n), r).options;   // 只要選項；answer 要留著名字（不是 index）
       }
       return q;
     }
@@ -485,7 +485,7 @@ export function makeGen(D, owned = []) {
       t.opener.sp ? `開幕戰先發投手是 ${t.opener.sp}` : `開幕戰${t.opener.home ? "主場" : "客場"}對${zh(t.opener.opp)}`];
     const q = { key: `clueT:${a}:${mode}`, type: "clue", diff: mode === "input" ? 3 : 2, pick: mode, suggest: "team",
       q: "猜猜是哪一隊？", clues, answer: zh(a), explain: `答案是${zh(a)}：${t.w} 勝 ${t.l} 敗，${t.div}。` };
-    if (mode === "four") Object.assign(q, mix(zh(a), sample(ABBR.filter((x) => x !== a && T[x].lg === t.lg), 3, r).map(zh), r));
+    if (mode === "four") q.options = mix(zh(a), sample(ABBR.filter((x) => x !== a && T[x].lg === t.lg), 3, r).map(zh), r).options;
     return q;
   }
 
