@@ -56,6 +56,7 @@ export function makeGen(D, owned = []) {
   const T = D.teams, ABBR = Object.keys(T);
   const H = D.hitters, P = D.pitchers;
   for (const x of [...H, ...P]) x.WAR ??= x.war ?? 0;   // 資料裡是小寫 war，比數據的題目統一用 WAR
+  const HP = [...new Map([...H, ...P].map((x) => [x.id, x])).values()];   // 打者＋投手，二刀流（Ohtani）只算一次
   const zh = (a) => T[a].zh;
   const famous = (x) => (x.war ?? 0) >= 3.5;
   const stay = (x) => !x.tr;                     // 沒有季中被交易
@@ -64,12 +65,18 @@ export function makeGen(D, owned = []) {
   const pitcherPool = (k) => (k === "ERA" || k === "WHIP" ? P.filter(qual) : k === "SV" ? P.filter((p) => p.SV >= 5) : P.filter((p) => p.role === "SP"));
   const byStat = (list, k) => list.slice().sort((a, b) => (higher(k) ? num(b[k]) - num(a[k]) : num(a[k]) - num(b[k])));
   const better = (k) => (higher(k) ? (k === "AVG" || k === "OPS" ? "高" : "多") : "低");
+  // 闖關（§6.6）：focus＝這一關的球隊，有設定時球員題只從這一隊（沒被交易的）出、球隊題就是這一隊
+  let focus = null;
+  const F = (list) => (focus ? list.filter((x) => x.t === focus && stay(x)) : list);
+  const fame = (x, want) => (focus ? true : want === 1 ? famous(x) : !famous(x));   // 簡單題用有名的球員
+  const fam = (x) => (focus ? (x.war ?? 0) >= 0.5 : famous(x));
+  const teamOf = (r) => focus ?? pick(ABBR, r);
 
   // 兩位比大小：差距大＝簡單
   function compare(list, keys, r, want) {
     for (let t = 0; t < 30; t++) {
       const k = pick(keys, r);
-      const pool = (list === H ? hitterPool(k) : pitcherPool(k)).filter((x) => (want === 1 ? famous(x) : true));
+      const pool = F(list === H ? hitterPool(k) : pitcherPool(k)).filter((x) => (want === 1 && !focus ? famous(x) : true));
       if (pool.length < 2) continue;
       const [a, b] = sample(pool, 2, r);
       const va = num(a[k]), vb = num(b[k]);
@@ -88,27 +95,27 @@ export function makeGen(D, owned = []) {
 
   const G = {
     // ── 球員：簡單 ──
-    cmpHit: { levels: [1, 2], fast: true, gen: (r, want) => compare(H, ["HR", "SB", "RBI", "H", "AVG", "OPS", "WAR", "R"], r, want) },
-    cmpPit: { levels: [1, 2], fast: true, gen: (r, want) => compare(P, ["SO", "W", "ERA", "WHIP", "SV"], r, want) },
-    bats: { levels: [1, 2], fast: true, gen: (r, want, fast) => {
-      const x = pick(H.filter((h) => (want === 1 ? famous(h) : !famous(h)) && (!fast || h.b !== "S")), r);
+    cmpHit: { levels: [1, 2], fast: true, team: true, gen: (r, want) => compare(H, ["HR", "SB", "RBI", "H", "AVG", "OPS", "WAR", "R"], r, want) },
+    cmpPit: { levels: [1, 2], fast: true, team: true, gen: (r, want) => compare(P, ["SO", "W", "ERA", "WHIP", "SV"], r, want) },
+    bats: { levels: [1, 2], fast: true, team: true, gen: (r, want, fast) => {
+      const x = pick(F(H).filter((h) => fame(h, want) && (!fast || h.b !== "S")), r);
       const opts = x.b === "S" || (!fast && r() < 0.35) ? ["左打", "右打", "左右開弓"] : ["左打", "右打"];
       return { key: `bats:${x.id}`, type: "choice", diff: want, q: `${x.n} 是左打還是右打？`,
         options: opts, answer: opts.indexOf(BATS_ZH[x.b]), explain: `${x.n} 是${BATS_ZH[x.b]}（${zh(x.t)} ${POS_ZH[x.pos] || x.pos}）。` };
     } },
-    throws: { levels: [1, 2], fast: true, gen: (r, want) => {
-      const x = pick(P.filter((p) => (want === 1 ? famous(p) : !famous(p)) && THROWS_ZH[p.th]), r);
+    throws: { levels: [1, 2], fast: true, team: true, gen: (r, want) => {
+      const x = pick(F(P).filter((p) => fame(p, want) && THROWS_ZH[p.th]), r);
       return { key: `throws:${x.id}`, type: "choice", diff: want, q: `${x.n} 是左投還是右投？`,
         options: ["左投", "右投"], answer: x.th === "L" ? 0 : 1, explain: `${x.n} 是${THROWS_ZH[x.th]}（${zh(x.t)}）。` };
     } },
-    spRp: { levels: [1], fast: true, gen: (r) => {
-      const x = pick(P.filter((p) => (p.role === "SP" ? p.GS / p.G >= 0.85 : p.GS === 0) && (p.war ?? 0) >= 1.5), r);
+    spRp: { levels: [1], fast: true, team: true, gen: (r) => {
+      const x = pick(F(P).filter((p) => (p.role === "SP" ? p.GS / p.G >= 0.85 : p.GS === 0) && (p.war ?? 0) >= (focus ? 0 : 1.5)), r);
       return { key: `sprp:${x.id}`, type: "choice", diff: 1, q: `${x.n} 2026 主要是先發還是後援？`,
         options: ["先發", "後援"], answer: x.role === "SP" ? 0 : 1,
         explain: `${x.n} 出賽 ${x.G} 場、先發 ${x.GS} 場${x.SV ? `、救援成功 ${x.SV} 次` : ""}。` };
     } },
     playerTeam: { levels: [1, 2], fast: true, gen: (r, want, fast) => {
-      const x = pick([...H, ...P].filter((p) => stay(p) && (want === 1 ? famous(p) : (p.war ?? 0) >= 1.5 && !famous(p))), r);
+      const x = pick(HP.filter((p) => stay(p) && (want === 1 ? famous(p) : (p.war ?? 0) >= 1.5 && !famous(p))), r);
       const wrong = sample(ABBR.filter((a) => a !== x.t), fast ? 1 : 3, r);
       const m = mix(x.t, wrong, r);
       return { key: `team:${x.id}`, type: "choice", diff: want, q: `${x.n} 2026 效力哪一隊？`,
@@ -171,21 +178,22 @@ export function makeGen(D, owned = []) {
         q: `2026 大聯盟${label(k)}最${better(k)}的是誰？${k === "AVG" || k === "OPS" ? "（規定打席以上）" : k === "ERA" || k === "WHIP" ? "（規定局數以上）" : ""}`, ...m,
         explain: `${list[0].n}（${zh(list[0].t)}）${fmtv(k, list[0][k])}；第二名 ${list[1].n} ${fmtv(k, list[1][k])}。` };
     } },
-    lineToPlayer: { levels: [2], gen: (r) => {
+    lineToPlayer: { levels: [2], team: true, gen: (r) => {
       const isH = r() < 0.6;
-      const x = pick((isH ? H : P).filter((p) => (p.war ?? 0) >= 2.5), r);
+      const x = pick(F(isH ? H : P).filter((p) => (p.war ?? 0) >= (focus ? 0.5 : 2.5)), r);
       const line = isH ? `打擊率 ${x.AVG}、${x.HR} 支全壘打、OPS ${x.OPS}` : x.role === "SP"
         ? `${x.W} 勝、防禦率 ${x.ERA}、${x.SO} 次三振` : `${x.SV} 次救援、防禦率 ${x.ERA}、${x.SO} 次三振`;
-      const near = (isH ? H : P).filter((p) => p.id !== x.id && (isH ? p.pos === x.pos || Math.abs(num(p.OPS) - num(x.OPS)) < 0.05 : p.role === x.role));
+      const near = focus ? F(isH ? H : P).filter((p) => p.id !== x.id)
+        : (isH ? H : P).filter((p) => p.id !== x.id && (isH ? p.pos === x.pos || Math.abs(num(p.OPS) - num(x.OPS)) < 0.05 : p.role === x.role));
       if (near.length < 3) return null;
       const m = mix(x.n, sample(near, 3, r).map((p) => p.n), r);
       return { key: `line:${x.id}`, type: "choice", diff: 2, q: `2026 ${line}，是下面哪一位？`, ...m,
         explain: `是 ${x.n}（${zh(x.t)}）。` };
     } },
-    playerToStat: { levels: [2], gen: (r) => {
+    playerToStat: { levels: [2], team: true, gen: (r) => {
       const isH = r() < 0.6;
       const k = isH ? pick(["HR", "AVG", "OPS", "SB", "RBI", "H"], r) : pick(["SO", "ERA", "W", "WHIP"], r);
-      const x = pick((isH ? hitterPool(k) : pitcherPool(k)).filter((p) => famous(p)), r);
+      const x = pick(F(isH ? hitterPool(k) : pitcherPool(k)).filter(fam), r);
       const vals = x && distractors(k, x[k], r);
       if (!vals) return null;
       const m = mix(fmtv(k, x[k]), vals, r);
@@ -208,23 +216,23 @@ export function makeGen(D, owned = []) {
       return { key: `thr:${k}:${a.id}`, type: "choice", diff: 2, q: `這 4 位裡，誰的 2026 ${text}？`, ...m,
         explain: `${a.n} ${fmtv(k, a[k])}；${others.map((x) => `${x.n} ${fmtv(k, x[k])}`).join("、")}。` };
     } },
-    oddOne: { levels: [2], gen: (r) => {
-      const a = pick(ABBR, r);
-      const mine = [...H, ...P].filter((x) => x.t === a && stay(x) && (x.war ?? 0) >= 1);
+    oddOne: { levels: [2], team: true, gen: (r) => {
+      const a = teamOf(r);
+      const mine = HP.filter((x) => x.t === a && stay(x) && (x.war ?? 0) >= 1);
       if (mine.length < 3) return null;
-      const out = pick([...H, ...P].filter((x) => x.t !== a && stay(x) && famous(x)), r);
+      const out = pick(HP.filter((x) => x.t !== a && stay(x) && famous(x)), r);
       const m = mix(out.n, sample(mine, 3, r).map((x) => x.n), r);
       return { key: `odd:${a}:${out.id}`, type: "choice", diff: 2, q: `下面哪一位「不是」${zh(a)}的球員？`, ...m,
         explain: `${out.n} 是${zh(out.t)}的球員，其他三位都是${zh(a)}。` };
     } },
-    position: { levels: [2], gen: (r) => {
-      const x = pick(H.filter((h) => POS_ZH[h.pos] && h.pos !== "TWP" && (h.war ?? 0) >= 2), r);
+    position: { levels: [2], team: true, gen: (r) => {
+      const x = pick(F(H).filter((h) => POS_ZH[h.pos] && h.pos !== "TWP" && (h.war ?? 0) >= (focus ? 0.5 : 2)), r);
       const m = mix(POS_ZH[x.pos], sample(Object.keys(POS_ZH).filter((p) => p !== x.pos && p !== "TWP"), 3, r).map((p) => POS_ZH[p]), r);
       return { key: `pos:${x.id}`, type: "choice", diff: 2, q: `${x.n} 2026 主要守哪個位置？`, ...m,
         explain: `${x.n}（${zh(x.t)}）主要是${POS_ZH[x.pos]}。` };
     } },
-    teamTop4: { levels: [2], gen: (r) => {
-      const a = pick(ABBR, r);
+    teamTop4: { levels: [2], team: true, gen: (r) => {
+      const a = teamOf(r);
       const isH = r() < 0.6;
       const k = isH ? pick(["HR", "WAR", "AVG"], r) : pick(["SO", "WAR"], r);
       const list = (isH ? H : P.filter((p) => p.role === "SP")).filter((x) => x.t === a && stay(x));
@@ -262,21 +270,22 @@ export function makeGen(D, owned = []) {
       return { key: `runs:${k}`, type: "choice", diff: 2, q: `2026 哪一隊${text}？`, ...m,
         explain: `${zh(list[0])}：得 ${T[list[0]].rs} 分、失 ${T[list[0]].ra} 分；第二名${zh(list[1])}得 ${T[list[1]].rs}、失 ${T[list[1]].ra}。` };
     } },
-    clue4: { levels: [2], gen: (r) => clue(r, "four") },
+    clue4: { levels: [2], team: true, gen: (r) => clue(r, "four") },
 
     // ── 困難 ──
-    number: { levels: [3], gen: (r) => {
-      const x = pick([...H, ...P].filter((p) => famous(p) && p.num), r);
+    number: { levels: [3], team: true, gen: (r) => {
+      const x = pick(F(HP).filter((p) => fam(p) && p.num), r);
       const wrong = new Set();
       while (wrong.size < 3) { const n = String(1 + Math.floor(r() * 99)); if (n !== x.num) wrong.add(n); }
       const m = mix(x.num, [...wrong], r);
       return { key: `num:${x.id}`, type: "choice", diff: 3, q: `${x.n} 的背號是幾號？`, ...m,
         explain: `${x.n}（${zh(x.t)}）穿 ${x.num} 號。` };
     } },
-    estimate: { levels: [3], gen: (r) => {
+    estimate: { levels: [3], team: true, gen: (r) => {
       const isH = r() < 0.6;
       const k = isH ? pick(["HR", "H", "RBI", "SO"], r) : "SO";
-      const x = pick((isH ? H : P.filter((p) => p.role === "SP")).filter((p) => famous(p) && num(p[k]) >= 15), r);
+      const x = pick(F(isH ? H : P.filter((p) => p.role === "SP")).filter((p) => fam(p) && num(p[k]) >= 15), r);
+      if (!x) return null;
       const v = num(x[k]);
       const tol = Math.max(Math.round(v * 0.1), 2);
       const span = Math.max(Math.round(v * 0.7), 10);
@@ -286,10 +295,11 @@ export function makeGen(D, owned = []) {
         q: `${x.n} 2026 ${isH && k === "SO" ? "被三振" : label(k)}幾${isH && k === "SO" ? "次" : STAT[k][1]}？`,
         explain: `${x.n}（${zh(x.t)}）2026 ${isH && k === "SO" ? "被三振" : label(k)} ${v} ${isH && k === "SO" ? "次" : STAT[k][1]}（差 ${tol} 以內算對）。` };
     } },
-    order: { levels: [3], gen: (r) => {
+    order: { levels: [3], team: true, gen: (r) => {
       const isH = r() < 0.65;
       const k = isH ? pick(["HR", "OPS", "SB", "AVG"], r) : pick(["SO", "ERA"], r);
-      const pool = (isH ? hitterPool(k) : pitcherPool(k)).filter((x) => (x.war ?? 0) >= 2);
+      const pool = F(isH ? hitterPool(k) : pitcherPool(k)).filter((x) => (x.war ?? 0) >= (focus ? -9 : 2));
+      if (pool.length < 4) return null;
       for (let t = 0; t < 20; t++) {
         const four = sample(pool, 4, r);
         const s = byStat(four, k);
@@ -304,9 +314,9 @@ export function makeGen(D, owned = []) {
       }
       return null;
     } },
-    h2h: { levels: [3], gen: (r) => {
+    h2h: { levels: [3], team: true, gen: (r) => {
       for (let t = 0; t < 30; t++) {
-        const a = pick(ABBR, r), b = pick(Object.keys(T[a].h2h), r);
+        const a = teamOf(r), b = pick(Object.keys(T[a].h2h), r);
         const [w, l] = T[a].h2h[b];
         if (w + l < 6) continue;
         const n = w + l, wrong = new Set();
@@ -317,8 +327,8 @@ export function makeGen(D, owned = []) {
       }
       return null;
     } },
-    record: { levels: [3], gen: (r) => {
-      const a = pick(ABBR, r), { w, l } = T[a];
+    record: { levels: [3], team: true, gen: (r) => {
+      const a = teamOf(r), { w, l } = T[a];
       const wrong = new Set();
       for (const d of shuffle([-9, -6, -4, -2, 2, 4, 6, 9], r)) { wrong.add(`${w + d} 勝 ${l - d} 敗`); if (wrong.size === 3) break; }
       const m = mix(`${w} 勝 ${l} 敗`, [...wrong], r);
@@ -333,8 +343,8 @@ export function makeGen(D, owned = []) {
       return { key: `ha:${k}`, type: "choice", diff: 3, q: `2026 哪一隊${text}贏最多場？`, ...m,
         explain: `${zh(list[0])}${text} ${T[list[0]][k][0]} 勝 ${T[list[0]][k][1]} 敗；第二名${zh(list[1])} ${T[list[1]][k][0]} 勝。` };
     } },
-    streak: { levels: [3], gen: (r) => {
-      if (r() < 0.4) {
+    streak: { levels: [3], team: true, gen: (r) => {
+      if (!focus && r() < 0.4) {
         const list = ABBR.slice().sort((a, b) => T[b].streakW[0] - T[a].streakW[0]);
         if (T[list[0]].streakW[0] === T[list[1]].streakW[0]) return null;
         const [n, from, to] = T[list[0]].streakW;
@@ -342,7 +352,7 @@ export function makeGen(D, owned = []) {
         return { key: "streak:max", type: "choice", diff: 3, q: "2026 哪一隊拿下最長的連勝？", ...m,
           explain: `${zh(list[0])}從 ${md(from)} 到 ${md(to)} 連贏 ${n} 場。` };
       }
-      const a = pick(ABBR, r), [n, from, to] = T[a].streakW;
+      const a = teamOf(r), [n, from, to] = T[a].streakW;
       const wrong = shuffle([n - 3, n - 2, n - 1, n + 1, n + 2, n + 3].filter((x) => x >= 2), r).slice(0, 3);
       const m = mix(`${n} 連勝`, wrong.map((x) => `${x} 連勝`), r);
       return { key: `streak:${a}`, type: "choice", diff: 3, q: `${zh(a)} 2026 最長連勝是幾場？`, ...m,
@@ -355,8 +365,8 @@ export function makeGen(D, owned = []) {
       return { key: "one", type: "choice", diff: 3, q: "2026 哪一隊在一分差的比賽贏最多場？", ...m,
         explain: `${zh(list[0])}一分差 ${T[list[0]].one[0]} 勝 ${T[list[0]].one[1]} 敗；第二名${zh(list[1])} ${T[list[1]].one[0]} 勝。` };
     } },
-    game: { levels: [3], gen: (r) => {
-      const g = pick(D.games, r), [d, a, h, ar, hr] = g;
+    game: { levels: [3], team: true, gen: (r) => {
+      const g = pick(focus ? D.games.filter((x) => x[1] === focus || x[2] === focus) : D.games, r), [d, a, h, ar, hr] = g;
       if (ar === hr) return null;
       if (r() < 0.5) {
         return { key: `game:${d}:${a}:${h}`, type: "choice", diff: 3, q: `2026 年 ${md(d)}，${zh(a)}到${zh(h)}的主場比賽，誰贏？`,
@@ -371,8 +381,8 @@ export function makeGen(D, owned = []) {
       return { key: `score:${d}:${a}:${h}`, type: "choice", diff: 3, q: `2026 年 ${md(d)}，${zh(a)}（客）對${zh(h)}（主）的比分是？`, ...m,
         explain: `${zh(a)} ${ar}：${hr} ${zh(h)}，${ar > hr ? zh(a) : zh(h)}贏。` };
     } },
-    opener: { levels: [3], gen: (r) => {
-      const a = pick(ABBR, r), o = T[a].opener;
+    opener: { levels: [3], team: true, gen: (r) => {
+      const a = teamOf(r), o = T[a].opener;
       const sp = r() < 0.5;
       const right = sp ? o.sp : o.lead;
       if (!right) return null;
@@ -391,7 +401,41 @@ export function makeGen(D, owned = []) {
       return { key: "blowout", type: "choice", diff: 3, q: "下面哪一場是 2026 比分差最大的比賽？", ...m,
         explain: `${show(top)}，差了 ${Math.abs(top[3] - top[4])} 分。` };
     } },
-    clueInput: { levels: [3], gen: (r) => clue(r, "input") },
+    clueInput: { levels: [3], team: true, gen: (r) => clue(r, "input") },
+
+    // ── 闖關專用：只在有焦點球隊時出 ──
+    whichTeam: { levels: [1], teamOnly: true, gen: (r) => {
+      const x = pick(F(HP).filter((p) => (p.war ?? 0) >= 1), r);
+      const others = HP.filter((p) => p.t !== focus && stay(p) && famous(p));
+      if (!x || others.length < 3) return null;
+      const wrong = sample(others, 3, r);
+      const m = mix(x.n, wrong.map((p) => p.n), r);
+      return { key: `which:${focus}:${x.id}`, type: "choice", diff: 1, q: `下面哪一位是${zh(focus)}的球員？`, ...m,
+        explain: `${x.n} 是${zh(focus)}的球員；${wrong.map((p) => `${p.n}（${zh(p.t)}）`).join("、")}。` };
+    } },
+    divRank: { levels: [2], teamOnly: true, gen: (r) => {
+      const a = focus, list = ABBR.filter((x) => T[x].div === T[a].div).sort((x, y) => T[y].w - T[x].w);
+      const rank = list.indexOf(a) + 1;
+      if (list.filter((x) => T[x].w === T[a].w).length > 1) return null;   // 同勝場就不出
+      const m = mix(`第 ${rank} 名`, sample([1, 2, 3, 4, 5].filter((n) => n !== rank), 3, r).map((n) => `第 ${n} 名`), r);
+      return { key: `rank:${a}`, type: "choice", diff: 2, q: `${zh(a)} 2026 在${T[a].div}排第幾名？`, ...m,
+        explain: list.map((x, i) => `${i + 1}. ${zh(x)} ${T[x].w}-${T[x].l}`).join("、") + "。" };
+    } },
+    teamRuns: { levels: [2], teamOnly: true, gen: (r) => {
+      const a = focus, k = r() < 0.5 ? "rs" : "ra", v = T[a][k];
+      const wrong = shuffle([-70, -45, -25, 25, 45, 70], r).slice(0, 3).map((d) => `${v + d} 分`);
+      const m = mix(`${v} 分`, wrong, r);
+      return { key: `truns:${a}:${k}`, type: "choice", diff: 2, q: `${zh(a)} 2026 全年${k === "rs" ? "得" : "失"}幾分？`, ...m,
+        explain: `${zh(a)}得 ${T[a].rs} 分、失 ${T[a].ra} 分，得失分差 ${T[a].rs - T[a].ra > 0 ? "+" : ""}${T[a].rs - T[a].ra}。` };
+    } },
+    teamHomeAway: { levels: [3], teamOnly: true, gen: (r) => {
+      const a = focus, [k, text] = pick([["home", "主場"], ["away", "客場"]], r), [w, l] = T[a][k];
+      const wrong = new Set();
+      for (const d of shuffle([-6, -4, -2, 2, 4, 6], r)) { if (w + d >= 0 && l - d >= 0) wrong.add(`${w + d} 勝 ${l - d} 敗`); if (wrong.size === 3) break; }
+      const m = mix(`${w} 勝 ${l} 敗`, [...wrong], r);
+      return { key: `tha:${a}:${k}`, type: "choice", diff: 3, q: `${zh(a)} 2026 ${text}戰績是？`, ...m,
+        explain: `${zh(a)}主場 ${T[a].home[0]} 勝 ${T[a].home[1]} 敗、客場 ${T[a].away[0]} 勝 ${T[a].away[1]} 敗。` };
+    } },
   };
 
   // 錯的選項：數字類在正確答案附近
@@ -414,18 +458,21 @@ export function makeGen(D, owned = []) {
 
   // 線索題（猜猜我是誰）：提示從範圍大到小，最後一條是球隊
   function clue(r, mode) {
-    if (r() < 0.75) {
+    if (focus || r() < 0.75) {
       const isH = r() < 0.6;
-      const x = pick((isH ? H : P).filter((p) => stay(p) && (p.war ?? 0) >= (mode === "input" ? 2.5 : 2)), r);
+      const x = pick(F(isH ? H : P).filter((p) => stay(p) && (p.war ?? 0) >= (focus ? 0.5 : mode === "input" ? 2.5 : 2)), r);
+      if (!x) return null;
       const lg = T[x.t].lg;
       const clues = isH
         ? [`${LG_ZH[lg]}球員`, POS_ZH[x.pos] || x.pos, BATS_ZH[x.b] || "", `2026 打擊率 ${x.AVG}、${x.HR} 支全壘打、${x.SB} 次盜壘`, `${zh(x.t)}的球員`]
         : [`${LG_ZH[lg]}球員`, x.role === "SP" ? "先發投手" : "後援投手", THROWS_ZH[x.th] || "",
           x.role === "SP" ? `2026 ${x.W} 勝、防禦率 ${x.ERA}、${x.SO} 次三振` : `2026 ${x.SV} 次救援、防禦率 ${x.ERA}、${x.SO} 次三振`, `${zh(x.t)}的球員`];
+      if (focus) clues[4] = x.num ? `背號 ${x.num} 號` : `2026 WAR ${num(x.WAR).toFixed(1)}`;
       const q = { key: `clue:${x.id}:${mode}`, type: "clue", diff: mode === "input" ? 3 : 2, pick: mode, suggest: "player",
         q: "猜猜我是誰？", clues, answer: x.n, explain: `答案是 ${x.n}（${zh(x.t)}）。` };
       if (mode === "four") {
-        const near = (isH ? H : P).filter((p) => p.id !== x.id && T[p.t].lg === lg && (isH ? (POS_ZH[p.pos] === POS_ZH[x.pos] || r() < 0.2) : p.role === x.role));
+        const near = focus ? F(HP).filter((p) => p.id !== x.id)
+          : (isH ? H : P).filter((p) => p.id !== x.id && T[p.t].lg === lg && (isH ? (POS_ZH[p.pos] === POS_ZH[x.pos] || r() < 0.2) : p.role === x.role));
         if (near.length < 3) return null;
         Object.assign(q, mix(x.n, sample(near, 3, r).map((p) => p.n), r));
       }
@@ -444,14 +491,31 @@ export function makeGen(D, owned = []) {
 
   // 出一題：want＝難度（1～3），fast＝快問快答，avoid＝不要出的 key
   function one(r, want, { fast = false, avoid = new Set(), skip = new Set() } = {}) {
-    const types = Object.entries(G).filter(([id, t]) => t.levels.includes(want) && (!fast || t.fast) && !skip.has(id));
+    const types = Object.entries(G).filter(([id, t]) => t.levels.includes(want) && (!fast || t.fast) && !skip.has(id)
+      && (focus ? t.team || t.teamOnly : !t.teamOnly));
     if (!types.length) return null;
     for (let tries = 0; tries < 60; tries++) {
       const [id, t] = pick(types, r);
-      const q = t.gen(r, want, fast);
+      let q = null;
+      try { q = t.gen(r, want, fast); } catch (e) { q = null; }
       if (q && !avoid.has(q.key)) return { ...q, gen: id, diff: want, fast };
     }
     return null;
+  }
+
+  // 闖關一關（§6.6）：team＝球隊縮寫（季後賽是 null，整個聯盟混合出題），plan＝每題的難度
+  function stage(team, plan, seed) {
+    const r = rng(seed);
+    focus = team;
+    const out = [], used = new Set(["myCard"]), keys = new Set();
+    try {
+      for (const want of plan) {
+        const q = one(r, want, { avoid: keys, skip: used }) || one(r, want, { avoid: keys, skip: new Set(["myCard"]) });
+        if (!q) continue;
+        out.push({ ...q, team }); used.add(q.gen); keys.add(q.key);
+      }
+    } finally { focus = null; }
+    return out;
   }
 
   // 每日挑戰：依日期固定的 10 題，4 簡單、4 中等、2 困難，同一種題型不重複
@@ -467,9 +531,9 @@ export function makeGen(D, owned = []) {
   }
 
   // 自動完成用的名單
-  const names = [...new Map([...H, ...P].map((x) => [x.n, { n: x.n, t: x.t }])).values()].sort((a, b) => a.n.localeCompare(b.n));
+  const names = [...new Map(HP.map((x) => [x.n, { n: x.n, t: x.t }])).values()].sort((a, b) => a.n.localeCompare(b.n));
   const teamNames = ABBR.map((a) => T[a].zh);
-  return { one, daily, names, teamNames, T };
+  return { one, daily, stage, names, teamNames, T };
 }
 
 // 名字比對：不分大小寫、去掉重音符號（Sánchez ＝ Sanchez）

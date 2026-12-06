@@ -197,6 +197,30 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .qz-end-coins { font-size: 30px; color: #ffe08a; margin: 14px 0 4px; }
 .qz-end-coins b { font-size: 38px; }
 .qz-end-btns { justify-content: center; margin-top: 18px; }
+.qz-end-stars { display: block; color: var(--gold); font-size: 34px; letter-spacing: 4px; margin-top: 4px; }
+/* 闖關（§6.6） */
+.qz-mode.camp { background: linear-gradient(150deg, rgba(95,240,164,.12), var(--panel) 65%); border-color: rgba(95,240,164,.35); }
+.camp { max-width: 980px; margin: 0 auto; }
+.camp-sum { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 6px; }
+.camp-sum > div { flex: 1; min-width: 100px; background: var(--panel); border: 1px solid #2c3440; border-radius: 12px; padding: 10px 14px; color: var(--muted); }
+.camp-sum b { color: var(--text); font-family: "Oswald"; font-size: 22px; white-space: nowrap; }
+.camp-sum > div:last-child { flex: 1.7; }
+.camp-sum small { display: block; font-size: 12px; }
+.camp-div { font-size: 16px; margin: 20px 0 8px; display: flex; gap: 8px; align-items: baseline; }
+.camp-div small { color: var(--muted); font-family: "Oswald"; font-weight: 400; }
+.camp-teams { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.camp-teams.post { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.camp-team { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; border-radius: 12px; cursor: pointer;
+  border: 0; color: #fff; font: inherit; text-align: center; transition: transform .15s, filter .15s;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tc) 40%, #1a1f27), #161b22); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tc) 70%, #000); }
+.camp-team:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
+.camp-team b { font-size: 16px; white-space: nowrap; }
+.camp-stars { font-size: 13px; color: rgba(255,255,255,.55); letter-spacing: 1px; }
+.camp-team.done { background: linear-gradient(150deg, var(--tc), color-mix(in srgb, var(--tc) 50%, #000)); }
+.camp-team.done .camp-stars { color: #ffe08a; }
+.camp-team.full { box-shadow: inset 0 -3px 0 var(--gold), 0 0 14px rgba(242,201,76,.35); }
+.camp-team.post { --tc: #5a4a8a; }
+.camp-team.lock { opacity: .45; cursor: default; }
 
 /* ── 卡包（開包動畫和卡店共用；顏色依卡包種類）── */
 .pack { --pk1: #263d6b; --pk2: #0f1b33; --pk3: #2b1838; --pk-line: #c9a45a; --pk-gem: var(--gold); --pk-glow: rgba(242,201,76,.8);
@@ -628,6 +652,12 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .qz-opt { min-height: 50px; padding: 11px 10px; font-size: 15px; }
   .qz-teams { grid-template-columns: repeat(4, 1fr); }
   .qz-end h2 { font-size: 26px; }
+  .camp-teams { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .camp-teams.post { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .camp-team { padding: 11px 4px; }
+  .camp-team b { font-size: 15px; }
+  .camp-sum > div { padding: 8px 10px; min-width: 90px; }
+  .camp-sum b { font-size: 19px; }
   /* 彈出視窗 */
   .modal-box { padding: 18px 16px; width: 96vw; }
   .modal-box .sticky-act { bottom: -18px; margin: 0 -16px -18px; padding: 10px 16px 14px; }

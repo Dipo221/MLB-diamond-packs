@@ -60,6 +60,7 @@ function migrate(s) {
   s.quiz.best ??= { streak: 0, fast: 0 };
   s.quiz.recent ??= [];      // 最近答過的題目（不重出）
   s.tut ??= {};              // 新手引導看過哪幾步（§11.1）
+  s.camp ??= { stars: {}, gift: false };   // 闖關（§6.6）：每關最高幾顆星；世界大賽三星的限量包送過了沒
   return s;
 }
 function fresh() {
@@ -221,6 +222,15 @@ export function openFree(state, cards, n) {
   }
   save(state);
   return out;
+}
+
+// 獎勵送的卡包（不用付錢，例如闖關世界大賽三星送的限量包）
+export function giftPack(state, cards, type) {
+  const owned = ownedPids(state);
+  const stars = cards.filter((c) => c.tier === "STAR");
+  const res = [draw(state, cards, type, owned, stars)];
+  save(state);
+  return res;
 }
 
 export function addCoins(state, n) {

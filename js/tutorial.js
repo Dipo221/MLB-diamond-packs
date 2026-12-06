@@ -9,7 +9,7 @@ const STEPS = [
   { id: "open", view: "shop", el: "#freeShelf", when: (s) => s.freePacks > 0,
     text: "🎁 先把 10 包免費卡包開了吧！<br><small>手指在卡包上沿著虛線滑過去就能撕開。</small>" },
   { id: "quiz", view: "shop", el: 'nav button[data-view="quiz"]', when: (s) => s.freePacks < 1 && s.earned < 1,
-    text: "📝 去「問答」答題賺金幣！<br><small>每天的每日挑戰最多 400 金幣，連勝挑戰和快問快答可以一直玩。</small>" },
+    text: "📝 去「問答」答題賺金幣！<br><small>每天的每日挑戰最多 600 金幣，連勝挑戰和快問快答可以一直玩。</small>" },
   { id: "buy", view: "shop", el: "#packShelf", when: (s) => s.earned > 0,
     text: "🛒 有金幣了！在卡包櫃買卡包<br><small>越後面的卡包越稀有；新人包保證開出還沒有的球員。</small>" },
 ];
