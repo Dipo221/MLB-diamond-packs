@@ -5,7 +5,7 @@
 
 ## 1. 專案目的
 
-單人的 MLB 球員卡收集遊戲（網頁）：開卡包收集風格 D 的球員卡，之後用抽到的球員組隊挑戰 2026 的 30 支真實球隊。
+單人的 MLB 球員卡收集遊戲（網頁）：開卡包收集風格 D 的球員卡；玩每日挑戰和棒球知識問答賺金幣，到卡店買各種卡包（2026-12-07 改版，對戰已拿掉）。
 
 - 名字一律用英文，不用中文譯名；介面用繁體中文、台灣用語，數據縮寫保留英文。
 - 數據一律用 **2026 球季**，全部來自 MLB Stats API，**不可以自己編數字或原因**。
@@ -19,7 +19,7 @@
 | 「幫 XXX 多畫一個版本」 | 第 5 節，存成下一個編號 |
 | 「修改 XXX 的圖：…」 | 只改局部就用修圖（保留臉和動作），整張不滿意才重畫；原圖先改名 `_old-NN` 備份，新圖存回同一個檔名；交辦句在 `art/交辦句_給Antigravity.md` |
 | 「加球員：XXX」 | 寫進 `data/pool_must.txt` → `build_pool.py` → `build_cards.py`，把被擠掉的球員告訴使用者 |
-| 「更新數據」 | `fetch_league.py` → `build_pool.py` → `build_cards.py`（會改卡池，先問使用者） |
+| 「更新數據」 | `fetch_league.py` → `build_pool.py` → `build_cards.py`（會改卡池，先問使用者）；問答資料再跑 `build_quiz.py` |
 | 「改規則／改機率」 | 先改 `GAME_DESIGN.md`，使用者同意後再改程式 |
 | 「整理 Gemini App 提示詞」 | `python3 scripts/gemini_prompts.py --last N`（或指定 slug），產生 `art/提示詞_給GeminiApp.md` 並建好空資料夾；使用者畫完後逐張檢查（無字、無隊徽、無浮水印）再跑 `build_cards.py` |
 | 「改 XX 隊的球衣」 | 改 `data/uniforms.txt` 那一行（不用重跑任何腳本，`art_todo.py` 會直接讀） |
@@ -42,19 +42,23 @@ MLB-diamond-packs/
 │   ├── uniforms.txt          ← 每隊代表性制服（球衣、球褲、襪子），手動維護、使用者確認過
 │   ├── pool.json             ← build_pool.py 產生的卡池
 │   ├── cards.json            ← build_cards.py 產生，網頁讀這份
-│   ├── battle-2026.json      ← build_battle.py 產生：對手陣容、臨時球員、模擬用比率
-│   └── season-2026.json      ← build_season.py 產生：球季挑戰的逐場賽程與當天先發
+│   ├── battle-2026.json      ← build_battle.py 產生（對戰已拿掉，只剩 build_season.py 要用）
+│   ├── season-2026.json      ← build_season.py 產生：2026 每一場比賽（比分、先發打線、先發投手）、分區
+│   └── quiz-2026.json        ← build_quiz.py 產生：知識問答用（主力球員、球隊戰績、對戰成績、連勝、開幕戰、每場比分）
 ├── art/
 │   ├── <slug>/*.png          ← 正式插畫（無字），一位球員可以有多個版本
 │   ├── _reference/           ← 風格 D 參考圖（HW12 的定稿卡）；style-swatch.png 是給 Gemini App 的畫風樣本（只有局部、沒有全身姿勢）
 │   ├── 交辦句_給Antigravity.md
 │   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
-├── scripts/                  ← fetch_league / fetch_lineups / build_pool / build_cards / build_battle / build_season / art_todo / gemini_prompts
-├── js/sim.js                 ← 對戰模擬（逐打席 log5），瀏覽器和 Node 共用
-├── js/battle.js js/season.js ← 組隊＋挑戰地圖；球季挑戰
-├── js/shard.js               ← 鑽石碎片圖示（SVG）；分解／換包／升級／指定兌換的規則在 js/store.js
-├── tests/                    ← node tests/calibrate.mjs（校準）、rookie.mjs（單場難度）、season.mjs（球季勝場）
+├── scripts/                  ← fetch_league / fetch_lineups / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
+├── js/main.js                ← 啟動、切換頁面（卡店／問答／圖鑑／設定）、上方列、設定
+├── js/store.js               ← 存檔（mdp-save-v2）、稀有度階梯、限量編號、卡包、金幣、賣卡
+├── js/shop.js js/sell.js     ← 卡店（免費卡包、卡包櫃、機率）；賣卡確認、一鍵賣重複卡
+├── js/dex.js                 ← 圖鑑（依球隊、空位）、卡片詳細、卡片等級說明
+├── js/quiz.js js/quizgen.js  ← 問答畫面（三種模式、計時、獎勵）；出題（全部從 quiz-2026.json 自動出）
+├── js/card.js js/pack.js     ← 卡面 canvas（含限量卡外觀）；開包動畫、限量卡動態特效
+├── js/tutorial.js js/teams.js js/ui.js js/app.js ← 新手引導；中文隊名與分區；共用小工具；共用狀態
 └── local-gpu/                ← ComfyUI 安裝與 Z-Image 生圖腳本
 ```
 
@@ -67,11 +71,13 @@ MLB-diamond-packs/
 MLB Stats API → fetch_league.py → league-2026.json → build_pool.py → pool.json → build_cards.py → cards.json → 網頁
                                                └→ build_battle.py → battle-2026.json（對手陣容、臨時球員、模擬用比率）
 MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2026.json（每場先發打線、賽程比分分區，不進 git）──┘
-                                    battle-2026.json ＋ data/cache/ → build_season.py → season-2026.json（球季挑戰）
+                                    battle-2026.json ＋ data/cache/ → build_season.py → season-2026.json（每場比賽）
+                        league-2026.json ＋ season-2026.json → build_quiz.py → quiz-2026.json（知識問答）
 ```
 
 - 任何 JSON 都不可手改，要改就改腳本或 `pool_must.txt` 再重跑。
-- 卡面數字就是真實 2026 數據；稀有度加成只用在對戰模擬，不改卡面。
+- 卡面數字就是真實 2026 數據。
+- 問答題目全部由 `js/quizgen.js` 從 `quiz-2026.json` 自動出，不手寫、不編數字；季中被交易的球員（`tr`）不出「哪一隊」「隊內」的題目。
 
 ## 5. 畫插畫（Antigravity／Gemini 的工作）
 
@@ -172,4 +178,5 @@ MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2
 - 2026-12-05：使用者審 Antigravity 16:10 這批：Wheeler、Contreras、Olson、教士條紋 3 張通過（Wheeler 鞋上小勾勾不用修）。`cade-cavalli`、`trevor-rogers` 依使用者照片用 API 重畫：Cavalli 用抬腿那張，裁邊後修成紅帽、長褲不露襪子；Rogers v1＝跨步拉臂、v2＝抬腿那張畫成右投 → 水平翻轉＋修回背號 28。`build_cards.py` 加 `NUMBER_FIX`（Rogers 資料沒有背號，使用者給 28）；提示詞 `CAP`：國民紅帽、金鶯黑帽白前片橘帽簷。API 累計約 2.15 美元。
 - 2026-12-05：使用者不認識 Wade Meckler → 新增 `data/pool_swap.txt`（「舊球員 -> 新球員」，`build_pool.py` 讀），天使改收菊池雄星 Yusei Kikuchi（左投 #16，WAR 1.1，角色）。
 - 2026-12-05：使用者用壓縮檔提供 60 張照片，現在還沒畫的 85 位全部有照片（`art/_reference/photos/`，不推）。API 帽子顏色逐隊檢查：`CAP` 加費城人、紅雀紅帽，馬林魚黑帽，小熊皇家藍（使用者確認；遊騎兵維持海軍藍）；`NAME_FIX` 修自動配色名（小熊藍不是紫、道奇／馬林魚的紅不是粉紅、響尾蛇沙色）。用 API 畫 Alcantara、Pallante、Gore 各 1 張驗證帽子，使用者通過直接當 `gemini-01`；Gausman 自動抓的是年輕時的照片，改用使用者給的今年照片重畫，v1＝抬腿、v2＝跨步。API 累計約 2.35 美元。
+- 2026-12-07：**大改版**（GAME_DESIGN 全部重寫，使用者逐項決定）：對戰（組隊、挑戰地圖、球季挑戰、模擬）和鑽石碎片全部拿掉（`battle.js`、`season.js`、`sim.js`、`shard.js`、`tests/` 刪除）；新存檔 `mdp-save-v2`（舊存檔不沿用，開局 10 包＋300 金幣）。畫面改卡店（主頁）／問答／圖鑑／設定。稀有度改 6 階（COMMON→RARE→LEGEND→翡翠/99→黑金/10→1/1，限量照球員算、編號不回收）；限量卡使用者從三版選「整張換紙色」，各階有專屬卡面與動態特效。卡店 5 種卡包（新人包＝200＋6×已擁有人數，每天 5 包）、賣卡（一鍵賣不列限量卡）。圖鑑公開（沒抽到的留空位、預設依球隊、每隊一排）。知識問答：`build_quiz.py` 產生資料、`quizgen.js` 約 33 種題型（球員、球隊、比賽、線索題）、每日挑戰（日期固定 10 題）／連勝挑戰／快問快答，沒有每天金幣上限。新手引導三步（`tutorial.js`）。卡背、卡冊、隱藏成就還沒做（§10 第 6 步）。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `zach-neto` 繼續畫剩餘 85 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

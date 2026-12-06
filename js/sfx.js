@@ -88,7 +88,17 @@ function tone(freq, start, dur, vol = 0.18, type = "sine") {
 export function reveal(rarity) {
   const a = ac();
   if (!a) return;
-  if (rarity === "LEGEND") {
+  if (rarity === "ONEOFONE") {  // 唯一：兩段上行琶音＋低音，最長
+    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => tone(f, i * 0.08, 2.2, 0.13, "triangle"));
+    [1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => tone(f, 0.7 + i * 0.07, 1.6, 0.08, "sine"));
+    tone(98, 0, 2.4, 0.28, "sine");
+  } else if (rarity === "BLACKGOLD") {  // 黑金：低沉一點的大和弦
+    [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => tone(f, i * 0.1, 1.9, 0.14, "triangle"));
+    tone(98, 0, 2.0, 0.3, "sine");
+  } else if (rarity === "EMERALD") {  // 翡翠：明亮的琶音
+    [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i) => tone(f, i * 0.08, 1.7, 0.13, "triangle"));
+    tone(146.83, 0, 1.8, 0.22, "sine");
+  } else if (rarity === "LEGEND") {
     [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.09, 1.6, 0.14, "triangle"));
     tone(130.8, 0, 1.8, 0.25, "sine");
   } else if (rarity === "RARE") {
@@ -96,4 +106,22 @@ export function reveal(rarity) {
   } else {
     tone(660, 0, 0.18, 0.12, "triangle");
   }
+}
+
+// 問答：答對（上行兩音）、答錯（低沉一聲）、時間快到（滴）
+export function quizRight() {
+  const a = ac();
+  if (!a) return;
+  tone(880, 0, 0.14, 0.11, "triangle");
+  tone(1318.5, 0.08, 0.22, 0.11, "triangle");
+}
+export function quizWrong() {
+  const a = ac();
+  if (!a) return;
+  tone(196, 0, 0.32, 0.14, "sawtooth");
+}
+export function tick() {
+  const a = ac();
+  if (!a) return;
+  tone(1200, 0, 0.05, 0.05, "square");
 }

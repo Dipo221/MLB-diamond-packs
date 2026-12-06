@@ -1,11 +1,33 @@
 // 開包動畫（GAME_DESIGN.md §7）：卡包晃動 → 撕開 → 卡片升起 → 發光預告稀有度 → 翻牌 → 特效
-import { renderCard } from "./card.js";
+import { renderCard, seeded, sparkle, flake } from "./card.js";
+import { TIER, TIERS, RANK, edLabel } from "./store.js";
+import { zh } from "./teams.js";
 import * as sfx from "./sfx.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const $ = (s) => document.querySelector(s);
 const SKY = { day: "白天", dusk: "黃昏", night: "夜間" };
-const MARK = { COMMON: "COMMON", RARE: "★ RARE", LEGEND: "★★★ LEGEND" };
+const markOf = (inst) => `${TIER[inst.rarity].mark}${edLabel(inst) && inst.rarity !== "ONEOFONE" ? ` ${edLabel(inst)}` : ""}`;
+// 每種稀有度的粒子顏色
+const BURST = {
+  RARE: ["#ffffff", "#bcd0ff", "#ffc4ec", "#c4fff1"],
+  LEGEND: ["#fff3b0", "#f2c94c", "#ffd66b", "#fff"],
+  EMERALD: ["#d6ffe9", "#3ee08f", "#0f9b5f", "#ffffff"],
+  BLACKGOLD: ["#f6d77a", "#c9a23c", "#fff3c4", "#2a2418"],
+  ONEOFONE: ["#ff6b6b", "#ffd93d", "#6bff95", "#6bd5ff", "#c56bff", "#ffffff"],
+};
+// 卡包的樣子：卡店的卡包櫃和開包動畫共用（GAME_DESIGN.md §5.2）
+const PACK_SUB = {
+  normal: "2026 SEASON · 1 PLAYER CARD",
+  rare: "RARE OR BETTER · 1 CARD",
+  legend: "LEGEND OR BETTER · 1 CARD",
+  limited: "LIMITED EDITION · 1 CARD",
+  rookie: "NEW PLAYER · 1 CARD",
+};
+export function packHTML(type = "normal") {
+  return `<div class="pack-body"><div class="pack-emblem">◆</div>
+    <div class="pack-title">DIAMOND<br>PACKS</div><div class="pack-sub">${PACK_SUB[type]}</div></div>`;
+}
 
 // ── 粒子特效 ──
 const fx = { parts: [], running: false };
@@ -89,8 +111,65 @@ export function attachTilt(el) {
   el.addEventListener("click", (e) => { if (dragged) { dragged = false; e.stopImmediatePropagation(); } }, true);
 }
 
+// 限量卡在網頁上的動態特效用的材質（只產生一次，放在 CSS 變數）：
+// 翡翠＝寶石切面＋閃光、黑金＝金箔、1/1＝「1 OF 1」防偽微字
+let texturesReady = false;
+function limitedTextures() {
+  if (texturesReady) return;
+  texturesReady = true;
+  const make = (w, h, draw) => {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    return `url(${c.toDataURL("image/png")})`;
+  };
+  const facet = make(512, 512, (g, w, h) => {
+    const rnd = seeded(91), step = 52, pts = [];
+    for (let j = 0; j <= h / step + 1; j++) {
+      pts.push([]);
+      for (let i = 0; i <= w / step + 1; i++) pts[j].push([i * step + (rnd() - 0.5) * step * 0.7, j * step + (rnd() - 0.5) * step * 0.7]);
+    }
+    const tri = (a, b, c) => {
+      g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.closePath();
+      const al = 0.03 + rnd() * 0.3;
+      g.fillStyle = rnd() < 0.35 ? `rgba(230,255,240,${al})` : `rgba(70,235,155,${al})`;
+      g.fill();
+      g.strokeStyle = "rgba(210,255,230,0.35)"; g.lineWidth = 1; g.stroke();
+    };
+    for (let j = 0; j < pts.length - 1; j++) for (let i = 0; i < pts[j].length - 1; i++) {
+      tri(pts[j][i], pts[j][i + 1], pts[j + 1][i + 1]); tri(pts[j][i], pts[j + 1][i + 1], pts[j + 1][i]);
+    }
+  });
+  const spark = (color) => make(512, 512, (g, w, h) => {
+    const rnd = seeded(color.length * 7 + 3);
+    g.fillStyle = color;
+    for (let i = 0; i < 16; i++) sparkle(g, rnd() * w, rnd() * h, 5 + rnd() * 12);
+  });
+  const flakes = make(512, 512, (g, w, h) => {
+    const rnd = seeded(57), golds = ["#f8e08a", "#d6a93a", "#fff1b8", "#ffd86b"];
+    for (let i = 0; i < 110; i++) {
+      g.globalAlpha = 0.4 + rnd() * 0.6;
+      g.fillStyle = golds[Math.floor(rnd() * golds.length)];
+      flake(g, rnd() * w, rnd() * h, 2 + rnd() * 9, rnd);
+    }
+  });
+  const holo = make(200, 56, (g) => {
+    g.font = '600 16px "Oswald", sans-serif';
+    g.fillStyle = "rgba(255,255,255,0.9)";
+    g.fillText("1 OF 1", 8, 22);
+    g.fillText("1 OF 1", 108, 50);
+  });
+  const st = document.documentElement.style;
+  st.setProperty("--tex-facet", facet);
+  st.setProperty("--tex-spark-green", spark("rgba(225,255,238,0.95)"));
+  st.setProperty("--tex-spark-white", spark("rgba(255,255,255,0.95)"));
+  st.setProperty("--tex-flake", flakes);
+  st.setProperty("--tex-holo", holo);
+}
+
 // toggle：二刀流卡片上加「看投手／看打者」小按鈕（目前顯示哪一面記在 el.dataset.role，下載照這面）
 export function makeCard3d(card, inst, { flipped = false, scale = 1, role = "B", toggle = false, onRole = null } = {}) {
+  if (["EMERALD", "BLACKGOLD", "ONEOFONE"].includes(inst.rarity)) limitedTextures();
   const el = document.createElement("div");
   el.className = `card3d ${inst.rarity}` + (flipped ? " flipped" : "");
   el.dataset.role = role;
@@ -142,11 +221,10 @@ function choose(map) {
     for (const [key, el] of Object.entries(map)) el.addEventListener("click", () => res(key), { once: true });
   });
 }
-function packEl() {
+function packEl(type = "normal") {
   const p = document.createElement("div");
-  p.className = "pack idle";
-  p.innerHTML = `<div class="pack-body"><div class="pack-emblem">◆</div>
-    <div class="pack-title">DIAMOND<br>PACKS</div><div class="pack-sub">2026 SEASON · 1 PLAYER CARD</div></div>
+  p.className = `pack idle t-${type}`;
+  p.innerHTML = `${packHTML(type)}
     <div class="pack-mouth"></div><div class="strip keep"></div>
     <div class="torn-wrap"><div class="strip torn"></div></div>
     <div class="tear-guide"><span class="finger">👆</span>沿著虛線滑過去，撕開卡包</div>`;
@@ -267,14 +345,19 @@ function centerOf(el) {
   return [r.left + r.width / 2, r.top + r.height / 2, r];
 }
 
+// LEGEND 以上：畫面變暗、放射光、震動；限量卡用自己的顏色，越稀有粒子越多
 async function revealEffects(overlay, el, card, rarity) {
   const [x, y, r] = centerOf(el);
-  if (rarity === "LEGEND") {
-    overlay.classList.add("legend", "quake");
-    burst(x, y, ["#fff3b0", "#f2c94c", "#ffd66b", "#fff"], 220, 20);
+  const rank = RANK[rarity];
+  if (rank >= 3) {
+    overlay.classList.add("legend", "quake", `fx-${rarity}`);
+    const c = BURST[rarity];
+    burst(x, y, c, 220 + (rank - 3) * 80, 20 + (rank - 3) * 2);
     await wait(250);
-    burst(x, r.top, ["#f2c94c", "#fff"], 120, 14);
-    setTimeout(() => overlay.classList.remove("quake"), 600);
+    burst(x, r.top, c, 120 + (rank - 3) * 50, 14);
+    if (rank >= 5) { await wait(300); burst(x, r.bottom, c, 160, 16); }
+    if (rank >= 6) { await wait(300); burst(r.left, y, c, 140, 15); burst(r.right, y, c, 140, 15); }
+    setTimeout(() => overlay.classList.remove("quake"), 600 + (rank - 3) * 200);
   } else if (rarity === "RARE") {
     burst(x, y, ["#ffffff", "#bcd0ff", "#ffc4ec", "#c4fff1"], 140, 15);
   } else {
@@ -285,16 +368,19 @@ async function revealEffects(overlay, el, card, rarity) {
 // 主流程：逐包開，或按「全部翻開」直接看結果牆
 export async function playOpening(results, { onDownload } = {}) {
   const overlay = $("#opening"), stage = $("#stage"), ui = $("#openUi");
-  overlay.classList.remove("hidden", "legend");
+  const fxClasses = ["legend", ...TIERS.map((t) => `fx-${t.id}`)];
+  const calm = () => overlay.classList.remove(...fxClasses);
+  overlay.classList.remove("hidden");
+  calm();
   let i = 0;
   for (; i < results.length; i++) {
-    const { card, inst, isNew } = results[i];
+    const { card, inst, isNew, pack: type } = results[i];
     const rest = results.length - i;
     stage.innerHTML = ""; ui.innerHTML = "";
-    overlay.classList.remove("legend");
+    calm();
 
     // 1. 卡包：滑過去撕開
-    const pack = packEl();
+    const pack = packEl(type);
     stage.append(pack);
     const allBtn = button(`全部翻開（剩 ${rest} 包）`, "btn ghost");
     const hint = document.createElement("div");
@@ -319,7 +405,7 @@ export async function playOpening(results, { onDownload } = {}) {
     pack.remove();
 
     // 3. 發光預告
-    if (inst.rarity === "LEGEND") { overlay.classList.add("quake"); setTimeout(() => overlay.classList.remove("quake"), 600); }
+    if (RANK[inst.rarity] >= 3) { overlay.classList.add("quake"); setTimeout(() => overlay.classList.remove("quake"), 600); }
     el.classList.add("waiting");
     const tap = document.createElement("div"); tap.className = "tap-hint"; tap.textContent = "點卡片翻開";
     ui.append(tap);
@@ -339,12 +425,12 @@ export async function playOpening(results, { onDownload } = {}) {
 
     const title = document.createElement("div");
     title.className = "reveal-title";
-    title.innerHTML = `${card.name} <span class="r-${inst.rarity}">${MARK[inst.rarity]}</span>` +
+    title.innerHTML = `${card.name} <span class="r-${inst.rarity}">${markOf(inst)}</span>` +
       (isNew ? '<span class="badge-new">NEW</span>' : "");
     const sub = document.createElement("div");
     sub.className = "hint";
-    sub.textContent = `No.${String(inst.serial).padStart(4, "0")} · ${card.team} ${card.pos} · ${SKY[inst.sky]}` +
-      (card.art.length ? "" : " · 插畫繪製中");
+    sub.textContent = `No.${String(inst.serial).padStart(4, "0")} · ${zh(card.team)} ${card.pos} · ${SKY[inst.sky]}` +
+      (inst.rarity === "ONEOFONE" ? " · 全世界唯一的一張" : "");
     const r2 = document.createElement("div"); r2.className = "row";
     const dl = button("下載這張", "btn ghost");
     const next = button(rest > 1 ? "下一包" : "完成");
@@ -361,7 +447,7 @@ export async function playOpening(results, { onDownload } = {}) {
   const remaining = results.slice(i);
   if (remaining.length) {
     stage.innerHTML = ""; ui.innerHTML = "";
-    overlay.classList.remove("legend");
+    calm();
     const wall = document.createElement("div");
     wall.className = "results";
     stage.append(wall);
@@ -384,19 +470,21 @@ export async function playOpening(results, { onDownload } = {}) {
       it.el.classList.add("flipped", "live");
       if (it.inst.rarity !== "COMMON") {
         const [x, y] = centerOf(it.el);
-        burst(x, y, it.inst.rarity === "LEGEND" ? ["#f2c94c", "#fff3b0"] : ["#fff", "#bcd0ff", "#ffc4ec"],
-          it.inst.rarity === "LEGEND" ? 120 : 50, it.inst.rarity === "LEGEND" ? 14 : 9);
+        const big = RANK[it.inst.rarity] >= 3;
+        burst(x, y, BURST[it.inst.rarity], big ? 120 : 50, big ? 14 : 9);
+        if (big) sfx.reveal(it.inst.rarity);
       }
     }
-    const counts = { COMMON: 0, RARE: 0, LEGEND: 0 };
-    remaining.forEach((r) => counts[r.inst.rarity]++);
+    const counts = {};
+    remaining.forEach((r) => { counts[r.inst.rarity] = (counts[r.inst.rarity] || 0) + 1; });
     const sum = document.createElement("div"); sum.className = "hint";
-    sum.textContent = `${remaining.length} 張：COMMON ${counts.COMMON} · RARE ${counts.RARE} · LEGEND ${counts.LEGEND}（點卡片可下載）`;
+    sum.textContent = `${remaining.length} 張：${TIERS.filter((t) => counts[t.id] || RANK[t.id] <= 3)
+      .map((t) => `${t.mark.replace(/★+ /, "")} ${counts[t.id] || 0}`).join(" · ")}（點卡片可下載）`;
     const done = button("完成");
     ui.append(sum, done);
     await choose({ done });
   }
   overlay.classList.add("hidden");
-  overlay.classList.remove("legend");
+  calm();
   stage.innerHTML = ""; ui.innerHTML = "";
 }

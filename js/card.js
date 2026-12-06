@@ -1,5 +1,6 @@
 // 用 canvas 畫一張球員卡（風格 D 的復古紙卡）。畫面和下載的 PNG 是同一張。
 // 卡上的字全部由這裡畫，插畫裡不含字（GAME_DESIGN.md §4.2）。
+import { TIER, edLabel } from "./store.js";
 
 export const W = 750, H = 1050;
 const INK = "#2b2118", PAPER = "#f3ead6";
@@ -51,13 +52,13 @@ function shade(hex, f) {  // f<0 變暗，f>0 變亮
   return `rgb(${r},${g},${b})`;
 }
 
-let paperPattern = null;
-function paper(ctx) {
-  if (!paperPattern) {
+const paperPatterns = new Map();
+function paper(ctx, base = PAPER) {
+  if (!paperPatterns.has(base)) {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d");
-    g.fillStyle = PAPER;
+    g.fillStyle = base;
     g.fillRect(0, 0, 256, 256);
     let s = 7;
     const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -65,10 +66,44 @@ function paper(ctx) {
       g.fillStyle = rnd() < 0.5 ? "rgba(120,90,50,0.06)" : "rgba(255,255,255,0.10)";
       g.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 1 + rnd() * 2);
     }
-    paperPattern = ctx.createPattern(c, "repeat");
+    paperPatterns.set(base, ctx.createPattern(c, "repeat"));
   }
-  return paperPattern;
+  return paperPatterns.get(base);
 }
+
+// 限量卡整張換紙色（使用者 2026-12-07 選 B 版）：翡翠＝淡綠紙、黑金＝黑底金字、1/1＝珍珠彩虹紙
+const DEFAULT_INK = { paper: PAPER, ink: INK, sub: "#5a4a3a", top: "#3a2f25", statsBg: "rgba(255,255,255,0.35)", artLine: INK };
+const LIMITED_INK = {
+  EMERALD: { paper: "#dff2e5", ink: "#0f3d28", sub: "#2f6b4f", top: "#1d4a35", statsBg: "rgba(255,255,255,0.45)", artLine: "#0f3d28" },
+  BLACKGOLD: { paper: "#17140f", ink: "#f2cf6a", sub: "#c9a54a", top: "#e8c35a", statsBg: "rgba(255,215,120,0.07)", artLine: "#d6b049" },
+  ONEOFONE: { ...DEFAULT_INK, paper: "#f4f0fb", holo: true },
+};
+const palette = (rarity) => LIMITED_INK[rarity] || DEFAULT_INK;
+
+// 固定種子的亂數：同一張卡每次畫出來的特效都一樣
+export function seeded(seed) {
+  let s = (Math.abs(seed) % 2147483646) + 1;
+  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+}
+// 四芒星（閃光）
+export function sparkle(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
+  ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.closePath();
+  ctx.fill();
+}
+// 金箔碎片：不規則的小多邊形
+export function flake(ctx, x, y, r, rnd) {
+  const n = 5 + Math.floor(rnd() * 3), a0 = rnd() * Math.PI;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (i / n) * Math.PI * 2, rr2 = r * (0.45 + rnd() * 0.7);
+    ctx[i ? "lineTo" : "moveTo"](x + Math.cos(a) * rr2, y + Math.sin(a) * rr2 * 0.7);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+const GOLDS = ["#f8e08a", "#d6a93a", "#fff1b8", "#b8861b", "#ffd86b"];
 
 function fitFont(ctx, text, family, weight, start, min, maxW) {
   let size = start;
@@ -95,7 +130,45 @@ function frameStyle(ctx, rarity, card, inst) {
       .forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
     return g;
   }
+  if (rarity === "EMERALD") {  // 限量·翡翠：深淺交錯的綠寶石光澤
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    ["#05331f", "#1f9e6a", "#0b5e3e", "#a8f7cf", "#0d6b45", "#33c98a", "#04291a"]
+      .forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
+    return g;
+  }
+  if (rarity === "BLACKGOLD") {  // 限量·黑金：黑底，金線另外畫
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    ["#060606", "#24201a", "#0a0a0a", "#2f2716", "#070707"].forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
+    return g;
+  }
+  if (rarity === "ONEOFONE") {  // 唯一 1/1：全息彩虹
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    const h0 = inst.foil.hue;
+    for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `hsl(${(h0 + i * 45) % 360},85%,${i % 2 ? 78 : 62}%)`);
+    return g;
+  }
   return card.primary;
+}
+
+// 外框內側的壓線（LEGEND 以上）
+function frameLines(ctx, rarity) {
+  const line = (inset, color, w) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = w;
+    rr(ctx, inset, inset, W - inset * 2, H - inset * 2, 30 - inset * 0.6);
+    ctx.stroke();
+  };
+  if (rarity === "LEGEND") line(12, "rgba(255,248,210,0.9)", 3);
+  else if (rarity === "EMERALD") line(12, "rgba(210,255,232,0.85)", 3);
+  else if (rarity === "BLACKGOLD") {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    ["#8a5f10", "#f8e08a", "#b8861b", "#fff4c4", "#9c6c12"].forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
+    line(6, g, 5);
+    line(16, g, 2);
+  } else if (rarity === "ONEOFONE") {
+    line(8, "rgba(255,255,255,0.95)", 4);
+    line(17, "rgba(255,240,180,0.9)", 2);
+  }
 }
 
 function drawPlaceholder(ctx, card, x, y, w, h) {
@@ -237,11 +310,125 @@ function foilArt(ctx, rarity, inst, x, y, w, h) {
     vg.addColorStop(1, "rgba(255,200,70,0.22)");
     ctx.fillStyle = vg;
     ctx.fillRect(x, y, w, h);
+  } else if (rarity === "EMERALD") {
+    // 寶石切面：三角形的切面反光，越靠外圍越亮，中間（球員）不蓋
+    const rnd = seeded(inst.artSeed + 11);
+    const cx = x + w / 2, cy = y + h * 0.45, step = 62;
+    const pts = [];
+    for (let j = 0; j <= Math.ceil(h / step); j++) {
+      pts.push([]);
+      for (let i = 0; i <= Math.ceil(w / step); i++) {
+        const edge = i === 0 || j === 0 || i === Math.ceil(w / step) || j === Math.ceil(h / step);
+        pts[j].push([x + i * step + (edge ? 0 : (rnd() - 0.5) * step * 0.7), y + j * step + (edge ? 0 : (rnd() - 0.5) * step * 0.7)]);
+      }
+    }
+    ctx.globalCompositeOperation = "screen";
+    const tri = (a, b, c) => {
+      const mx = (a[0] + b[0] + c[0]) / 3, my = (a[1] + b[1] + c[1]) / 3;
+      const d = Math.hypot((mx - cx) / w, (my - cy) / h);
+      const k = Math.min(Math.max((d - 0.22) / 0.4, 0), 1);
+      if (!k) return;
+      const al = k * (0.06 + rnd() * 0.26);
+      ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.closePath();
+      ctx.fillStyle = rnd() < 0.3 ? `rgba(225,255,238,${al})` : `rgba(60,225,145,${al})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(200,255,225,${k * 0.35})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    };
+    for (let j = 0; j < pts.length - 1; j++) {
+      for (let i = 0; i < pts[j].length - 1; i++) {
+        const [p1, p2, p3, p4] = [pts[j][i], pts[j][i + 1], pts[j + 1][i], pts[j + 1][i + 1]];
+        if ((i + j) % 2) { tri(p1, p2, p4); tri(p1, p4, p3); } else { tri(p1, p2, p3); tri(p2, p4, p3); }
+      }
+    }
+    ctx.fillStyle = "rgba(235,255,245,0.95)";
+    for (let i = 0; i < 9; i++) {
+      const sx = x + rnd() * w, sy = y + rnd() * h;
+      if (Math.hypot((sx - cx) / w, (sy - cy) / h) < 0.3) continue;
+      sparkle(ctx, sx, sy, 6 + rnd() * 10);
+    }
+  } else if (rarity === "BLACKGOLD") {
+    // 金箔：四周壓暗、外圍散落金箔碎片、一道斜斜的金色光帶
+    const rnd = seeded(inst.artSeed + 23);
+    const cx = x + w / 2, cy = y + h * 0.45;
+    ctx.globalCompositeOperation = "multiply";
+    const dv = ctx.createRadialGradient(cx, cy, w * 0.32, cx, cy, w * 0.85);
+    dv.addColorStop(0, "rgba(0,0,0,0)");
+    dv.addColorStop(1, "rgba(20,14,4,0.8)");
+    ctx.fillStyle = dv;
+    ctx.fillRect(x, y, w, h);
+    ctx.globalCompositeOperation = "screen";
+    const band = ctx.createLinearGradient(x, y + h * 0.1, x + w * 0.55, y + h * 0.7);
+    band.addColorStop(0, "rgba(255,210,110,0)");
+    band.addColorStop(0.45, "rgba(255,210,110,0.0)");
+    band.addColorStop(0.5, "rgba(255,226,150,0.32)");
+    band.addColorStop(0.55, "rgba(255,210,110,0.0)");
+    band.addColorStop(1, "rgba(255,210,110,0)");
+    ctx.fillStyle = band;
+    ctx.fillRect(x, y, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    for (let i = 0; i < 70; i++) {
+      const fx = x + rnd() * w, fy = y + rnd() * h;
+      const d = Math.hypot((fx - cx) / w, (fy - cy) / h);
+      if (d < 0.32 + rnd() * 0.08) continue;
+      ctx.globalAlpha = 0.55 + rnd() * 0.45;
+      ctx.fillStyle = GOLDS[Math.floor(rnd() * GOLDS.length)];
+      flake(ctx, fx, fy, 3 + rnd() * (d > 0.5 ? 12 : 6), rnd);
+    }
+    ctx.globalAlpha = 1;
+  } else if (rarity === "ONEOFONE") {
+    // 全像防偽膜：彩虹斜帶＋重複的「1 OF 1」微字＋星光，中間（球員）淡掉
+    const cx = x + w / 2, cy = y + h * 0.45;
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    const g = off.getContext("2d");
+    g.save();
+    g.translate(w / 2, h / 2);
+    g.rotate((inst.foil.angle * Math.PI) / 180);
+    for (let i = -9; i <= 9; i++) {
+      g.fillStyle = `hsla(${(inst.foil.hue + i * 40 + 720) % 360},95%,62%,0.22)`;
+      g.fillRect(i * 64 - 30, -h, 58, h * 2);
+    }
+    g.rotate(-0.25);
+    g.font = '600 15px "Oswald"';
+    g.fillStyle = "rgba(255,255,255,0.35)";
+    for (let r = -26; r <= 26; r++) g.fillText("1 OF 1 · ONE OF ONE · ".repeat(8), -w * 1.2 + (r % 2) * 40, r * 26);
+    g.restore();
+    g.globalCompositeOperation = "destination-out";  // 中間淡掉，球員保持清楚
+    const hole = g.createRadialGradient(w / 2, h * 0.45, w * 0.12, w / 2, h * 0.45, w * 0.55);
+    hole.addColorStop(0, "rgba(0,0,0,0.85)");
+    hole.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = hole;
+    g.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "screen";
+    ctx.drawImage(off, x, y);
+    const rnd = seeded(inst.artSeed + 37);
+    ctx.fillStyle = "rgba(255,255,255,0.95)";
+    for (let i = 0; i < 22; i++) {
+      const sx = x + rnd() * w, sy = y + rnd() * h;
+      if (Math.hypot((sx - cx) / w, (sy - cy) / h) < 0.28) continue;
+      sparkle(ctx, sx, sy, 4 + rnd() * 9);
+    }
   }
   ctx.restore();
 }
 
-const RARITY_MARK = { COMMON: "COMMON", RARE: "★ RARE", LEGEND: "★★★ LEGEND" };
+// 稀有度戳章的樣子（底色、字色、框色）
+function stampStyle(ctx, rarity, x, w) {
+  switch (rarity) {
+    case "RARE": return { bg: "#7d8794", fg: "#fff", line: INK };
+    case "LEGEND": return { bg: "#b8861b", fg: "#fff", line: INK };
+    case "EMERALD": return { bg: "#0f7a4c", fg: "#eafff3", line: "#03301d" };
+    case "BLACKGOLD": return { bg: "#111", fg: "#f6d77a", line: "#c9a23c" };
+    case "ONEOFONE": {
+      const g = ctx.createLinearGradient(x, 0, x + w, 0);
+      for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${i * 60},80%,55%)`);
+      return { bg: g, fg: "#fff", line: INK, shadow: true };
+    }
+    default: return { bg: "transparent", fg: "#5a4a3a", line: "#5a4a3a" };
+  }
+}
 
 // 畫一張卡，回傳 canvas。scale 用來畫縮圖（圖鑑）。
 export async function renderCard(card, inst, scale = 1, target = null, role = "B") {
@@ -259,20 +446,34 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   rr(ctx, 0, 0, W, H, 30);
   ctx.fillStyle = frameStyle(ctx, rarity, card, inst);
   ctx.fill();
-  if (rarity === "LEGEND") {  // 燙金框的內側壓線
-    ctx.strokeStyle = "rgba(255,248,210,0.9)";
-    ctx.lineWidth = 3;
-    rr(ctx, 12, 12, W - 24, H - 24, 22);
-    ctx.stroke();
-  }
+  frameLines(ctx, rarity);
   // 紙面
-  const B = 26;
+  const B = 26, pal = palette(rarity);
   rr(ctx, B, B, W - 2 * B, H - 2 * B, 14);
-  ctx.fillStyle = paper(ctx);
+  ctx.fillStyle = paper(ctx, pal.paper);
   ctx.fill();
+  if (rarity === "BLACKGOLD") {
+    const rnd = seeded(inst.artSeed + 5);
+    for (let i = 0; i < 46; i++) {
+      const side = i % 4, t = rnd();
+      const fx = side < 2 ? B + 4 + rnd() * 18 + (side ? W - 2 * B - 30 : 0) : B + t * (W - 2 * B);
+      const fy = side < 2 ? B + t * (H - 2 * B) : B + 4 + rnd() * 18 + (side === 3 ? H - 2 * B - 30 : 0);
+      ctx.globalAlpha = 0.5 + rnd() * 0.5;
+      ctx.fillStyle = GOLDS[Math.floor(rnd() * GOLDS.length)];
+      flake(ctx, fx, fy, 2 + rnd() * 5, rnd);
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (pal.holo) {  // 1/1：珍珠紙＋淡淡的彩虹
+    const hg = ctx.createLinearGradient(0, 0, W, H);
+    for (let i = 0; i <= 6; i++) hg.addColorStop(i / 6, `hsla(${(inst.foil.hue + i * 60) % 360},90%,70%,0.22)`);
+    rr(ctx, B, B, W - 2 * B, H - 2 * B, 14);
+    ctx.fillStyle = hg;
+    ctx.fill();
+  }
 
   // 上方：季別＋球隊・守位
-  ctx.fillStyle = "#3a2f25";
+  ctx.fillStyle = pal.top;
   ctx.font = '500 25px "Oswald"';
   ctx.textBaseline = "middle";
   ctx.fillText(card.line, 54, 72);
@@ -301,7 +502,7 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   foilArt(ctx, rarity, inst, ax, ay, aw, ah);
   ctx.restore();
   rr(ctx, ax, ay, aw, ah, 8);
-  ctx.strokeStyle = INK;
+  ctx.strokeStyle = pal.artLine;
   ctx.lineWidth = 5;
   ctx.stroke();
   if (im && card.number) {  // 插圖右上角的背號
@@ -339,9 +540,9 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
 
   // 四格數據
   const sy = 752, sh = 128, sx = 50, sw = W - 100;
-  ctx.fillStyle = "rgba(255,255,255,0.35)";
+  ctx.fillStyle = pal.statsBg;
   ctx.fillRect(sx, sy, sw, sh);
-  ctx.strokeStyle = INK;
+  ctx.strokeStyle = pal.ink;
   ctx.lineWidth = 4;
   ctx.strokeRect(sx, sy, sw, sh);
   const cw = sw / 4;
@@ -358,43 +559,46 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
       ctx.restore();
     }
     fitFont(ctx, val, '"Alfa Slab One"', "", 50, 28, cw - 24);
-    ctx.fillStyle = INK;
+    ctx.fillStyle = pal.ink;
     ctx.fillText(val, cx, sy + 72);
     ctx.font = '500 22px "Oswald"';
-    ctx.fillStyle = "#5a4a3a";
+    ctx.fillStyle = pal.sub;
     ctx.fillText(label, cx, sy + 108);
   });
 
   // 下方：可守位置、稀有度、流水號
   ctx.textAlign = "left";
   ctx.font = '500 22px "Oswald"';
-  ctx.fillStyle = "#5a4a3a";
+  ctx.fillStyle = pal.sub;
   ctx.fillText(`POS  ${card.eligible.join(" · ")}`, 54, 924);
-  // 稀有度戳章
-  const mark = RARITY_MARK[rarity];
+  // 稀有度戳章（限量卡加上編號 03/10）
+  const ed = edLabel(inst);
+  const mark = TIER[rarity].mark + (ed && rarity !== "ONEOFONE" ? `  ${ed}` : "");
   ctx.font = '600 28px "Oswald"';
   const mw = ctx.measureText(mark).width + 36;
+  const st = stampStyle(ctx, rarity, 0, mw);
   ctx.save();
   ctx.translate(54, 948);
   ctx.rotate(-0.03);
   rr(ctx, 0, 0, mw, 50, 6);
-  ctx.fillStyle = rarity === "LEGEND" ? "#b8861b" : rarity === "RARE" ? "#7d8794" : "transparent";
+  ctx.fillStyle = st.bg;
   ctx.fill();
-  ctx.strokeStyle = rarity === "COMMON" ? "#5a4a3a" : INK;
+  ctx.strokeStyle = st.line;
   ctx.lineWidth = 3;
   ctx.stroke();
-  ctx.fillStyle = rarity === "COMMON" ? "#5a4a3a" : "#fff";
+  ctx.fillStyle = st.fg;
   ctx.textBaseline = "middle";
+  if (st.shadow) { ctx.lineWidth = 4; ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.strokeText(mark, 18, 26); }
   ctx.fillText(mark, 18, 26);
   ctx.restore();
   // 流水號與日期
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
   ctx.font = '34px "Alfa Slab One"';
-  ctx.fillStyle = INK;
+  ctx.fillStyle = pal.ink;
   ctx.fillText(`No.${String(inst.serial).padStart(4, "0")}`, W - 54, 935);
   ctx.font = '500 20px "Oswald"';
-  ctx.fillStyle = "#5a4a3a";
+  ctx.fillStyle = pal.sub;
   ctx.fillText(`DIAMOND PACKS · ${inst.date}`, W - 54, 990);
   ctx.textAlign = "left";
   return c;

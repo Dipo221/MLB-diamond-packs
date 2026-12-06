@@ -11,79 +11,59 @@
 <header class="topbar">
   <div class="brand"><span class="gem">◆</span> DIAMOND PACKS <small>2026</small></div>
   <nav>
-    <button data-view="packs" class="active">開卡包</button>
+    <button data-view="shop" class="active">卡店</button>
+    <button data-view="quiz">問答</button>
     <button data-view="dex">圖鑑</button>
-    <button data-view="battle">對戰</button>
     <button data-view="settings">設定</button>
   </nav>
   <div class="counters">
-    <span>卡包 <b id="packCount">0</b></span>
-    <span class="shard-c" title="鑽石碎片"><i class="ico-shard" data-size="20"></i>碎片 <b id="shardCount">0</b></span>
+    <span class="coin-c" title="金幣"><i class="coin-slot" data-size="20"></i><b id="coinCount">0</b></span>
     <span>收集 <b id="dexCount">0</b></span>
   </div>
 </header>
 
 <main>
-  <section id="view-packs" class="view active">
-    <div class="daily-banner hidden" id="dailyBanner">
-      <span class="db-ico">🎁</span><span class="db-text">今日卡包可以領了！<small id="dailyN"></small></span>
-      <button class="btn small" id="daily">領取</button>
+  <!-- 卡店（主頁，GAME_DESIGN.md §5、§11） -->
+  <section id="view-shop" class="view active">
+    <!-- 免費卡包：開局送的，開完就消失 -->
+    <div class="daily-banner free-banner hidden" id="freeShelf">
+      <span class="db-ico">🎁</span><span class="db-text">你有 <b id="freeN">0</b> 包免費卡包</span>
+      <button class="btn small" id="openOne">開 1 包</button>
+      <button class="btn ghost small" id="openAll">全部開</button>
     </div>
-    <div class="shelf">
-      <div class="shelf-main">
-        <div class="pack idle" id="shelfPack" role="button" aria-label="開 1 包">
-          <div class="strip"></div>
-          <div class="pack-body">
-            <div class="pack-emblem">◆</div>
-            <div class="pack-title">DIAMOND<br>PACKS</div>
-            <div class="pack-sub">2026 SEASON · 1 PLAYER CARD</div>
-          </div>
-        </div>
-        <p class="pack-left">你有 <b id="packCount2">0</b> 包 <small class="hint" id="tapHint">· 點卡包也能開</small></p>
-        <p class="hint pity-msg" id="pityHint"></p>
-        <p class="hint daily-msg" id="dailyHint"></p>
-        <div class="open-btns">
-          <button class="btn big" id="openOne">開 1 包</button>
-          <button class="btn" id="openAll">連開全部</button>
-        </div>
-        <div class="empty-help hidden" id="emptyHelp">
-          <p>卡包用完了，可以這樣拿到更多：</p>
-          <div class="eh-btns">
-            <button class="btn ghost small" id="ehDaily">領每日卡包</button>
-            <button class="btn ghost small" id="ehShard">用碎片換 1 包</button>
-            <button class="btn ghost small" id="ehBattle">去對戰贏卡包</button>
-          </div>
-        </div>
-      </div>
-      <div class="shelf-side">
-        <div class="shard-box">
-          <div class="shard-head"><i class="ico-shard" data-size="30"></i>鑽石碎片 <b id="shardCount2">0</b></div>
-          <button class="btn ghost" id="shardPack">用 5 碎片換 1 包</button>
-          <button class="btn ghost" id="shardCraft">隨機兌換一位新球員（30 碎片）</button>
-          <p class="hint" id="shardHint">重複的卡可以在圖鑑分解成碎片。</p>
-        </div>
-        <div class="info-box">
-          <p class="hint" id="dailyState"></p>
-          <table class="odds">
-            <tr><td><span class="dot common"></span>COMMON</td><td>70%</td></tr>
-            <tr><td><span class="dot rare"></span>★ RARE</td><td>25%</td></tr>
-            <tr><td><span class="dot legend"></span>★★★ LEGEND</td><td>5%</td></tr>
-          </table>
-          <p class="hint">每包一張 2026 球員卡：明星球員 10%、主力 30%、角色 60%（依 2026 WAR 分），每 10 包內保證一位明星；稀有度另外抽。</p>
-        </div>
-      </div>
+    <button class="daily-banner hidden" id="quizBanner">
+      <span class="db-ico">📝</span><span class="db-text">今日挑戰還沒做，答完拿金幣！<small>最多 400 金幣</small></span>
+      <span class="btn small">去答題</span>
+    </button>
+
+    <h2 class="shop-h">卡包櫃 <small class="hint pity-msg" id="pityHint"></small></h2>
+    <div class="pack-shelf" id="packShelf"></div>
+
+    <h2 class="shop-h">賣卡櫃</h2>
+    <div class="sell-box">
+      <p>重複的卡可以賣給卡店換金幣。每位球員、每個插畫版本會自動留下最好的一張。</p>
+      <p class="sell-prices" id="sellPrices"></p>
+      <p><button class="btn" id="sellDupes">一鍵賣重複卡</button></p>
+      <p class="hint">想賣特定的卡：到圖鑑點開那位球員，在卡片詳細裡一張一張賣。收藏 ♥ 的卡和每位球員的最後一張不能賣。</p>
     </div>
   </section>
 
+  <!-- 知識問答（§6） -->
+  <section id="view-quiz" class="view"><div id="quizRoot"></div></section>
+
+  <!-- 圖鑑（§4.6） -->
   <section id="view-dex" class="view">
     <div class="dex-bar">
       <div class="dex-tabs">
-        <button data-side="H" class="active">打者 <b id="dexNH">0</b></button>
+        <button data-side="A" class="active">全部 <b id="dexNA">0</b></button>
+        <button data-side="H">打者 <b id="dexNH">0</b></button>
         <button data-side="P">投手 <b id="dexNP">0</b></button>
       </div>
       <div class="dex-chips" id="dexChips"></div>
       <div class="dex-tools">
+        <select id="dexTeam" aria-label="球隊"></select>
         <select id="dexSort" aria-label="排序">
+          <option value="team">依球隊</option>
           <option value="recent">最近抽到</option>
           <option value="war">依 WAR</option>
           <option value="rarity">依稀有度</option>
@@ -98,13 +78,16 @@
     </div>
     <div class="dex-sum">
       <span class="dex-stats" id="dexStats"></span>
-      <button class="btn ghost small" id="dexDupes"><i class="ico-shard" data-size="18"></i>一鍵分解重複卡</button>
+      <span class="row">
+        <label class="owned-only"><input type="checkbox" id="dexOwned"> 只看已擁有</label>
+        <button class="btn ghost small" id="dexTiers">卡片等級</button>
+        <button class="btn ghost small" id="dexDupes">一鍵賣重複卡</button>
+      </span>
     </div>
     <div class="dex-grid" id="dexGrid"></div>
   </section>
 
-  <section id="view-battle" class="view"></section>
-
+  <!-- 設定 -->
   <section id="view-settings" class="view">
     <div class="soon">
       <h2>音效</h2>
