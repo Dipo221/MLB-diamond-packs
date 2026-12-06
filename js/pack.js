@@ -366,7 +366,9 @@ async function revealEffects(overlay, el, card, rarity) {
 }
 
 // 主流程：逐包開，或按「全部翻開」直接看結果牆
-export async function playOpening(results, { onDownload } = {}) {
+// onFav(inst)：切換收藏，回傳現在是不是收藏（開完卡直接收藏，不用再去圖鑑按）
+const favLabel = (on) => (on ? "♥ 已收藏" : "♡ 收藏");
+export async function playOpening(results, { onDownload, onFav } = {}) {
   const overlay = $("#opening"), stage = $("#stage"), ui = $("#openUi");
   const fxClasses = ["legend", ...TIERS.map((t) => `fx-${t.id}`)];
   const calm = () => overlay.classList.remove(...fxClasses);
@@ -433,12 +435,20 @@ export async function playOpening(results, { onDownload } = {}) {
       (inst.rarity === "ONEOFONE" ? " · 全世界唯一的一張" : "");
     const r2 = document.createElement("div"); r2.className = "row";
     const dl = button("下載這張", "btn ghost");
+    const fav = button(favLabel(inst.fav), `btn ghost fav-btn ${inst.fav ? "on" : ""}`);
     const next = button(rest > 1 ? "下一包" : "完成");
     const all2 = button(`全部翻開（剩 ${rest - 1} 包）`, "btn ghost");
-    r2.append(dl, next);
+    r2.append(dl);
+    if (onFav) r2.append(fav);
+    r2.append(next);
     if (rest > 1) r2.append(all2);
     ui.append(title, sub, r2);
     dl.addEventListener("click", () => onDownload?.(card, inst, el.dataset.role));
+    fav.addEventListener("click", () => {
+      const on = onFav(inst);
+      fav.textContent = favLabel(on);
+      fav.classList.toggle("on", on);
+    });
     const act = await choose({ next, all: all2 });
     if (act === "all") { i++; break; }
   }
@@ -457,6 +467,19 @@ export async function playOpening(results, { onDownload } = {}) {
       el.classList.add(`glow-${inst.rarity}`);
       const tag = document.createElement("div"); tag.className = "tag";
       tag.innerHTML = `${card.name}${isNew ? ' <span class="badge-new">NEW</span>' : ""}`;
+      if (onFav) {
+        const h = document.createElement("button");
+        h.className = `wall-fav ${inst.fav ? "on" : ""}`;
+        h.textContent = inst.fav ? "♥" : "♡";
+        h.title = h.ariaLabel = "收藏這張";
+        h.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const on = onFav(inst);
+          h.textContent = on ? "♥" : "♡";
+          h.classList.toggle("on", on);
+        });
+        tag.prepend(h);
+      }
       cell.append(el, tag);
       wall.append(cell);
       el.addEventListener("click", () => onDownload?.(card, inst, el.dataset.role));
@@ -479,7 +502,7 @@ export async function playOpening(results, { onDownload } = {}) {
     remaining.forEach((r) => { counts[r.inst.rarity] = (counts[r.inst.rarity] || 0) + 1; });
     const sum = document.createElement("div"); sum.className = "hint";
     sum.textContent = `${remaining.length} 張：${TIERS.filter((t) => counts[t.id] || RANK[t.id] <= 3)
-      .map((t) => `${t.mark.replace(/★+ /, "")} ${counts[t.id] || 0}`).join(" · ")}（點卡片可下載）`;
+      .map((t) => `${t.mark.replace(/★+ /, "")} ${counts[t.id] || 0}`).join(" · ")}（點卡片可下載${onFav ? "，點 ♡ 收藏" : ""}）`;
     const done = button("完成");
     ui.append(sum, done);
     await choose({ done });

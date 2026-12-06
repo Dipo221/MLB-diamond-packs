@@ -407,6 +407,10 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .results .cell .card3d { aspect-ratio: 750/1050; }
 .results .tag { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .results .tag .badge-new { font-size: 11px; padding: 0 6px; margin-left: 4px; }
+.wall-fav { background: none; border: 0; color: #9aa3ad; font-size: 18px; line-height: 1; padding: 4px 6px; margin-right: 2px;
+  cursor: pointer; vertical-align: middle; }
+.wall-fav.on { color: #ff8fa3; }
+.open-ui .fav-btn.on { color: #ff8fa3; border-color: #ff8fa3; }
 
 /* ── 圖鑑（GAME_DESIGN.md §4.6）── */
 /* 全部／打者／投手分頁＋守位快選＋球隊＋排序＋卡片／清單，捲動時黏在上方列底下 */
@@ -571,6 +575,8 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .pack.mini .pack-sub { font-size: 6px; }
   .pt-name { font-size: 16px; }
   .pt-price { font-size: 18px; }
+  /* 全部翻開的結果牆：留出下面說明文字和按鈕的位置，不要疊在卡片上 */
+  .results { inset: 4vh 3vw 23vh; }
   /* 撕卡包畫面：卡包小一點、放低一點，滑一下就撕開 */
   .stage .pack { --card-h: min(78vw, 48vh, 520px); translate: 0 7vh; }
   @keyframes emerge { 0% { transform: translateY(30%) scale(.62); } 50% { transform: translateY(-24%) scale(.8); } 100% { transform: none; } }

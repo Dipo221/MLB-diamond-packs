@@ -1,10 +1,13 @@
 // 卡店（主頁，GAME_DESIGN.md §5、§11）：免費卡包、卡包櫃、賣卡櫃
 import { app } from "./app.js";
 import { PACKS, PACK, TIER, TIERS, packOdds, priceOf, cantBuy, buyPacks, openFree, rookieLeft,
-  STAR_PITY, ownedPids } from "./store.js";
+  STAR_PITY, ownedPids, toggleFav } from "./store.js";
 import { playOpening, downloadCard, packHTML } from "./pack.js";
 import { openSellDupes } from "./sell.js";
 import { $, modal, coins, confirmBox } from "./ui.js";
+
+// 開包動畫：可以下載、開完直接收藏
+const OPEN_OPTS = { onDownload: downloadCard, onFav: (inst) => !!toggleFav(app.state, inst.serial)?.fav };
 
 // 每種卡包一次可以買幾包
 const QTY = { normal: [1, 10], rare: [1, 5], legend: [1], limited: [1], rookie: [1] };
@@ -65,7 +68,7 @@ async function openFreePacks(n) {
   if (state.freePacks < 1 || n < 1) return;
   const results = openFree(state, CARDS, n);
   app.refresh();
-  await playOpening(results, { onDownload: downloadCard });
+  await playOpening(results, OPEN_OPTS);
   app.refresh();
 }
 
@@ -81,7 +84,7 @@ async function buy(type, n) {
   const results = buyPacks(state, CARDS, type, n);
   if (!results) return;
   app.refresh();
-  await playOpening(results, { onDownload: downloadCard });
+  await playOpening(results, OPEN_OPTS);
   app.refresh();
 }
 
