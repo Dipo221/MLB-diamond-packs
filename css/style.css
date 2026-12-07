@@ -479,7 +479,7 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .dex-group.COMMON { color: var(--muted); } .dex-group.RARE { color: var(--silver); } .dex-group.LEGEND { color: var(--gold); }
 .dex-group.EMERALD { color: var(--emerald); } .dex-group.BLACKGOLD { color: #f6d77a; } .dex-group.ONEOFONE { color: #ffb0f0; }
 .dex-empty { grid-column: 1 / -1; text-align: center; padding: 40px 0; }
-/* 依球隊（卡片模式）：一隊一個區塊、一排 5 格；電腦上兩隊並排 */
+/* 依球隊（卡片模式）：一隊一個區塊、一排 5 格（手機 3 格）；電腦上兩隊並排 */
 .dex-grid.by-team { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px 28px; }
 .team-block { min-width: 0; }
 .tb-head { margin: 0 0 10px; font-size: 16px; border-bottom: 1px solid #2c3440; padding-bottom: 4px; }
@@ -633,14 +633,9 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .dex-grid.mode-list { grid-template-columns: 1fr; gap: 6px; }
   .dex-grid.by-team { grid-template-columns: 1fr; gap: 14px; }
   .tb-head { margin-bottom: 8px; font-size: 15px; }
-  .tb-cards { gap: 6px; }
-  .tb-cards .dex-item .di-nm { font-size: 10px; margin-top: 9px; }
-  .tb-cards .slot .count { top: -5px; right: -4px; font-size: 10px; padding: 0 4px; }
-  .tb-cards .slot .rs { bottom: -6px; gap: 2px; }
-  .tb-cards .rs i { width: 6px; height: 6px; }
-  .tb-cards .slot.missing { padding: 2px; border-width: 1.5px; }
-  .tb-cards .slot.missing .q { font-size: 22px; }
-  .tb-cards .dex-fav { width: 16px; height: 16px; line-height: 16px; font-size: 10px; top: -5px; left: -5px; }
+  /* 手機一排 3 張，同隊多的往下排 */
+  .tb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+  .tb-cards .dex-item .di-nm { font-size: 12px; margin-top: 11px; }
   /* 問答 */
   .qz-modes { grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
   .qz-mode { padding: 12px 14px; grid-template-columns: 40px 1fr; }
