@@ -6,12 +6,13 @@ import { soundOn, setSound } from "./sfx.js";
 import { initShop, renderShop } from "./shop.js";
 import { initDex, renderDex, clearThumbs } from "./dex.js";
 import { initQuiz, renderQuiz, quizDoneToday } from "./quiz.js";
+import { initBinder, renderBinder } from "./binder.js";
 import { loadTeams } from "./teams.js";
 import { tutorial } from "./tutorial.js";
 import { initScrollLock } from "./scrolllock.js";
 import { $, $$, coinIcon } from "./ui.js";
 
-const VIEWS = ["shop", "quiz", "dex", "settings"];
+const VIEWS = ["shop", "quiz", "dex", "settings", "binder"];
 let current = "shop";
 
 async function init() {
@@ -31,6 +32,7 @@ async function init() {
   initShop();
   initDex();
   initQuiz();
+  initBinder();
   initSettings();
   initScrollLock();
   const v = location.hash.slice(1);
@@ -39,7 +41,7 @@ async function init() {
 
 function show(view) {
   current = view;
-  $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+  $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === (view === "binder" ? "dex" : view)));
   $$(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${view}`));
   history.replaceState(null, "", `#${view}`);
   scrollTo(0, 0);
@@ -58,6 +60,7 @@ function refresh() {
   if (current === "shop") renderShop();
   if (current === "dex") renderDex();
   if (current === "quiz") renderQuiz();
+  if (current === "binder") renderBinder();
   tutorial(current);
 }
 

@@ -61,8 +61,12 @@ function migrate(s) {
   s.quiz.recent ??= [];      // 最近答過的題目（不重出）
   s.tut ??= {};              // 新手引導看過哪幾步（§11.1）
   s.camp ??= { stars: {}, gift: false };   // 闖關（§6.6）：每關最高幾顆星；世界大賽三星的限量包送過了沒
+  s.binder ??= [newPage()];  // 卡冊（§4.8）：每一頁 { t 標題, s 樣式, c 9 格流水號（0＝空）}
   return s;
 }
+// 卡冊的一頁（§4.8）：新的一頁預設 B 米色剪貼簿
+export const newPage = (t = "我的卡冊") => ({ t, s: "B", c: Array(9).fill(0) });
+
 function fresh() {
   return migrate({ v: 2, coins: START_COINS, freePacks: START_PACKS, nextSerial: 1, cards: [], created: today() });
 }
@@ -272,6 +276,7 @@ export function sellCards(state, serials) {
   if (!gone.length || gone.some((c) => c.fav || !left.get(c.pid))) return null;
   const got = gone.reduce((s, c) => s + sellPrice(c), 0);
   state.cards = state.cards.filter((c) => !kill.has(c.serial));
+  for (const pg of state.binder) pg.c = pg.c.map((x) => (kill.has(x) ? 0 : x));   // 賣掉的卡從卡冊拿掉
   state.coins += got;
   save(state);
   return { n: gone.length, got };

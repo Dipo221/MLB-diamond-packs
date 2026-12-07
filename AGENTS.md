@@ -60,6 +60,7 @@ MLB-diamond-packs/
 ├── js/quiz.js js/quizgen.js  ← 問答畫面（三種模式、計時、獎勵）；出題（全部從 quiz-2026.json 自動出）
 ├── js/card.js js/pack.js     ← 卡面 canvas（含限量卡外觀）；開包動畫、限量卡動態特效
 ├── js/cardback.js            ← 卡背（網頁元素，分頁照卡的等級開放）
+├── js/binder.js              ← 卡冊（九宮格、三種樣式每頁自選、編輯、整頁下載 PNG）
 ├── js/tutorial.js js/teams.js js/ui.js js/app.js ← 新手引導；中文隊名與分區；共用小工具；共用狀態
 └── local-gpu/                ← ComfyUI 安裝與 Z-Image 生圖腳本
 ```
@@ -187,4 +188,6 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-07：問答金幣調高（每日最多 600、連勝每題 6、快問每題 3；使用者：存檔是自己的，進度可以快一點）。新增闖關「2026 球季之路」（GAME_DESIGN §6.6）：30 隊自由選關（使用者不要地圖）、每關 5 題都跟那一隊有關（`quizgen.js` 的 `stage()`，用 `focus` 限定球隊；闖關專用題型 `whichTeam`、`divRank`、`teamRuns`、`teamHomeAway`）、難度看已過幾關、30 隊都過開季後賽 4 關、世界大賽三星送限量包（`store.js` 的 `giftPack`）。存檔 `camp.stars`。
 - 2026-12-07：卡背完成（GAME_DESIGN §4.7）：卡片詳細「↻ 翻到卡背」；上面固定基本資料（背號、守位、左右打投、生日、身高體重、出生地），分頁 2026／細項／球種或熱區／生涯／榮譽／證書，COMMON 只開 2026、RARE 加細項、LEGEND 以上全開、限量卡多證書；限量卡卡背換紙色。資料 `fetch_cardback.py` 抓卡池 150 位（`data/cardback/`）。
 - 2026-12-07：問答第 2 階段（GAME_DESIGN §6.4）：`fetch_quiz_extra.py` 抓主力 593 位的生日、國籍、身高、初登場、選秀、大聯盟獎項、逐月、球種，和 2026 季後賽 11 組系列賽、季後賽個人成績、各大獎得主；新題型 18 種（國籍、年齡、身高、新人、初登場、選秀、2026 得主、明星賽、得獎次數、主要球種、球速、哪個月、世界大賽冠軍、系列賽、橫掃、季後賽比分、季後賽排行）；線索題多「來自哪個國家」；闖關季後賽 4 關前 3 題出那一輪的真實季後賽題目。每日挑戰 12/8 起才出新題型。
-- 下一步：依 `python3 scripts/art_todo.py` 從 `zach-neto` 繼續畫剩餘 85 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。
+- 2026-12-07：Antigravity 測試生圖額度時成功擠出 1 張完成第 70 位 `zach-neto`（`gemini-01.png`，附臉部參考照、紅衣白褲＋正面斜角右打擊球瞬間，檢查無字無隊徽通過並已跑 `build_cards.py`），累計進度 **70 / 150**（還差 80 位）；但接著畫第 71 位 `ranger-suarez` 立刻再度觸發同一個週額度上限（HTTP 429，剩餘 **97 小時 18 分**，仍為 **2026-12-11 18:01** 重置）暫停。
+- 2026-12-07：卡冊完成（GAME_DESIGN §4.8）：圖鑑「📒 卡冊」進入；3×3 九宮格、頁數不限、每頁自己的標題；三種樣式每頁自選（A 皮革活頁夾、B 米色剪貼簿〔預設〕、C 深色展示框；使用者：三種都做讓玩家切換）；編輯模式可換位置、拿掉、刪頁；點卡開卡片詳細；整頁下載 PNG；賣掉的卡自動拿出卡冊。存檔 `state.binder`。
+- 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

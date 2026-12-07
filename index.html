@@ -80,12 +80,16 @@
       <span class="dex-stats" id="dexStats"></span>
       <span class="row">
         <label class="owned-only"><input type="checkbox" id="dexOwned"> 只看已擁有</label>
+        <button class="btn small" id="dexBinder">📒 卡冊</button>
         <button class="btn ghost small" id="dexTiers">卡片等級</button>
         <button class="btn ghost small" id="dexDupes">一鍵賣重複卡</button>
       </span>
     </div>
     <div class="dex-grid" id="dexGrid"></div>
   </section>
+
+  <!-- 卡冊（§4.8）：從圖鑑進來，不在上方列 -->
+  <section id="view-binder" class="view"></section>
 
   <!-- 設定 -->
   <section id="view-settings" class="view">

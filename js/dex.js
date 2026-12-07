@@ -48,6 +48,7 @@ export function initDex() {
   }));
   $("#dexDupes").addEventListener("click", openSellDupes);
   $("#dexTiers").addEventListener("click", openTierGuide);
+  $("#dexBinder").addEventListener("click", () => app.show("binder"));
   $("#detail").addEventListener("click", (e) => { if (e.target.id === "detail") closeDetail(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
   // 切換列黏在上方列底下：量上方列的高度
@@ -57,7 +58,7 @@ export function initDex() {
   setH();
 }
 
-function dexThumb(c, inst, role) {
+export function dexThumb(c, inst, role) {
   const key = `${inst.serial}|${inst.rarity}|${inst.art}|${role}`;
   if (!thumbCache.has(key)) thumbCache.set(key, renderCard(c, inst, 0.42, null, role));
   return thumbCache.get(key);
