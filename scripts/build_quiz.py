@@ -10,6 +10,9 @@
 - hitters：打者 300 打席以上（主力，§6.1）
 - pitchers：投手 50 局以上
 - games：每場 [月-日, 客隊, 主隊, 客隊得分, 主隊得分]
+- 第 2 階段（有 data/cache/quiz-extra-2026.json 時）：球員加 bd 生日、ct 國籍、ht 身高（英吋）、deb 初登場、
+  dr 選秀 [年, 輪, 順位, 球隊]（0＝沒有選秀紀錄）、aw 大聯盟獎項 {award id: [年]}、mo 逐月、ars 球種；
+  post 季後賽（series、hit、pit）、awards 2026 各大獎得主
 球員的 tr＝季中被交易（出現在兩隊以上的名單）：資料裡的球隊是最後待的那隊、成績是整季加總，
 所以「哪一隊」「隊內」的題目不出被交易的球員。q＝達到規定打席（502）／規定局數（162），打擊率、防禦率排行只比這些人。
 
@@ -124,6 +127,26 @@ def main():
     pitchers.sort(key=lambda x: -(x["war"] or 0))
 
     out = {"season": lg["season"], "fetched": lg["fetched"], "teams": teams, "hitters": hitters, "pitchers": pitchers, "games": games}
+
+    # 第 2 階段（§6.4）：fetch_quiz_extra.py 抓的個人資料、獎項、逐月、球種、季後賽
+    extra_path = ROOT / "data" / "cache" / f"quiz-extra-{lg['season']}.json"
+    if extra_path.exists():
+        ex = json.loads(extra_path.read_text(encoding="utf-8"))
+        for lst, mo in ((hitters, "moB"), (pitchers, "moP")):
+            for x in lst:
+                e = ex["players"].get(str(x["id"]))
+                if not e:
+                    continue
+                for k in ("bd", "ct", "ht", "deb", "dr", "aw"):
+                    x[k] = e.get(k)
+                if e.get(mo):
+                    x["mo"] = e[mo]
+                if lst is pitchers and e.get("ars"):
+                    x["ars"] = e["ars"]
+        out["post"] = ex["post"]
+        out["awards"] = ex["awards"]
+    else:
+        print("（沒有 data/cache/quiz-extra-*.json，先跑 fetch_quiz_extra.py 才有第 2 階段題目）")
     path = ROOT / "data" / f"quiz-{lg['season']}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{path.name}：{len(hitters)} 位打者、{len(pitchers)} 位投手、{len(games)} 場比賽，"

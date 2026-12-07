@@ -19,7 +19,7 @@
 | 「幫 XXX 多畫一個版本」 | 第 5 節，存成下一個編號 |
 | 「修改 XXX 的圖：…」 | 只改局部就用修圖（保留臉和動作），整張不滿意才重畫；原圖先改名 `_old-NN` 備份，新圖存回同一個檔名；交辦句在 `art/交辦句_給Antigravity.md` |
 | 「加球員：XXX」 | 寫進 `data/pool_must.txt` → `build_pool.py` → `build_cards.py`，把被擠掉的球員告訴使用者 |
-| 「更新數據」 | `fetch_league.py` → `build_pool.py` → `build_cards.py`（會改卡池，先問使用者）；問答資料再跑 `build_quiz.py`；卡背資料跑 `fetch_cardback.py --refresh` |
+| 「更新數據」 | `fetch_league.py` → `build_pool.py` → `build_cards.py`（會改卡池，先問使用者）；問答資料再跑 `fetch_quiz_extra.py --refresh` → `build_quiz.py`；卡背資料跑 `fetch_cardback.py --refresh` |
 | 「改規則／改機率」 | 先改 `GAME_DESIGN.md`，使用者同意後再改程式 |
 | 「整理 Gemini App 提示詞」 | `python3 scripts/gemini_prompts.py --last N`（或指定 slug），產生 `art/提示詞_給GeminiApp.md` 並建好空資料夾；使用者畫完後逐張檢查（無字、無隊徽、無浮水印）再跑 `build_cards.py` |
 | 「改 XX 隊的球衣」 | 改 `data/uniforms.txt` 那一行（不用重跑任何腳本，`art_todo.py` 會直接讀） |
@@ -44,7 +44,7 @@ MLB-diamond-packs/
 │   ├── cards.json            ← build_cards.py 產生，網頁讀這份
 │   ├── battle-2026.json      ← build_battle.py 產生（對戰已拿掉，只剩 build_season.py 要用）
 │   ├── season-2026.json      ← build_season.py 產生：2026 每一場比賽（比分、先發打線、先發投手）、分區
-│   ├── quiz-2026.json        ← build_quiz.py 產生：知識問答用（主力球員、球隊戰績、對戰成績、連勝、開幕戰、每場比分）
+│   ├── quiz-2026.json        ← build_quiz.py 產生：知識問答用（主力球員、球隊戰績、對戰成績、連勝、開幕戰、每場比分；個人資料、獎項、逐月、球種、季後賽）
 │   └── cardback/<id>.json    ← fetch_cardback.py 產生：卡背（個人資料、2026 細項、球種／熱區、進階、生涯、榮譽），一位一份
 ├── art/
 │   ├── <slug>/*.png          ← 正式插畫（無字），一位球員可以有多個版本
@@ -52,7 +52,7 @@ MLB-diamond-packs/
 │   ├── 交辦句_給Antigravity.md
 │   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
-├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
+├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
 ├── js/main.js                ← 啟動、切換頁面（卡店／問答／圖鑑／設定）、上方列、設定
 ├── js/store.js               ← 存檔（mdp-save-v2）、稀有度階梯、限量編號、卡包、金幣、賣卡
 ├── js/shop.js js/sell.js     ← 卡店（免費卡包、卡包櫃、機率）；賣卡確認、一鍵賣重複卡
@@ -74,7 +74,8 @@ MLB Stats API → fetch_league.py → league-2026.json → build_pool.py → poo
                                                └→ build_battle.py → battle-2026.json（對手陣容、臨時球員、模擬用比率）
 MLB Stats API → fetch_lineups.py → data/cache/lineups-2026.json、schedule-2026.json（每場先發打線、賽程比分分區，不進 git）──┘
                                     battle-2026.json ＋ data/cache/ → build_season.py → season-2026.json（每場比賽）
-                        league-2026.json ＋ season-2026.json → build_quiz.py → quiz-2026.json（知識問答）
+MLB Stats API → fetch_quiz_extra.py → data/cache/quiz-extra-2026.json（主力球員個人資料、獎項、逐月、球種；季後賽；2026 各大獎）──┐
+                        league-2026.json ＋ season-2026.json ＋ quiz-extra → build_quiz.py → quiz-2026.json（知識問答）
 MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/cardback/<id>.json（卡背）
 ```
 
@@ -185,4 +186,5 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-07：開完卡可以直接收藏（翻牌後「♡ 收藏」、結果牆每張 ♡）。限量卡動態特效改成「圖案固定在卡上、只有光在動」（使用者：翡翠像浮在卡片上）：切面／金箔／微字／星星的位置由 `card.js` 的 `emeraldFacets`、`goldFlakes`、`holoFilm`、`sparkleSpots` 產生，卡面和網頁遮罩共用同一批。
 - 2026-12-07：問答金幣調高（每日最多 600、連勝每題 6、快問每題 3；使用者：存檔是自己的，進度可以快一點）。新增闖關「2026 球季之路」（GAME_DESIGN §6.6）：30 隊自由選關（使用者不要地圖）、每關 5 題都跟那一隊有關（`quizgen.js` 的 `stage()`，用 `focus` 限定球隊；闖關專用題型 `whichTeam`、`divRank`、`teamRuns`、`teamHomeAway`）、難度看已過幾關、30 隊都過開季後賽 4 關、世界大賽三星送限量包（`store.js` 的 `giftPack`）。存檔 `camp.stars`。
 - 2026-12-07：卡背完成（GAME_DESIGN §4.7）：卡片詳細「↻ 翻到卡背」；上面固定基本資料（背號、守位、左右打投、生日、身高體重、出生地），分頁 2026／細項／球種或熱區／生涯／榮譽／證書，COMMON 只開 2026、RARE 加細項、LEGEND 以上全開、限量卡多證書；限量卡卡背換紙色。資料 `fetch_cardback.py` 抓卡池 150 位（`data/cardback/`）。
+- 2026-12-07：問答第 2 階段（GAME_DESIGN §6.4）：`fetch_quiz_extra.py` 抓主力 593 位的生日、國籍、身高、初登場、選秀、大聯盟獎項、逐月、球種，和 2026 季後賽 11 組系列賽、季後賽個人成績、各大獎得主；新題型 18 種（國籍、年齡、身高、新人、初登場、選秀、2026 得主、明星賽、得獎次數、主要球種、球速、哪個月、世界大賽冠軍、系列賽、橫掃、季後賽比分、季後賽排行）；線索題多「來自哪個國家」；闖關季後賽 4 關前 3 題出那一輪的真實季後賽題目。每日挑戰 12/8 起才出新題型。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `zach-neto` 繼續畫剩餘 85 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

@@ -51,6 +51,19 @@ const BATS_ZH = { L: "左打", R: "右打", S: "左右開弓" };
 const THROWS_ZH = { L: "左投", R: "右投" };
 const LG_ZH = { AL: "美聯", NL: "國聯" };
 const md = (s) => s.replace(/^0/, "").replace("-0", "/").replace("-", "/");   // "05-01" → "5/1"
+// 球種中文（卡背也用這份）
+export const PITCH_ZH = { FF: "四縫線速球", SI: "伸卡球", FC: "卡特球", SL: "滑球", ST: "橫掃球", SV: "滑曲球", CU: "曲球",
+  KC: "彈指曲球", CS: "慢速曲球", CH: "變速球", FS: "指叉球", FO: "指叉球（Forkball）", SC: "螺旋球", KN: "蝴蝶球",
+  EP: "小便球", FA: "速球" };
+// 第 2 階段（§6.4）：大聯盟獎項 id 去掉 AL／NL 之後的中文名
+const AWARD_ZH = { MVP: "MVP", CY: "賽揚獎", ROY: "新人王", WSMVP: "世界大賽 MVP", CSMVP: "聯盟冠軍賽 MVP", CPOY: "東山再起獎",
+  HAA: "Hank Aaron 獎", REL: "年度最佳救援", AS: "明星賽", SS: "銀棒獎", GG: "金手套獎" };
+const ROUND_ZH = { wc: "外卡系列賽", ds: "分區系列賽", cs: "聯盟冠軍賽", ws: "世界大賽" };
+// 第 2 階段的題型從這天起才進每日挑戰（當天已經開始的每日題目不會變）
+export const P2_FROM = "2026-12-08";
+const ymd = (d) => (d ? d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1/$2/$3") : "");
+const cm = (inch) => Math.round(inch * 2.54);
+const ft = (inch) => `${Math.floor(inch / 12)}'${inch % 12}"`;
 
 export function makeGen(D, owned = []) {
   const T = D.teams, ABBR = Object.keys(T);
@@ -438,6 +451,222 @@ export function makeGen(D, owned = []) {
     } },
   };
 
+  // ── 第 2 階段（§6.4）：個人資料、獎項、球種、逐月、季後賽。資料是 fetch_quiz_extra.py 抓的 ──
+  let round = null;   // 闖關季後賽：這一關是哪一輪（wc／ds／cs／ws）
+  let legacy = false;  // 出 P2_FROM 以前的每日挑戰：照第 1 階段出（題目才不會在當天中途改變）
+  const POST = D.post || { series: [], hit: [], pit: [] }, AW = D.awards || {};
+  const hasBio = (x) => x.bd !== undefined;
+  const lgName = (id) => (id.startsWith("AL") ? "美聯" : id.startsWith("NL") ? "國聯" : "");
+  const awCount = (x, key) => Object.entries(x.aw || {}).filter(([id]) => id.replace(/^(AL|NL|MLB)/, "") === key).reduce((n, [, ys]) => n + ys.length, 0);
+  const awIn = (x, key, y) => Object.entries(x.aw || {}).some(([id, ys]) => id.replace(/^(AL|NL|MLB)/, "") === key && ys.includes(y));
+  const posText = (x) => (x.pos ? POS_ZH[x.pos] || x.pos : x.role === "SP" ? "先發投手" : "後援投手");
+  const seriesOf = (rd) => POST.series.filter((x) => x.r === rd);
+  const sLg = (x) => (x.r === "ws" ? "" : LG_ZH[T[x.w].lg]);
+  const sName = (x) => `${sLg(x)}${ROUND_ZH[x.r]}`;
+  const P2 = {
+    country: { levels: [1, 2], team: true, p2: true, gen: (r, want) => {
+      const pool = F(HP).filter((x) => hasBio(x) && x.ct && fam(x));
+      if (r() < 0.5) {   // 某一位出生在哪個國家
+        const x = pick(pool.filter((p) => (want === 1 ? p.ct !== "美國" : true)), r);
+        const all = [...new Set(HP.filter(hasBio).map((p) => p.ct))].filter((c) => c && c !== x.ct);
+        const m = mix(x.ct, sample(all, 3, r), r);
+        return { key: `ct:${x.id}`, type: "choice", q: `${x.n} 出生在哪個國家？`, ...m, explain: `${x.n}（${zh(x.t)}）出生在${x.ct}。` };
+      }
+      const ctys = [...new Set(pool.map((p) => p.ct))].filter((c) => c !== "美國");
+      const c = pick(ctys, r);
+      const x = pick(pool.filter((p) => p.ct === c), r);
+      const others = sample(HP.filter((p) => hasBio(p) && p.ct && p.ct !== c && fam(p) && p.id !== x.id), 3, r);
+      if (!x || others.length < 3) return null;
+      const m = mix(x.n, others.map((p) => p.n), r);
+      return { key: `ctw:${x.id}`, type: "choice", q: `下面哪一位來自${c}？`, ...m,
+        explain: [x, ...others].map((p) => `${p.n}：${p.ct}`).join("、") + "。" };
+    } },
+    age: { levels: [2], team: true, p2: true, gen: (r) => {
+      const four = sample(F(HP).filter((x) => hasBio(x) && x.bd && fam(x)), 4, r);
+      if (four.length < 4 || new Set(four.map((x) => x.bd.slice(0, 4))).size < 4) return null;   // 出生年都不同才出
+      const young = r() < 0.5, sorted = four.slice().sort((a, b) => (young ? b.bd.localeCompare(a.bd) : a.bd.localeCompare(b.bd)));
+      const m = mix(sorted[0].n, sorted.slice(1).map((x) => x.n), r);
+      return { key: `age:${four.map((x) => x.id).sort()}`, type: "choice", q: `這 4 位誰的年紀最${young ? "小" : "大"}？`, ...m,
+        explain: sorted.map((x) => `${x.n} ${ymd(x.bd)}`).join("、") + " 生。" };
+    } },
+    height: { levels: [2], team: true, p2: true, gen: (r) => {
+      const four = sample(F(HP).filter((x) => hasBio(x) && x.ht && fam(x)), 4, r);
+      if (four.length < 4 || new Set(four.map((x) => x.ht)).size < 4) return null;
+      const tall = r() < 0.7, sorted = four.slice().sort((a, b) => (tall ? b.ht - a.ht : a.ht - b.ht));
+      const m = mix(sorted[0].n, sorted.slice(1).map((x) => x.n), r);
+      return { key: `ht:${four.map((x) => x.id).sort()}`, type: "choice", q: `這 4 位誰最${tall ? "高" : "矮"}？`, ...m,
+        explain: sorted.map((x) => `${x.n} ${ft(x.ht)}（${cm(x.ht)} 公分）`).join("、") + "。" };
+    } },
+    rookie: { levels: [2], team: true, p2: true, gen: (r) => {
+      const isNew = (x) => (x.deb || "").startsWith("2026");
+      const x = pick(F(HP).filter((p) => hasBio(p) && isNew(p)), r);
+      const vets = HP.filter((p) => hasBio(p) && p.deb && !isNew(p) && (p.deb || "") >= "2022" && (focus ? p.t === focus || r() < 0.1 : true));
+      if (!x || vets.length < 3) return null;
+      const three = sample(vets, 3, r);
+      const m = mix(x.n, three.map((p) => p.n), r);
+      return { key: `rk:${x.id}`, type: "choice", q: "下面哪一位是 2026 年才在大聯盟初登場的？", ...m,
+        explain: [x, ...three].map((p) => `${p.n} ${ymd(p.deb)}`).join("、") + " 初登場。" };
+    } },
+    debutYear: { levels: [3], team: true, p2: true, gen: (r) => {
+      const x = pick(F(HP).filter((p) => hasBio(p) && p.deb && fam(p) && !p.deb.startsWith("2026")), r);
+      const y = +x.deb.slice(0, 4);
+      const wrong = shuffle([-3, -2, -1, 1, 2, 3].map((d) => y + d).filter((v) => v <= 2026), r).slice(0, 3);
+      const m = mix(`${y} 年`, wrong.map((v) => `${v} 年`), r);
+      return { key: `deb:${x.id}`, type: "choice", q: `${x.n} 哪一年在大聯盟初登場？`, ...m, explain: `${x.n} 在 ${ymd(x.deb)} 初登場。` };
+    } },
+    draft: { levels: [3], team: true, p2: true, gen: (r) => {
+      if (r() < 0.3) {   // 4 位裡誰沒有選秀紀錄
+        const x = pick(F(HP).filter((p) => p.dr === 0 && fam(p)), r);
+        const three = sample(HP.filter((p) => Array.isArray(p.dr) && /^\d+$/.test(p.dr[1]) && fam(p) && (!focus || p.t === focus || r() < 0.3)), 3, r);
+        if (!x || three.length < 3) return null;
+        const m = mix(x.n, three.map((p) => p.n), r);
+        return { key: `nodr:${x.id}`, type: "choice", q: "下面哪一位沒有經過大聯盟選秀？", ...m,
+          explain: `${x.n}（${x.ct}）沒有選秀紀錄；` + three.map((p) => `${p.n} ${p.dr[0]} 年第 ${p.dr[1]} 輪`).join("、") + "。" };
+      }
+      const x = pick(F(HP).filter((p) => Array.isArray(p.dr) && /^\d+$/.test(p.dr[1]) && fam(p)), r);
+      const rd = +x.dr[1];
+      const near = rd === 1 ? [2, 3, 5] : shuffle([rd - 2, rd - 1, rd + 1, rd + 2, rd + 4].filter((v) => v >= 1 && v !== rd), r).slice(0, 3);
+      const m = mix(`第 ${rd} 輪`, near.map((v) => `第 ${v} 輪`), r);
+      return { key: `dr:${x.id}`, type: "choice", q: `${x.n} 是大聯盟選秀第幾輪被選的？`, ...m,
+        explain: `${x.n} 在 ${x.dr[0]} 年第 ${rd} 輪${x.dr[2] ? `（總第 ${x.dr[2]} 順位）` : ""}被${x.dr[3] && T[x.dr[3]] ? zh(x.dr[3]) : x.dr[3] || ""}選中。` };
+    } },
+    award2026: { levels: [1, 2], p2: true, gen: (r, want) => {
+      const ids = Object.keys(AW).filter((id) => AW[id].length === 1 && (want === 1 ? /^(AL|NL)(MVP|CY)$/.test(id) : !/^(AL|NL)(MVP|CY)$/.test(id)));
+      const id = pick(ids, r);
+      if (!id) return null;
+      const win = AW[id][0], key = id.replace(/^(AL|NL)/, ""), lgc = id.slice(0, 2);
+      const sameLg = (p) => (lgc === "AL" || lgc === "NL" ? T[p.t]?.lg === lgc : true);
+      const like = key === "CY" ? P.filter((p) => p.role === "SP") : key === "REL" ? P.filter((p) => p.role === "RP")
+        : key === "ROY" ? HP.filter((p) => (p.deb || "") >= "2025") : HP;
+      const wrong = like.filter((p) => p.id !== win.id && sameLg(p)).sort((a, b) => (b.war ?? 0) - (a.war ?? 0)).slice(0, 8);
+      if (wrong.length < 3) return null;
+      const m = mix(win.n, sample(wrong, 3, r).map((p) => p.n), r);
+      return { key: `aw26:${id}`, type: "choice", q: `2026 ${lgName(id)}${AWARD_ZH[key] || key}是誰？`, ...m,
+        explain: `2026 ${lgName(id)}${AWARD_ZH[key] || key}：${win.n}${win.t ? `（${zh(win.t)}）` : ""}。` };
+    } },
+    allStar: { levels: [2], team: true, p2: true, gen: (r) => {
+      const x = pick(F(HP).filter((p) => awIn(p, "AS", 2026)), r);
+      const no = HP.filter((p) => hasBio(p) && !awIn(p, "AS", 2026) && (p.war ?? 0) >= (focus ? 0.5 : 2.5) && (!focus || p.t === focus || r() < 0.2));
+      if (!x || no.length < 3) return null;
+      const three = sample(no, 3, r);
+      const m = mix(x.n, three.map((p) => p.n), r);
+      return { key: `as26:${x.id}`, type: "choice", q: "下面哪一位入選了 2026 明星賽？", ...m,
+        explain: `${x.n} 入選 2026 明星賽；${three.map((p) => p.n).join("、")} 沒有入選。` };
+    } },
+    awardCount: { levels: [3], team: true, p2: true, gen: (r) => {
+      const key = pick(["AS", "AS", "SS", "GG", "MVP"], r);
+      if (r() < 0.5 || focus) {   // 某一位拿過幾次
+        const x = pick(F(HP).filter((p) => awCount(p, key) >= 2), r);
+        if (!x) return null;
+        const n = awCount(x, key), wrong = shuffle([-2, -1, 1, 2, 3].map((d) => n + d).filter((v) => v >= 1), r).slice(0, 3);
+        const m = mix(`${n} 次`, wrong.map((v) => `${v} 次`), r);
+        const ys = Object.entries(x.aw).filter(([id]) => id.replace(/^(AL|NL|MLB)/, "") === key).flatMap(([, v]) => v).sort();
+        return { key: `awc:${key}:${x.id}`, type: "choice", q: `${x.n} 到 2026 為止${key === "AS" ? "入選過幾次明星賽" : `拿過幾次${AWARD_ZH[key]}`}？`, ...m,
+          explain: `${n} 次：${ys.join("、")}。` };
+      }
+      const four = sample(HP.filter((p) => awCount(p, key) >= 1), 4, r);
+      if (four.length < 4) return null;
+      const sorted = four.slice().sort((a, b) => awCount(b, key) - awCount(a, key));
+      if (awCount(sorted[0], key) === awCount(sorted[1], key)) return null;
+      const m = mix(sorted[0].n, sorted.slice(1).map((p) => p.n), r);
+      return { key: `awm:${key}:${four.map((x) => x.id).sort()}`, type: "choice",
+        q: `這 4 位誰${key === "AS" ? "入選明星賽" : `拿${AWARD_ZH[key]}`}的次數最多？`, ...m,
+        explain: sorted.map((p) => `${p.n} ${awCount(p, key)} 次`).join("、") + "。" };
+    } },
+    mainPitch: { levels: [2], team: true, p2: true, gen: (r) => {
+      const x = pick(F(P).filter((p) => p.ars?.length >= 3 && p.ars[0][1] - p.ars[1][1] >= 4 && fam(p)), r);
+      if (!x) return null;
+      const top = x.ars[0][0];
+      const others = [...new Set([...x.ars.slice(1).map((a) => a[0]), "FF", "SI", "SL", "CH", "CU", "FC", "ST", "FS"])].filter((c) => c !== top && PITCH_ZH[c]);
+      const m = mix(PITCH_ZH[top], others.slice(0, 3).map((c) => PITCH_ZH[c]), r);
+      return { key: `ars:${x.id}`, type: "choice", q: `${x.n} 2026 用得最多的球種是？`, ...m,
+        explain: x.ars.slice(0, 4).map(([c, pct, mph]) => `${PITCH_ZH[c] || c} ${pct}%（${mph} mph）`).join("、") + "。" };
+    } },
+    velo: { levels: [2], team: true, p2: true, gen: (r) => {
+      const ff = (p) => p.ars?.find((a) => a[0] === "FF");
+      const four = sample(F(P).filter((p) => ff(p) && ff(p)[1] >= 10 && fam(p)), 4, r);
+      if (four.length < 4) return null;
+      const sorted = four.slice().sort((a, b) => ff(b)[2] - ff(a)[2]);
+      if (ff(sorted[0])[2] - ff(sorted[1])[2] < 0.3) return null;
+      const m = mix(sorted[0].n, sorted.slice(1).map((p) => p.n), r);
+      return { key: `velo:${four.map((x) => x.id).sort()}`, type: "choice", q: "這 4 位誰的四縫線速球 2026 平均最快？", ...m,
+        explain: sorted.map((p) => `${p.n} ${ff(p)[2]} mph（${Math.round(ff(p)[2] * 1.609)} km/h）`).join("、") + "。" };
+    } },
+    bestMonth: { levels: [3], team: true, p2: true, gen: (r) => {
+      const isH = r() < 0.6;
+      const k = isH ? 2 : 3, what = isH ? "全壘打" : "三振";
+      const x = pick(F(isH ? H : P.filter((p) => p.role === "SP")).filter((p) => p.mo?.filter((m) => m[1] >= 5).length >= 4 && fam(p)), r);
+      if (!x) return null;
+      const ms = x.mo.filter((m) => m[1] >= 5), sorted = ms.slice().sort((a, b) => b[k] - a[k]);
+      if (sorted[0][k] === sorted[1][k]) return null;
+      const m = mix(`${sorted[0][0]} 月`, sample(sorted.slice(1), 3, r).map((v) => `${v[0]} 月`), r);
+      return { key: `mo:${x.id}:${k}`, type: "choice", q: `${x.n} 2026 哪一個月的${what}最多？`, ...m,
+        explain: ms.map((v) => `${v[0]} 月 ${v[k]}`).join("、") + `（${what}）。` };
+    } },
+    // ── 季後賽 ──
+    wsChamp: { levels: [1], p2: true, post: true, gen: (r) => {
+      if (round && round !== "ws") return null;
+      const ws = seriesOf("ws")[0];
+      if (!ws) return null;
+      const teams = [...new Set(POST.series.flatMap((x) => [x.w, x.l]))].filter((a) => a !== ws.w && a !== ws.l);
+      const m = mix(zh(ws.w), [zh(ws.l), ...sample(teams, 2, r).map(zh)], r);
+      return { key: "post:champ", type: "choice", q: "2026 世界大賽冠軍是哪一隊？", ...m,
+        explain: `${zh(ws.w)}在世界大賽以 ${ws.ww} 勝 ${ws.lw} 敗擊敗${zh(ws.l)}。` };
+    } },
+    seriesWin: { levels: [2], p2: true, post: true, gen: (r) => {
+      const x = pick(round ? seriesOf(round) : POST.series, r);
+      if (!x) return null;
+      const opts = r() < 0.5 ? [zh(x.w), zh(x.l)] : [zh(x.l), zh(x.w)];
+      return { key: `post:win:${x.r}:${x.w}`, type: "choice", q: `2026 ${sName(x)}，${opts[0]}對${opts[1]}，哪一隊${x.r === "ws" ? "拿下冠軍" : "晉級"}？`,
+        options: opts, answer: opts.indexOf(zh(x.w)), explain: `${zh(x.w)} ${x.ww} 勝 ${x.lw} 敗${x.r === "ws" ? "拿下世界大賽冠軍" : "晉級"}。` };
+    } },
+    seriesScore: { levels: [3], p2: true, post: true, gen: (r) => {
+      const x = pick(round ? seriesOf(round) : POST.series, r);
+      if (!x) return null;
+      const all = [];
+      for (let l = 0; l < x.ww; l++) all.push(`${x.ww} 勝 ${l} 敗`);
+      if (all.length < 2) return null;
+      const right = `${x.ww} 勝 ${x.lw} 敗`, wrong = all.filter((v) => v !== right);
+      const m = mix(right, wrong.slice(0, 3), r);
+      return { key: `post:score:${x.r}:${x.w}`, type: "choice", q: `2026 ${sName(x)}，${zh(x.w)}擊敗${zh(x.l)}，系列賽戰績是？`, ...m,
+        explain: `${zh(x.w)} ${right}：` + x.g.map((g) => `${md(g[0])} ${zh(g[1])} ${g[3]}：${g[4]} ${zh(g[2])}`).join("、") + "。" };
+    } },
+    sweep: { levels: [2], p2: true, post: true, gen: (r) => {
+      const rd = round || pick(["wc", "ds", "cs", "ws"], r), list = seriesOf(rd);
+      const sw = list.filter((x) => x.lw === 0);
+      if (sw.length !== 1 || list.length < 2) return null;
+      const others = [...new Set(list.flatMap((x) => [x.w, x.l]))].filter((a) => a !== sw[0].w);
+      const m = mix(zh(sw[0].w), sample(others, Math.min(3, others.length), r).map(zh), r);
+      return { key: `post:sweep:${rd}`, type: "choice", q: `2026 ${ROUND_ZH[rd]}，哪一隊一場都沒輸就晉級？`, ...m,
+        explain: `${zh(sw[0].w)} ${sw[0].ww} 勝 0 敗橫掃${zh(sw[0].l)}。` };
+    } },
+    postGame: { levels: [3], p2: true, post: true, gen: (r) => {
+      const x = pick(round ? seriesOf(round) : POST.series, r);
+      if (!x) return null;
+      const i = Math.floor(r() * x.g.length), g = x.g[i];
+      const [d, a, h, ar, hr] = g;
+      const wrong = new Set();
+      for (const [da, dh] of shuffle([[1, 0], [0, 1], [-1, 0], [0, -1], [2, 0], [0, 2], [1, 1]], r)) {
+        const s = `${ar + da}：${hr + dh}`;
+        if (ar + da >= 0 && hr + dh >= 0 && ar + da !== hr + dh && Math.sign(ar + da - hr - dh) === Math.sign(ar - hr) && s !== `${ar}：${hr}`) wrong.add(s);
+        if (wrong.size === 3) break;
+      }
+      if (wrong.size < 3) return null;
+      const m = mix(`${ar}：${hr}`, [...wrong], r);
+      return { key: `post:g:${x.r}:${x.w}:${i}`, type: "choice", q: `2026 ${sName(x)}第 ${i + 1} 戰（${md(d)}），${zh(a)}（客）對${zh(h)}（主）的比分是？`, ...m,
+        explain: `${zh(a)} ${ar}：${hr} ${zh(h)}，${ar > hr ? zh(a) : zh(h)}贏。` };
+    } },
+    postLeader: { levels: [3], p2: true, post: true, gen: (r) => {
+      if (round && round !== "cs" && round !== "ws") return null;   // 整個季後賽的排行，到聯盟冠軍賽以後才出
+      const isH = r() < 0.6, k = isH ? "HR" : "SO", list = (isH ? POST.hit : POST.pit).slice().sort((a, b) => (b[k] ?? 0) - (a[k] ?? 0));
+      if (list.length < 4 || list[0][k] === list[1][k]) return null;
+      const m = mix(list[0].n, sample(list.slice(1, 10), 3, r).map((p) => p.n), r);
+      return { key: `post:lead:${k}`, type: "choice", q: `2026 季後賽誰的${isH ? "全壘打" : "三振"}最多？`, ...m,
+        explain: list.slice(0, 4).map((p) => `${p.n}（${zh(p.t)}）${p[k]}`).join("、") + `${isH ? " 支" : " 次"}。` };
+    } },
+  };
+  for (const [id, t] of Object.entries(P2)) G[id] = { ...t, gen: (...a) => (D.post ? t.gen(...a) : null) };
+
   // 錯的選項：數字類在正確答案附近
   function distractors(k, v, r) {
     const x = num(v);
@@ -468,6 +697,7 @@ export function makeGen(D, owned = []) {
         : [`${LG_ZH[lg]}球員`, x.role === "SP" ? "先發投手" : "後援投手", THROWS_ZH[x.th] || "",
           x.role === "SP" ? `2026 ${x.W} 勝、防禦率 ${x.ERA}、${x.SO} 次三振` : `2026 ${x.SV} 次救援、防禦率 ${x.ERA}、${x.SO} 次三振`, `${zh(x.t)}的球員`];
       if (focus) clues[4] = x.num ? `背號 ${x.num} 號` : `2026 WAR ${num(x.WAR).toFixed(1)}`;
+      if (x.ct && D.post && !legacy && r() < 0.5) clues[2] = `來自${x.ct}`;   // 第 2 階段：線索多一種「來自哪個國家」
       const q = { key: `clue:${x.id}:${mode}`, type: "clue", diff: mode === "input" ? 3 : 2, pick: mode, suggest: "player",
         q: "猜猜我是誰？", clues, answer: x.n, explain: `答案是 ${x.n}（${zh(x.t)}）。` };
       if (mode === "four") {
@@ -490,9 +720,9 @@ export function makeGen(D, owned = []) {
   }
 
   // 出一題：want＝難度（1～3），fast＝快問快答，avoid＝不要出的 key
-  function one(r, want, { fast = false, avoid = new Set(), skip = new Set() } = {}) {
-    const types = Object.entries(G).filter(([id, t]) => t.levels.includes(want) && (!fast || t.fast) && !skip.has(id)
-      && (focus ? t.team || t.teamOnly : !t.teamOnly));
+  function one(r, want, { fast = false, avoid = new Set(), skip = new Set(), only = null, p2 = true } = {}) {
+    const types = Object.entries(G).filter(([id, t]) => (only ? only(t) : t.levels.includes(want)) && (!fast || t.fast) && !skip.has(id)
+      && (p2 || !t.p2) && (only || (focus ? t.team || t.teamOnly : !t.teamOnly)));
     if (!types.length) return null;
     for (let tries = 0; tries < 60; tries++) {
       const [id, t] = pick(types, r);
@@ -504,17 +734,25 @@ export function makeGen(D, owned = []) {
   }
 
   // 闖關一關（§6.6）：team＝球隊縮寫（季後賽是 null，整個聯盟混合出題），plan＝每題的難度
-  function stage(team, plan, seed) {
+  // 季後賽（post＝wc／ds／cs／ws）：前 3 題出那一輪真實的季後賽題目，其餘照舊
+  function stage(team, plan, seed, post = null) {
     const r = rng(seed);
     focus = team;
+    round = post;
     const out = [], used = new Set(["myCard"]), keys = new Set();
     try {
-      for (const want of plan) {
-        const q = one(r, want, { avoid: keys, skip: used }) || one(r, want, { avoid: keys, skip: new Set(["myCard"]) });
+      for (const [i, want] of plan.entries()) {
+        let q = null;
+        if (post && i < 3 && D.post) {
+          q = one(r, want, { avoid: keys, skip: used, only: (t) => t.post && t.levels.includes(want) })
+            || one(r, want, { avoid: keys, skip: used, only: (t) => t.post });
+          if (q) q = { ...q, diff: want };
+        }
+        q ||= one(r, want, { avoid: keys, skip: used }) || one(r, want, { avoid: keys, skip: new Set(["myCard"]) });
         if (!q) continue;
         out.push({ ...q, team }); used.add(q.gen); keys.add(q.key);
       }
-    } finally { focus = null; }
+    } finally { focus = null; round = null; }
     return out;
   }
 
@@ -522,11 +760,14 @@ export function makeGen(D, owned = []) {
   function daily(date) {
     const r = rng(hashStr(`daily:${date}`));
     const out = [], used = new Set(["myCard"]), keys = new Set();   // 不出「我的卡」：題目不能隨收藏改變
-    for (const want of [1, 1, 1, 1, 2, 2, 2, 2, 3, 3]) {
-      const q = one(r, want, { avoid: keys, skip: used });
-      if (!q) continue;
-      out.push(q); used.add(q.gen); keys.add(q.key);
-    }
+    legacy = date < P2_FROM;
+    try {
+      for (const want of [1, 1, 1, 1, 2, 2, 2, 2, 3, 3]) {
+        const q = one(r, want, { avoid: keys, skip: used, p2: !legacy });
+        if (!q) continue;
+        out.push(q); used.add(q.gen); keys.add(q.key);
+      }
+    } finally { legacy = false; }
     return out;
   }
 

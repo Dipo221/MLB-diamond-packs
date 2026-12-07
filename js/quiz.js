@@ -128,7 +128,7 @@ async function start(mode) {
     const lv = isPost(id) ? "ps" : campLevel();
     Object.assign(S, { mode: "camp", stage: id, level: lv, mult: lv === "ps" ? 0.7 : lv >= 5 ? 0.8 : 1,
       name: isPost(id) ? POST.find(([k]) => k === id)[1] : gen.T[id].zh });
-    S.list = gen.stage(isPost(id) ? null : id, PLAN[lv], (Math.random() * 2 ** 32) >>> 0);
+    S.list = gen.stage(isPost(id) ? null : id, PLAN[lv], (Math.random() * 2 ** 32) >>> 0, isPost(id) ? id : null);
   }
   if (mode === "daily") {
     if (q.daily.date !== today()) q.daily = { date: today(), idx: 0, res: [], done: false, coins: 0 };

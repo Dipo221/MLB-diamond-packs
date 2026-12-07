@@ -2,6 +2,7 @@
 import { RANK, TIER, edLabel, isLimited } from "./store.js";
 import { zh } from "./teams.js";
 import { no } from "./ui.js";
+import { PITCH_ZH as PITCH } from "./quizgen.js";
 
 const cache = new Map();
 export function loadBack(id) {
@@ -22,9 +23,6 @@ const TABS = [
   { id: "cert", label: "證書", limited: true },
 ];
 
-const PITCH = { FF: "四縫線速球", SI: "伸卡球", FC: "卡特球", SL: "滑球", ST: "橫掃球", SV: "滑曲球", CU: "曲球",
-  KC: "彈指曲球", CS: "慢速曲球", CH: "變速球", FS: "指叉球", FO: "指叉球（Forkball）", SC: "螺旋球", KN: "蝴蝶球",
-  EP: "小便球", FA: "速球" };
 const HAND = { R: "右", L: "左", S: "左右開弓" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

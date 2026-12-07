@@ -211,7 +211,8 @@ COUNTRY = {"USA": "美國", "Dominican Republic": "多明尼加", "Venezuela": "
            "Mexico": "墨西哥", "Canada": "加拿大", "Italy": "義大利", "Curacao": "古拉索", "Puerto Rico": "波多黎各",
            "Peru": "秘魯", "Honduras": "宏都拉斯", "Bahamas": "巴哈馬", "Colombia": "哥倫比亞", "Panama": "巴拿馬",
            "Nicaragua": "尼加拉瓜", "South Korea": "韓國", "Taiwan": "台灣", "Aruba": "阿魯巴", "Australia": "澳洲",
-           "Germany": "德國", "Brazil": "巴西", "Netherlands": "荷蘭"}
+           "Germany": "德國", "Brazil": "巴西", "Netherlands": "荷蘭",
+           "Republic of Korea": "韓國", "United Kingdom": "英國"}
 STATE = {"AL": "阿拉巴馬州", "AK": "阿拉斯加州", "AZ": "亞利桑那州", "AR": "阿肯色州", "CA": "加州", "CO": "科羅拉多州",
          "CT": "康乃狄克州", "DE": "德拉瓦州", "FL": "佛羅里達州", "GA": "喬治亞州", "HI": "夏威夷州", "ID": "愛達荷州",
          "IL": "伊利諾州", "IN": "印第安納州", "IA": "愛荷華州", "KS": "堪薩斯州", "KY": "肯塔基州", "LA": "路易斯安那州",
