@@ -2,6 +2,7 @@
 import { app } from "./app.js";
 import { renderCard, asRole } from "./card.js";
 import { makeCard3d, downloadCard } from "./pack.js";
+import { makeCardBack } from "./cardback.js";
 import { RANK, TIER, TIERS, isLimited, edLabel, sellPrice, sellReason, toggleFav, packOdds } from "./store.js";
 import { confirmSell, openSellDupes } from "./sell.js";
 import { DIVISIONS, TEAM_ORDER, zh, divisionOf } from "./teams.js";
@@ -239,14 +240,37 @@ function emptyItem() {
 export function openDetail(card, insts, sel, startRole = "B") {
   const box = $("#detailCard"), side = $("#detailSide");
   let role = startRole;  // 二刀流目前看的是打者還是投手面，換別張複本時保持
+  let back = false, cur = sel, busy = false;  // 正在看卡背（換別張複本時也保持）
+  box.innerHTML = `<div class="flip-stage"></div><button class="btn small ghost flip-btn" id="flipBtn"></button>`;
+  const stage = box.querySelector(".flip-stage"), flipBtn = box.querySelector("#flipBtn");
+  const face = () => {
+    stage.innerHTML = "";
+    if (back) {
+      stage.append(makeCardBack(card, cur, role));
+    } else {
+      const { el } = makeCard3d(card, cur, { flipped: true, role, toggle: true, onRole: (r) => { role = r; } });
+      el.classList.add("live");
+      stage.append(el);
+    }
+    flipBtn.textContent = back ? "↻ 看正面" : "↻ 翻到卡背";
+  };
   const draw = (inst) => {
-    box.innerHTML = "";
-    const { el } = makeCard3d(card, inst, { flipped: true, role, toggle: true, onRole: (r) => { role = r; } });
-    el.classList.add("live");
-    box.append(el);
+    cur = inst;
+    face();
     side.querySelectorAll("li").forEach((li) => li.classList.toggle("sel", +li.dataset.serial === inst.serial));
     side.querySelector("#dlBtn").onclick = () => downloadCard(card, inst, role);
     copyActions(card, inst);
+  };
+  // 翻面：轉到側面時換內容，再轉回來
+  flipBtn.onclick = async () => {
+    if (busy) return;
+    busy = true;
+    const ease = { duration: 180, easing: "ease-in", fill: "forwards" };
+    await stage.animate([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg)" }], ease).finished;
+    back = !back;
+    face();
+    await stage.animate([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0)" }], { ...ease, easing: "ease-out" }).finished;
+    busy = false;
   };
   const sorted = insts.slice().sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.serial - b.serial);
   side.innerHTML = `<h3>${card.name}</h3><div class="hint">${zh(card.team)} · ${card.pos} · 可守 ${card.eligible.join(" / ")}</div>
