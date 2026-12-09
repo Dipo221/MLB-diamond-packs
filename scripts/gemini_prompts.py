@@ -77,7 +77,10 @@ PIT_POSES = [
     ("抬腿到最高點",
      "at the top of his windup: his {glove} knee raised high toward his chest, the ball hidden in his glove at chest "
      "height, eyes fixed on home plate",
-     "front three-quarter view, medium shot"),
+     # 2026-12-10 使用者：左投正面要朝另一邊（Skubal 畫成右投的朝向，看起來怪）→ 寫明從哪一側看
+     "front three-quarter view from the {side}-base side (the side his chest faces during his windup), so his chest, "
+     "face and raised {glove} knee face the viewer; home plate is off the {dir} edge of the image, so he looks "
+     "toward the {dir} side of the image and will throw toward image-{dir}, medium shot"),
     ("出手瞬間（從本壘後方看）",
      "at the release point: his {arm} arm whipping forward over the top, the ball just leaving his fingertips, his "
      "{glove} foot planted on a long stride, glove tucked against his chest",
@@ -109,6 +112,8 @@ NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini �
     "tan": "#C8A97E", "pink": "#E91E63",
 }
 NEUTRAL = ("black", "gray", "light gray", "silver", "white")
+# 只用在生圖提示詞的隊色修正（卡框顏色不變）：洛磯 #333366 太接近藍色，Nano Banana 3 畫成偏藍（2026-12-10 使用者）
+PRIMARY_FIX = {"COL": "#4B2E83"}
 NAME_FIX = {"#0E3386": "royal blue",  # 自動配色名配錯的色碼（小熊藍被叫成紫色）
             "#EF3E42": "red", "#EF3340": "red", "#E3D4AD": "sand"}  # 道奇／馬林魚的紅被叫成粉紅、響尾蛇沙色被叫成淺灰
 
@@ -183,7 +188,7 @@ def prompt(c, k, bio=None):
     """k：動作編號（這一批的打者、投手各自輪流）；bio：身高體重。"""
     bats, throws = c["bt"].split("/")
     pitcher = c["pos"] in PITCHERS
-    p, s = c["primary"], c["secondary"]
+    p, s = PRIMARY_FIX.get(c["team"], c["primary"]), c["secondary"]
     dark = p if lum(p) <= lum(s) else s
     num = c["number"]
     num_color = f"white with a {cname(s)} outline" if lum(p) < 0.55 else f"{cname(s)}"
@@ -195,6 +200,9 @@ def prompt(c, k, bio=None):
         who = (f"MLB pitcher {c['name']}, a {arm.upper()}-handed pitcher (throws with his {arm.upper()} hand, "
                f"glove on his {glove.upper()} hand)")
         action = action.format(arm=arm, glove=glove)
+        # 2026-12-10 使用者：正面抬腿時，左投要朝畫面左邊投、右投朝右邊
+        camera = camera.format(side="first" if throws == "L" else "third", glove=glove,
+                               dir="LEFT" if throws == "L" else "RIGHT")
         cap = CAP.get(c["team"], dark)
         cap = f"plain {color(cap)} baseball cap" if cap.startswith("#") else cap
         gear = f"{cap} with NO logo or letter, plain brown leather glove with no logo"

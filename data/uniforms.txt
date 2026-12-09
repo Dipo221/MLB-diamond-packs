@@ -36,4 +36,4 @@ LAD	white home jersey with Dodger blue trim and a red number on the front	plain 
 SD	white home jersey with thin brown pinstripes and gold trim	white pants with thin brown pinstripes	brown socks
 SF	orange jersey with black trim	cream pants with black and orange piping	black socks
 AZ	Sedona red (brick red) jersey with black trim	plain white pants with red piping	black socks
-COL	purple jersey with black and silver trim	plain white pants with purple piping	black socks
+COL	true violet purple jersey (clearly purple, NOT navy or blue-violet) with black and silver trim	plain white pants with purple piping	black socks

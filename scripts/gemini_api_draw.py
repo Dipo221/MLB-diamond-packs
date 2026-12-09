@@ -32,6 +32,7 @@ USAGE = ROOT / "data" / "cache" / "api-usage.jsonl"
 MODELS = {
     "pro": ("gemini-3-pro-image", 0.134),
     "2.1": ("gemini-nano-banana-2.1", 0.0336),
+    "3": ("gemini-nano-banana-3", 0.0336),  # 2026-12-10 查價：跟 2.1 一樣；Gemini App 用的就是這個
     "2": ("gemini-3.1-flash-image", 0.067),
     "lite": ("gemini-3.1-flash-lite-image", 0.0336),
 }

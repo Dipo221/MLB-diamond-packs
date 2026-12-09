@@ -161,7 +161,8 @@
    "war": 6.6,
    "tier": "STAR",
    "art": [
-    "art/shohei-ohtani/gemini-01.png"
+    "art/shohei-ohtani/gemini-01.png",
+    "art/shohei-ohtani/gemini-02.png"
    ],
    "provisional": false,
    "pitch": {
@@ -863,7 +864,8 @@
    "war": 5.2,
    "tier": "STAR",
    "art": [
-    "art/tarik-skubal/gemini-01.png"
+    "art/tarik-skubal/gemini-01.png",
+    "art/tarik-skubal/gemini-02.png"
    ],
    "provisional": false
   },
@@ -1179,7 +1181,8 @@
    "war": 4.7,
    "tier": "STAR",
    "art": [
-    "art/yoshinobu-yamamoto/gemini-01.png"
+    "art/yoshinobu-yamamoto/gemini-01.png",
+    "art/yoshinobu-yamamoto/gemini-02.png"
    ],
    "provisional": false
   },
@@ -1707,7 +1710,8 @@
    "war": 4.2,
    "tier": "STAR",
    "art": [
-    "art/paul-skenes/gemini-01.png"
+    "art/paul-skenes/gemini-01.png",
+    "art/paul-skenes/gemini-02.png"
    ],
    "provisional": false
   },
@@ -5036,7 +5040,10 @@
    ],
    "war": 2.5,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/hunter-goodman/gemini-01.png",
+    "art/hunter-goodman/gemini-02.png"
+   ],
    "provisional": false
   },
   {
@@ -5455,7 +5462,8 @@
    "war": 2.0,
    "tier": "STAR",
    "art": [
-    "art/aaron-judge/gemini-01.png"
+    "art/aaron-judge/gemini-01.png",
+    "art/aaron-judge/gemini-02.png"
    ],
    "provisional": false
   },
@@ -5531,7 +5539,11 @@
    ],
    "war": 2.0,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/kyle-karros/gemini-01.png",
+    "art/kyle-karros/gemini-02.png",
+    "art/kyle-karros/gemini-03.png"
+   ],
    "provisional": false
   },
   {
@@ -5570,7 +5582,9 @@
    ],
    "war": 2.0,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/sal-stewart/gemini-01.png"
+   ],
    "provisional": false
   },
   {
