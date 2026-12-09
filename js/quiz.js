@@ -8,22 +8,23 @@ import * as sfx from "./sfx.js";
 import { $, coins, toast } from "./ui.js";
 
 // 獎勵（§6.2，草案）：沒有每天上限
-export const DAILY_BASE = 150, DAILY_PER = 30, DAILY_PERFECT = 150;   // 2026-12-07 調高（使用者：存檔是自己的，進度可以快一點）
-export const STREAK_PER = 6, STREAK_EVERY = 5, STREAK_BONUS = 20;
-export const FAST_PER = 3, FAST_TIME = 60, FAST_PENALTY = 3;
+export const DAILY_BASE = 300, DAILY_PER = 60, DAILY_PERFECT = 300;   // 2026-12-10 再調高約 2.5 倍（使用者：賺錢太慢，想一直開卡包）
+export const STREAK_PER = 15, STREAK_EVERY = 5, STREAK_BONUS = 50;
+export const FAST_PER = 6, FAST_TIME = 60, FAST_PENALTY = 3;
 const TIME = { choice: 20, clue: 45, order: 30, estimate: 30 };   // 每題秒數
 const DIFF = { 1: "簡單", 2: "中等", 3: "困難" };
 const MODE = { daily: "每日挑戰", streak: "連勝挑戰", fast: "快問快答", camp: "闖關" };
 
 // ── 闖關（§6.6）：30 隊自由選；難度看已經過了幾關（每 5 關升一級，最多 6 級）；30 隊都過才開季後賽 ──
-const POST = [["wc", "外卡", 300], ["ds", "分區系列賽", 400], ["cs", "聯盟冠軍賽", 500], ["ws", "世界大賽", 800]];
+const POST = [["wc", "外卡", 750], ["ds", "分區系列賽", 1000], ["cs", "聯盟冠軍賽", 1250], ["ws", "世界大賽", 2000]];
 const PLAN = { 1: [1, 1, 1, 2, 2], 2: [1, 1, 1, 2, 2], 3: [1, 2, 2, 2, 3], 4: [1, 2, 2, 2, 3], 5: [2, 2, 3, 3, 3], 6: [2, 2, 3, 3, 3], ps: [2, 3, 3, 3, 3] };
 const camp = () => app.state.camp;
 const clearedTeams = () => DIVISIONS.flatMap(([, l]) => l).filter((a) => (camp().stars[a] || 0) > 0).length;
 const campLevel = () => Math.min(6, 1 + Math.floor(clearedTeams() / 5));
 const isPost = (id) => POST.some(([k]) => k === id);
 const postUnlocked = (id) => clearedTeams() >= 30 && POST.findIndex(([k]) => k === id) <= POST.filter(([k]) => (camp().stars[k] || 0) > 0).length;
-const firstPay = (lv) => 50 + 25 * (lv - 1);
+const firstPay = (lv) => 125 + 60 * (lv - 1);
+const STAR_LV = 25, STAR_POST = 125, THREE = 125, THREE_POST = 250;   // 闖關金幣（§6.6，2026-12-10 調高約 2.5 倍）
 const starStr = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 let campView = false;
 
@@ -102,7 +103,7 @@ function renderCamp() {
     <div class="camp-sum"><div><b>${n}</b>/30 隊</div><div>★ <b>${Object.values(st).reduce((a, b) => a + b, 0)}</b></div>
       <div>難度 <b>第 ${lv} 級</b><small>${lv < 6 ? `再過 ${toNext} 關升級` : "最高難度"}</small></div></div>
     <p class="hint">每關 5 題、都跟那一隊有關，答對 3 題過關（3 題 ★、4 題 ★★、全對 ★★★）。30 隊隨便選；難度看你已經過了幾關，重打舊關也照現在的難度。
-      現在第一次過關 ＋${firstPay(lv)}、每顆新星星 ＋${10 * lv}、第一次三星 ＋50。</p>
+      現在第一次過關 ＋${firstPay(lv)}、每顆新星星 ＋${STAR_LV * lv}、第一次三星 ＋${THREE}。</p>
     ${DIVISIONS.map(([d, list]) => `<h3 class="camp-div">${d} <small>${list.filter((a) => st[a]).length}/5</small></h3>
       <div class="camp-teams">${list.map(tile).join("")}</div>`).join("")}
     <h3 class="camp-div">季後賽 <small>${n >= 30 ? "整個聯盟混合出題、最難" : "30 隊都過關後開放"}</small></h3>
@@ -411,10 +412,10 @@ function finish() {
     // 闖關結算（§6.6）：答對 3/4/5 題＝1/2/3 星；第一次過關、新的星星、第一次三星才給金幣
     const right = S.right, stars = right >= 5 ? 3 : right >= 4 ? 2 : right >= 3 ? 1 : 0;
     const prev = camp().stars[stage] || 0, post = POST.find(([k]) => k === stage);
-    const lv = S.level, starPay = post ? 50 : 10 * lv;
+    const lv = S.level, starPay = post ? STAR_POST : STAR_LV * lv;
     if (stars && !prev) { const p = post ? post[2] : firstPay(lv); gain += p; lines.push(`第一次過關 ＋${p}`); }
     if (stars > prev) { gain += (stars - prev) * starPay; lines.push(`新星星 ×${stars - prev} ＋${(stars - prev) * starPay}`); }
-    if (stars === 3 && prev < 3) { const b = post ? 100 : 50; gain += b; lines.push(`第一次三星 ＋${b}`); }
+    if (stars === 3 && prev < 3) { const b = post ? THREE_POST : THREE; gain += b; lines.push(`第一次三星 ＋${b}`); }
     if (!lines.length) lines.push(stars ? `跟之前一樣 ${stars} 星，重打只有拿到新星星才給金幣` : "要答對 3 題才過關");
     camp().stars[stage] = Math.max(prev, stars);
     if (gain) addCoins(app.state, gain);

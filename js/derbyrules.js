@@ -3,7 +3,7 @@
 export const OUTS = 10;               // 一局 10 個出局數，全壘打不算出局
 export const MULT = { COMMON: 1, RARE: 1.2, LEGEND: 1.5, EMERALD: 1.8, BLACKGOLD: 2.2, ONEOFONE: 3 };   // 打者卡稀有度 → 金幣倍率
 export const PMULT = { COMMON: 0, RARE: 0.1, LEGEND: 0.2, EMERALD: 0.3, BLACKGOLD: 0.4, ONEOFONE: 0.5 }; // 投手卡稀有度 → 倍率再加
-export const PAY = { hr: 5, long: 2, longFt: 450, streak: 1, streakFrom: 3 };
+export const PAY = { hr: 12, long: 5, longFt: 450, streak: 3, streakFrom: 3 };   // 2026-12-10 調高約 2.5 倍（原本 5／2／1）
 export const LAG = 35;                // 畫面比實際慢一點（螢幕延遲），理想揮棒時刻往後挪
 export const LEVEL_EVERY = 5;         // 每 5 支全壘打升一級
 export const MAX_LEVEL = 6;

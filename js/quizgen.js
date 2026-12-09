@@ -29,6 +29,7 @@ function shuffle(arr, r) {
   return a;
 }
 const sample = (arr, k, r) => shuffle(arr, r).slice(0, k);
+const byIdx = (list, xs) => xs.slice().sort((a, b) => list.indexOf(a) - list.indexOf(b));   // 照排行順序排（解說用）
 // 把正確答案和錯的選項洗在一起，回傳 { options, answer }
 function mix(right, wrongs, r) {
   const options = shuffle([right, ...wrongs], r);
@@ -186,10 +187,11 @@ export function makeGen(D, owned = []) {
       const k = isH ? pick(["HR", "SB", "RBI", "H", "AVG", "OPS", "R"], r) : pick(["SO", "W", "SV", "ERA", "WHIP"], r);
       const list = byStat(isH ? hitterPool(k) : P.filter((p) => (k === "ERA" || k === "WHIP" ? p.q : true)), k);
       if (num(list[0][k]) === num(list[1][k])) return null;
-      const m = mix(list[0].n, sample(list.slice(1, 9), 3, r).map((x) => x.n), r);
+      const four = [list[0], ...sample(list.slice(1, 9), 3, r)];
+      const m = mix(list[0].n, four.slice(1).map((x) => x.n), r);
       return { key: `lead:${k}`, type: "choice", diff: 2,
         q: `2026 大聯盟${label(k)}最${better(k)}的是誰？${k === "AVG" || k === "OPS" ? "（規定打席以上）" : k === "ERA" || k === "WHIP" ? "（規定局數以上）" : ""}`, ...m,
-        explain: `${list[0].n}（${zh(list[0].t)}）${fmtv(k, list[0][k])}；第二名 ${list[1].n} ${fmtv(k, list[1][k])}。` };
+        explain: byStat(four, k).map((x) => `${x.n}（${zh(x.t)}）${fmtv(k, x[k])}`).join("、") + "。" };
     } },
     lineToPlayer: { levels: [2], team: true, gen: (r) => {
       const isH = r() < 0.6;
@@ -262,26 +264,29 @@ export function makeGen(D, owned = []) {
       const scope = pick(["MLB", "AL", "NL"], r);
       const list = ABBR.filter((a) => scope === "MLB" || T[a].lg === scope).sort((a, b) => T[b].w - T[a].w);
       if (T[list[0]].w === T[list[1]].w) return null;
-      const m = mix(zh(list[0]), sample(list.slice(1, 9), 3, r).map(zh), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1, 9), 3, r)]);
+      const m = mix(zh(list[0]), four.slice(1).map(zh), r);
       return { key: `wins:${scope}`, type: "choice", diff: 2, q: `2026 ${scope === "MLB" ? "大聯盟" : LG_ZH[scope]}勝場最多的是哪一隊？`, ...m,
-        explain: `${zh(list[0])} ${T[list[0]].w} 勝 ${T[list[0]].l} 敗；第二名${zh(list[1])} ${T[list[1]].w} 勝。` };
+        explain: four.map((a) => `${zh(a)} ${T[a].w} 勝 ${T[a].l} 敗`).join("、") + "。" };
     } },
     divChamp: { levels: [2], gen: (r) => {
       const div = pick([...new Set(ABBR.map((a) => T[a].div))], r);
       const list = ABBR.filter((a) => T[a].div === div).sort((a, b) => T[b].w - T[a].w);
       if (T[list[0]].w === T[list[1]].w) return null;
-      const m = mix(zh(list[0]), sample(list.slice(1), 3, r).map(zh), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1), 3, r)]);
+      const m = mix(zh(list[0]), four.slice(1).map(zh), r);
       return { key: `champ:${div}`, type: "choice", diff: 2, q: `哪一隊拿下 2026 ${div}冠軍？`, ...m,
-        explain: `${zh(list[0])} ${T[list[0]].w} 勝 ${T[list[0]].l} 敗；第二名${zh(list[1])} ${T[list[1]].w} 勝。` };
+        explain: four.map((a) => `${zh(a)} ${T[a].w} 勝 ${T[a].l} 敗`).join("、") + "。" };
     } },
     runs: { levels: [2], gen: (r) => {
       const [k, text, sign] = pick([["rs", "得分最多", 1], ["ra", "失分最少", -1], ["diff", "得失分差最大", 1]], r);
       const v = (a) => (k === "diff" ? T[a].rs - T[a].ra : T[a][k]);
       const list = ABBR.slice().sort((a, b) => sign * (v(b) - v(a)));
       if (v(list[0]) === v(list[1])) return null;
-      const m = mix(zh(list[0]), sample(list.slice(1, 10), 3, r).map(zh), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1, 10), 3, r)]);
+      const m = mix(zh(list[0]), four.slice(1).map(zh), r);
       return { key: `runs:${k}`, type: "choice", diff: 2, q: `2026 哪一隊${text}？`, ...m,
-        explain: `${zh(list[0])}：得 ${T[list[0]].rs} 分、失 ${T[list[0]].ra} 分；第二名${zh(list[1])}得 ${T[list[1]].rs}、失 ${T[list[1]].ra}。` };
+        explain: four.map((a) => `${zh(a)}${k === "rs" ? ` 得 ${T[a].rs} 分` : k === "ra" ? ` 失 ${T[a].ra} 分` : `（得 ${T[a].rs}、失 ${T[a].ra}）${v(a) > 0 ? "+" : ""}${v(a)}`}`).join("、") + "。" };
     } },
     clue4: { levels: [2], team: true, gen: (r) => clue(r, "four") },
 
@@ -352,9 +357,10 @@ export function makeGen(D, owned = []) {
       const [k, text] = pick([["home", "主場"], ["away", "客場"]], r);
       const list = ABBR.slice().sort((a, b) => T[b][k][0] - T[a][k][0]);
       if (T[list[0]][k][0] === T[list[1]][k][0]) return null;
-      const m = mix(zh(list[0]), sample(list.slice(1, 10), 3, r).map(zh), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1, 10), 3, r)]);
+      const m = mix(zh(list[0]), four.slice(1).map(zh), r);
       return { key: `ha:${k}`, type: "choice", diff: 3, q: `2026 哪一隊${text}贏最多場？`, ...m,
-        explain: `${zh(list[0])}${text} ${T[list[0]][k][0]} 勝 ${T[list[0]][k][1]} 敗；第二名${zh(list[1])} ${T[list[1]][k][0]} 勝。` };
+        explain: `${text}：` + four.map((a) => `${zh(a)} ${T[a][k][0]} 勝 ${T[a][k][1]} 敗`).join("、") + "。" };
     } },
     streak: { levels: [3], team: true, gen: (r) => {
       if (!focus && r() < 0.4) {
@@ -374,9 +380,10 @@ export function makeGen(D, owned = []) {
     oneRun: { levels: [3], gen: (r) => {
       const list = ABBR.slice().sort((a, b) => T[b].one[0] - T[a].one[0]);
       if (T[list[0]].one[0] === T[list[1]].one[0]) return null;
-      const m = mix(zh(list[0]), sample(list.slice(1, 10), 3, r).map(zh), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1, 10), 3, r)]);
+      const m = mix(zh(list[0]), four.slice(1).map(zh), r);
       return { key: "one", type: "choice", diff: 3, q: "2026 哪一隊在一分差的比賽贏最多場？", ...m,
-        explain: `${zh(list[0])}一分差 ${T[list[0]].one[0]} 勝 ${T[list[0]].one[1]} 敗；第二名${zh(list[1])} ${T[list[1]].one[0]} 勝。` };
+        explain: "一分差：" + four.map((a) => `${zh(a)} ${T[a].one[0]} 勝 ${T[a].one[1]} 敗`).join("、") + "。" };
     } },
     game: { levels: [3], team: true, gen: (r) => {
       const g = pick(focus ? D.games.filter((x) => x[1] === focus || x[2] === focus) : D.games, r), [d, a, h, ar, hr] = g;
@@ -660,9 +667,10 @@ export function makeGen(D, owned = []) {
       if (round && round !== "cs" && round !== "ws") return null;   // 整個季後賽的排行，到聯盟冠軍賽以後才出
       const isH = r() < 0.6, k = isH ? "HR" : "SO", list = (isH ? POST.hit : POST.pit).slice().sort((a, b) => (b[k] ?? 0) - (a[k] ?? 0));
       if (list.length < 4 || list[0][k] === list[1][k]) return null;
-      const m = mix(list[0].n, sample(list.slice(1, 10), 3, r).map((p) => p.n), r);
+      const four = byIdx(list, [list[0], ...sample(list.slice(1, 10), 3, r)]);
+      const m = mix(list[0].n, four.slice(1).map((p) => p.n), r);
       return { key: `post:lead:${k}`, type: "choice", q: `2026 季後賽誰的${isH ? "全壘打" : "三振"}最多？`, ...m,
-        explain: list.slice(0, 4).map((p) => `${p.n}（${zh(p.t)}）${p[k]}`).join("、") + `${isH ? " 支" : " 次"}。` };
+        explain: four.map((p) => `${p.n}（${zh(p.t)}）${p[k] ?? 0}`).join("、") + `${isH ? " 支" : " 次"}。` };
     } },
   };
   for (const [id, t] of Object.entries(P2)) G[id] = { ...t, gen: (...a) => (D.post ? t.gen(...a) : null) };
