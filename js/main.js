@@ -1,4 +1,4 @@
-// 啟動、切換頁面、上方列、設定（GAME_DESIGN.md §11：卡店／問答／圖鑑／設定）
+// 啟動、切換頁面、上方列、設定（GAME_DESIGN.md §11：卡店／問答／圖鑑／球場／設定）
 import { app } from "./app.js";
 import { fontsReady } from "./card.js";
 import { load, save, reset, importState, lockNewArt, setTierSizes, today } from "./store.js";
@@ -7,12 +7,13 @@ import { initShop, renderShop } from "./shop.js";
 import { initDex, renderDex, clearThumbs } from "./dex.js";
 import { initQuiz, renderQuiz, quizDoneToday } from "./quiz.js";
 import { initBinder, renderBinder } from "./binder.js";
+import { initPark, renderPark } from "./derby.js";
 import { loadTeams } from "./teams.js";
 import { tutorial } from "./tutorial.js";
 import { initScrollLock } from "./scrolllock.js";
 import { $, $$, coinIcon } from "./ui.js";
 
-const VIEWS = ["shop", "quiz", "dex", "settings", "binder"];
+const VIEWS = ["shop", "quiz", "dex", "park", "settings", "binder"];
 let current = "shop";
 
 async function init() {
@@ -33,6 +34,7 @@ async function init() {
   initDex();
   initQuiz();
   initBinder();
+  initPark();
   initSettings();
   initScrollLock();
   const v = location.hash.slice(1);
@@ -61,6 +63,7 @@ function refresh() {
   if (current === "dex") renderDex();
   if (current === "quiz") renderQuiz();
   if (current === "binder") renderBinder();
+  if (current === "park") renderPark();
   tutorial(current);
 }
 

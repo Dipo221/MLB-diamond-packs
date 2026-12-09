@@ -53,7 +53,7 @@ MLB-diamond-packs/
 │   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
 ├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
-├── js/main.js                ← 啟動、切換頁面（卡店／問答／圖鑑／設定）、上方列、設定
+├── js/main.js                ← 啟動、切換頁面（卡店／問答／圖鑑／球場／設定）、上方列、設定
 ├── js/store.js               ← 存檔（mdp-save-v2）、稀有度階梯、限量編號、卡包、金幣、賣卡
 ├── js/shop.js js/sell.js     ← 卡店（免費卡包、卡包櫃、機率）；賣卡確認、一鍵賣重複卡
 ├── js/dex.js                 ← 圖鑑（依球隊、空位）、卡片詳細、卡片等級說明
@@ -61,6 +61,7 @@ MLB-diamond-packs/
 ├── js/card.js js/pack.js     ← 卡面 canvas（含限量卡外觀）；開包動畫、限量卡動態特效
 ├── js/cardback.js            ← 卡背（網頁元素，分頁照卡的等級開放）
 ├── js/binder.js              ← 卡冊（九宮格、三種樣式每頁自選、編輯、整頁下載 PNG）
+├── js/derby.js js/derbyplay.js js/derbyrules.js ← 球場頁：全壘打大賽的選卡和紀錄；打擊畫面（canvas）；規則和金幣（不碰畫面，node 可以跑模擬）
 ├── js/tutorial.js js/teams.js js/ui.js js/app.js ← 新手引導；中文隊名與分區；共用小工具；共用狀態
 └── local-gpu/                ← ComfyUI 安裝與 Z-Image 生圖腳本
 ```
@@ -190,4 +191,6 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-07：問答第 2 階段（GAME_DESIGN §6.4）：`fetch_quiz_extra.py` 抓主力 593 位的生日、國籍、身高、初登場、選秀、大聯盟獎項、逐月、球種，和 2026 季後賽 11 組系列賽、季後賽個人成績、各大獎得主；新題型 18 種（國籍、年齡、身高、新人、初登場、選秀、2026 得主、明星賽、得獎次數、主要球種、球速、哪個月、世界大賽冠軍、系列賽、橫掃、季後賽比分、季後賽排行）；線索題多「來自哪個國家」；闖關季後賽 4 關前 3 題出那一輪的真實季後賽題目。每日挑戰 12/8 起才出新題型。
 - 2026-12-07：Antigravity 測試生圖額度時成功擠出 1 張完成第 70 位 `zach-neto`（`gemini-01.png`，附臉部參考照、紅衣白褲＋正面斜角右打擊球瞬間，檢查無字無隊徽通過並已跑 `build_cards.py`），累計進度 **70 / 150**（還差 80 位）；但接著畫第 71 位 `ranger-suarez` 立刻再度觸發同一個週額度上限（HTTP 429，剩餘 **97 小時 18 分**，仍為 **2026-12-11 18:01** 重置）暫停。
 - 2026-12-07：卡冊完成（GAME_DESIGN §4.8）：圖鑑「📒 卡冊」進入；3×3 九宮格、頁數不限、每頁自己的標題；三種樣式每頁自選（A 皮革活頁夾、B 米色剪貼簿〔預設〕、C 深色展示框；使用者：三種都做讓玩家切換）；編輯模式可換位置、拿掉、刪頁；點卡開卡片詳細；整頁下載 PNG；賣掉的卡自動拿出卡冊。存檔 `state.binder`。
+- 2026-12-09：球場頁＋全壘打大賽（GAME_DESIGN §12.1）：上方第 5 頁「球場」；選打者卡（力量看全壘打數、準度看 OPS）和餵球投手（控球看 WHIP，可以不選＝發球機），稀有度只影響金幣倍率；捕手視角 canvas，點螢幕揮棒（pointerdown 算時機），10 個出局數；第一次玩先練 3 球。紀錄存在 `state.derby`，卡片詳細也看得到。自動測試用 `?dbytest` 開 `window.__dby`。
+- 2026-12-09：使用者要試 ChatGPT 網頁版手動畫：`gemini_prompts.py --chatgpt` 產生 `art/提示詞_給ChatGPT.md`（從卡池**最後面**往前取 10 位，跟 Antigravity 從前面畫不重疊），存成 `art/<slug>/gpt-01.*`。**Antigravity 畫之前先看該球員資料夾有沒有 `gpt-01`，有就跳過。**
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

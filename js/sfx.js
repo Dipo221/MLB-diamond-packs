@@ -125,3 +125,61 @@ export function tick() {
   if (!a) return;
   tone(1200, 0, 0.05, 0.05, "square");
 }
+
+// ── 全壘打大賽（GAME_DESIGN.md §12.1）──
+let noiseBuf = null;
+function noise(a) {
+  if (!noiseBuf) {
+    noiseBuf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const src = a.createBufferSource();
+  src.buffer = noiseBuf;
+  return src;
+}
+// 一段濾過的雜訊：type 濾波、f 頻率（可以是 [起, 迄] 滑音）、vol 音量、dur 秒
+function burst(a, { type = "bandpass", f = 1000, q = 1, vol = 0.3, dur = 0.2, at = 0, attack = 0.005 }) {
+  const t = a.currentTime + at;
+  const src = noise(a), flt = a.createBiquadFilter(), g = a.createGain();
+  flt.type = type; flt.Q.value = q;
+  const [f0, f1] = Array.isArray(f) ? f : [f, f];
+  flt.frequency.setValueAtTime(f0, t);
+  if (f1 !== f0) flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(flt).connect(g).connect(a.destination);
+  src.start(t, Math.random());
+  src.stop(t + dur + 0.05);
+}
+// 擊球：清脆的「鏘」；完美時多一聲低音
+export function batCrack(perfect = false) {
+  const a = ac();
+  if (!a) return;
+  burst(a, { type: "highpass", f: 1800, vol: perfect ? 0.9 : 0.6, dur: 0.09 });
+  burst(a, { type: "bandpass", f: 3200, q: 4, vol: 0.35, dur: 0.16 });
+  tone(perfect ? 880 : 620, 0, 0.12, 0.12, "triangle");
+  if (perfect) tone(110, 0, 0.3, 0.3, "sine");
+}
+// 歡呼：觀眾的聲浪慢慢起來再退下去
+export function cheer(big = false) {
+  const a = ac();
+  if (!a) return;
+  const dur = big ? 2.6 : 1.8;
+  burst(a, { type: "bandpass", f: [700, 1100], q: 0.5, vol: big ? 0.32 : 0.22, dur, attack: 0.35 });
+  burst(a, { type: "bandpass", f: [1600, 2400], q: 0.8, vol: big ? 0.16 : 0.1, dur: dur * 0.9, attack: 0.4 });
+}
+// 揮棒的風聲
+export function whoosh() {
+  const a = ac();
+  if (!a) return;
+  burst(a, { type: "bandpass", f: [400, 1500], q: 1.2, vol: 0.18, dur: 0.18, attack: 0.04 });
+}
+// 球進捕手手套
+export function mitt() {
+  const a = ac();
+  if (!a) return;
+  burst(a, { type: "lowpass", f: 900, vol: 0.5, dur: 0.07 });
+  tone(140, 0, 0.12, 0.2, "sine");
+}

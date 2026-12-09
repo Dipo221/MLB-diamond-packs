@@ -274,7 +274,9 @@ export function openDetail(card, insts, sel, startRole = "B") {
     busy = false;
   };
   const sorted = insts.slice().sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.serial - b.serial);
+  const dby = app.state.derby?.per[card.id];   // 全壘打大賽（§12.1）的紀錄
   side.innerHTML = `<h3>${card.name}</h3><div class="hint">${zh(card.team)} · ${card.pos} · 可守 ${card.eligible.join(" / ")}</div>
+    ${dby ? `<div class="hint dby-rec">⚾ 全壘打大賽：最多 ${dby[0]} 轟 · 最遠 ${dby[1]} ft</div>` : ""}
     <ul class="copies">${sorted.map((i) => `<li data-serial="${i.serial}"><span class="r-${i.rarity}">
       ${i.fav ? '<i class="fav-mark">♥</i>' : ""}${no(i.serial)} · ${TIER[i.rarity].zh}${edLabel(i) ? ` ${edLabel(i)}` : ""}</span>
       <span class="sky-name">${SKY[i.sky]}${ver(card, i)} · ${i.date}</span></li>`).join("")}</ul>
