@@ -193,5 +193,6 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-07：卡冊完成（GAME_DESIGN §4.8）：圖鑑「📒 卡冊」進入；3×3 九宮格、頁數不限、每頁自己的標題；三種樣式每頁自選（A 皮革活頁夾、B 米色剪貼簿〔預設〕、C 深色展示框；使用者：三種都做讓玩家切換）；編輯模式可換位置、拿掉、刪頁；點卡開卡片詳細；整頁下載 PNG；賣掉的卡自動拿出卡冊。存檔 `state.binder`。
 - 2026-12-09：球場頁＋全壘打大賽（GAME_DESIGN §12.1）：上方第 5 頁「球場」；選打者卡（力量看全壘打數、準度看 OPS）和餵球投手（控球看 WHIP，可以不選＝發球機），稀有度只影響金幣倍率；捕手視角 canvas，點螢幕揮棒（pointerdown 算時機），10 個出局數；第一次玩先練 3 球。紀錄存在 `state.derby`，卡片詳細也看得到。自動測試用 `?dbytest` 開 `window.__dby`（`__dby.skip()` 跳過開場）。
 - 2026-12-09：全壘打大賽畫面改版（GAME_DESIGN §12.1 畫面和音效）：外野看台＋大螢幕是插畫 `art/_park/stadium-night.jpg`（提示詞和圖上量好的位置在 `art/_park/README.md`，程式裡是 `derbyplay.js` 的 `STADIUM`，換圖要重量）；打者背影印名字背號、投手印隊名背號；開場 VS、大螢幕、全壘打鏡頭、煙火、金幣飛行。
+- 2026-12-10：全壘打大賽時機放寬、出局種類變多（平飛、滾地、內野高飛、界外）、自動校正早晚（GAME_DESIGN §12.1）。校正值存在 localStorage `mdp-derby-cal`（每支手機自己的，不在存檔裡）。打者握棒照主審視角照片調：雙手在頭旁邊離本壘遠的那側，抬起手肘那隻手握上面。
 - 2026-12-09：使用者要試 ChatGPT 網頁版手動畫：`gemini_prompts.py --chatgpt` 產生 `art/提示詞_給ChatGPT.md`（從卡池**最後面**往前取 10 位，跟 Antigravity 從前面畫不重疊），存成 `art/<slug>/gpt-01.*`。**Antigravity 畫之前先看該球員資料夾有沒有 `gpt-01`，有就跳過。**
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

@@ -18,11 +18,12 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const INK = "#10131a";
 
 const CALL = {
-  hr: "全壘打！", fly: "深遠飛球，接殺出局", foul: "界外球，出局", ground: "滾地球，出局", miss: "揮空，出局",
+  hr: "全壘打！", fly: "深遠飛球，接殺出局", line: "平飛球，被接殺", pop: "內野高飛，出局", foul: "界外球，出局", ground: "滾地球，出局", miss: "揮空，出局",
   chase: "追打壞球，出局", looking: "好球沒揮，出局", ball: "壞球，不算",
 };
-const SHOW = { hr: 2700, fly: 1800, ball: 950 };   // 結果停留多久（其他 1250）
-const CONTACT = new Set(["hr", "fly", "foul", "ground", "chase"]);
+const SHOW = { hr: 2700, fly: 1800, line: 1400, pop: 1600, ball: 950 };   // 結果停留多久（其他 1250）
+const CONTACT = new Set(["hr", "fly", "line", "pop", "foul", "ground", "chase"]);
+const FAR = new Set(["hr", "fly", "line"]);   // 大螢幕會跑距離的
 const STOP = { perfect: 110, hr: 70, other: 45 };  // 擊中瞬間停一下（毫秒）
 // 全壘打的光尾（LEGEND 以上有顏色，其他是淡淡的白線）和煙火顏色
 const TRAIL = { LEGEND: "242,201,76", EMERALD: "95,240,164", BLACKGOLD: "246,215,122", ONEOFONE: "rainbow" };
@@ -344,7 +345,7 @@ export function playDerby(o) {
     ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
     ctx.fillStyle = "#07111f"; ctx.fillRect(x0, y0, w, h);
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const r = P?.res, hit = r && P.path && t >= P.hitAt && (r.kind === "hr" || r.kind === "fly");
+    const r = P?.res, hit = r && P.path && t >= P.hitAt && FAR.has(r.kind);
     if (hit) {
       const u = clamp((t - P.hitAt - P.stop) / P.path.dur, 0, 1);
       if (r.kind === "hr" && u >= 1) {
@@ -478,7 +479,7 @@ export function playDerby(o) {
   // 球衣是球隊顏色，背後印名字（弧形）和背號；揮棒轉身時字會被壓扁
   function drawBatter(sp) {
     const m = side === "R" ? 1 : -1, L = BL, bw = BW;
-    const Hb = zh / 0.43, fx = cx - m * zw * 1.22, fy = py + H * 0.012;
+    const Hb = zh / 0.43, fx = cx - m * zw * 1.08, fy = py + H * 0.012;   // 腳的位置（再往外，抬起的手肘會被手機螢幕切掉）
     const Q = (u, v) => [fx + m * u * Hb, fy - v * Hb];
     const ow = Math.max(1.5, Hb * 0.0075), off = Hb * 0.022;
     const t = clamp(sp, 0, 1);
@@ -523,12 +524,25 @@ export function playDerby(o) {
       ctx.fillStyle = L.trim;
       ctx.beginPath(); ctx.ellipse(...Q(fu + 0.02, 0.036), 0.03 * Hb, 0.008 * Hb, 0, 0, Math.PI * 2); ctx.fill();
     }
-    // 手：預備（後肩旁）→ 掃過好球帶 → 收棒（前肩上方）；手肘跟著動
-    const hand = path3([-0.05, 0.83], [0.24, 0.6], [0.1, 0.86]);
-    const fe = path3([0.06, 0.69], [0.2, 0.66], [0.22, 0.8]);
-    const re = path3([-0.23, 0.72], [0.03, 0.62], [-0.06, 0.78]);
-    const FS = [0.135 * bw + turn, 0.765], RS = [-0.13 * bw + turn, 0.765];
-    part(strip([FS, fe, hand], [0.075, 0.062, 0.05]), L.sleeve);   // 前面那隻手（大半被身體擋住）
+    // 手（參考主審視角的照片）：預備時雙手舉在頭旁邊、離本壘遠的那一側，球棒往後上方斜；
+    // 上面那隻手的手肘抬高、朝離本壘遠的那邊，下面那隻手斜過胸前握在下面
+    // → 掃過好球帶（球棒指向本壘）→ 收棒時手到靠本壘那側的肩膀上方、球棒繞到身後；手肘跟著動
+    const HP = [[-0.06, 0.84], [0.24, 0.6], [0.1, 0.86]], ANG0 = 120;
+    const hand = path3(...HP);   // 下面那隻手（握在握把尾端）
+    // 球棒：角度從 u 軸算、往上為正；預備時往後上方斜，掃過時水平指向本壘，收棒時繞到身後（往畫面裡縮短）
+    let ang, len = 0.45;
+    if (t <= 0.45) ang = lerp(ANG0, 0, s1);
+    else { ang = lerp(0, 165, s2); len *= 1 - 0.55 * Math.sin(Math.min(s2 * 1.4, 1) * Math.PI / 2) + 0.25 * s2; }
+    const ar = (ang * Math.PI) / 180;
+    const end = [hand[0] + Math.cos(ar) * len, hand[1] + Math.sin(ar) * len];
+    const grip = (0.05 * len) / 0.45;
+    const handTop = [hand[0] + Math.cos(ar) * grip, hand[1] + Math.sin(ar) * grip];   // 上面那隻手
+    const eTop = path3([-0.25, 0.76], [0.03, 0.62], [-0.06, 0.78]);   // 上手的手肘：預備時抬高往外，擊球時收在身邊
+    const eBot = path3([0.05, 0.69], [0.2, 0.66], [0.22, 0.8]);       // 下手的手肘：預備時斜過胸前，擊球時往本壘伸直
+    const ST = [-0.13 * bw + turn, 0.765], SB = [0.135 * bw + turn, 0.765];   // 上手的肩膀（離本壘遠）、下手的肩膀（靠本壘）
+    // 下面那隻手大半在身體前面被擋住，先畫
+    part(strip([SB, eBot, hand], [0.075, 0.062, 0.05]), L.sleeve);
+    part(strip([SB, mixP(SB, eBot, 0.5)], [0.088, 0.078]), L.jersey);
     // 身體（球衣背面）
     const curve = (a, c, e, n = 5) => Array.from({ length: n }, (_, i) => {   // 二次曲線上的點（圓圓的肩膀）
       const k = (i + 1) / n;
@@ -569,9 +583,9 @@ export function playDerby(o) {
     ctx.restore();
     // 皮帶
     part([[-0.102 * bw + turn, 0.468], [0.106 * bw + turn, 0.468], [0.108 * bw + turn, 0.502], [-0.104 * bw + turn, 0.502]], "#17191f", "#17191f");
-    // 後面那隻手（短袖＋長袖內衣）
-    part(strip([RS, re, hand], [0.078, 0.064, 0.05]), L.sleeve);
-    part(strip([RS, mixP(RS, re, 0.5)], [0.09, 0.08]), L.jersey);
+    // 上面那隻手（短袖＋長袖內衣），從背後看得到
+    part(strip([ST, eTop, handTop], [0.078, 0.064, 0.05]), L.sleeve);
+    part(strip([ST, mixP(ST, eTop, 0.5)], [0.09, 0.08]), L.jersey);
     // 脖子（黑影）、頭盔（隊色、亮面反光、帽簷朝本壘）
     const hx = 0.03 + turn * 1.4, hv = 0.875;
     poly([[hx - 0.035, 0.795], [hx + 0.035, 0.795], [hx + 0.03, 0.85], [hx - 0.03, 0.85]]); ctx.fillStyle = INK; ctx.fill();
@@ -585,19 +599,14 @@ export function playDerby(o) {
     helmet(); ctx.strokeStyle = INK; ctx.lineWidth = ow; ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,.6)";
     ctx.beginPath(); ctx.ellipse(hX - 0.03 * Hb, hY - 0.032 * Hb, 0.024 * Hb, 0.011 * Hb, -0.55, 0, Math.PI * 2); ctx.fill();
-    // 球棒：角度從 u 軸算、往上為正；預備時往上偏後，掃過時水平指向本壘，收棒時繞到身後（往畫面裡縮短）
-    let ang, len = 0.45;
-    if (t <= 0.45) ang = lerp(112, 0, s1);
-    else { ang = lerp(0, 165, s2); len *= 1 - 0.55 * Math.sin(Math.min(s2 * 1.4, 1) * Math.PI / 2) + 0.25 * s2; }
-    const ar = (ang * Math.PI) / 180;
-    const end = [hand[0] + Math.cos(ar) * len, hand[1] + Math.sin(ar) * len];
+    // 球棒
     const [x1, y1] = Q(...hand), [x2, y2] = Q(...end);
     const dx = x2 - x1, dy = y2 - y1, BLn = Math.hypot(dx, dy) || 1, nx2 = -dy / BLn, ny2 = dx / BLn;
     const w1 = 0.011 * Hb, w2 = 0.027 * Hb;
     if (t > 0.15 && t < 0.62) {   // 揮棒的殘影
       ctx.fillStyle = "rgba(255,255,255,.16)";
-      const pa = Math.max(0, t - 0.12), e = easeOut(Math.min(pa / 0.45, 1)), ap = (lerp(112, 0, e) * Math.PI) / 180;
-      const hp = mixP([-0.05, 0.83], [0.24, 0.6], e);
+      const pa = Math.max(0, t - 0.12), e = easeOut(Math.min(pa / 0.45, 1)), ap = (lerp(ANG0, 0, e) * Math.PI) / 180;
+      const hp = mixP(HP[0], HP[1], e);
       const [x3, y3] = Q(hp[0] + Math.cos(ap) * 0.45, hp[1] + Math.sin(ap) * 0.45);
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fill();
     }
@@ -617,8 +626,8 @@ export function playDerby(o) {
     ctx.beginPath(); ctx.moveTo(lerp(x1, x2, 0.5) + nx2 * w2 * 0.35, lerp(y1, y2, 0.5) + ny2 * w2 * 0.35); ctx.lineTo(x2 + nx2 * w2 * 0.4, y2 + ny2 * w2 * 0.4); ctx.stroke();
     // 打擊手套（球隊第二色）
     ctx.fillStyle = L.trim; ctx.strokeStyle = INK; ctx.lineWidth = ow;
-    for (const k of [0, 0.09]) {
-      ctx.beginPath(); ctx.arc(lerp(x1, x2, k), lerp(y1, y2, k), 0.026 * Hb, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    for (const h2 of [hand, handTop]) {   // 下手先、上手後（上手壓在上面）
+      ctx.beginPath(); ctx.arc(...Q(...h2), 0.026 * Hb, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
   }
 
@@ -639,6 +648,8 @@ export function playDerby(o) {
   let mode = o.practice ? "practice" : "game";
   let G, P = null, practiceLeft = 3, swingAt = -1e9, paused = false, over = false, raf = 0, last = now();
   let particles = [], trail = [], flashes = [], tipUntil = 0, shownCoins = 0, intro = true;
+  // 自動校正（GAME_DESIGN §12.1）：這支手機上玩家揮速球的平均早晚，理想時刻往那邊挪
+  let cal = clamp(+localStorage.getItem("mdp-derby-cal") || 0, -R.CAL.max, R.CAL.max);
   const before = { per: [...(state.derby.per[o.bCard.id] || [0, 0])], hr: state.derby.best.hr, ft: state.derby.best.ft };
   const resetRound = () => { G = { outs: 0, hr: 0, streak: 0, coins: 0, best: 0, n: 0 }; shownCoins = 0; hud(); };
 
@@ -674,7 +685,7 @@ export function playDerby(o) {
     const brk = pc.type === "CU" ? (throwH === "L" ? -1 : 1) * 0.3 * zw : 0;
     P = { ...pc, t0, tRel: t0 + pc.windup, X0, Y0, Xt, Yt, arc, brk, res: null, stop: 0 };
     P.tArr = P.tRel + P.T;
-    P.ideal = P.tArr + R.LAG;
+    P.ideal = P.tArr + R.LAG + cal;
     P.giveUp = P.ideal + R.giveUpAfter(b, pc.lv);
     trail = [];
     hideCall();
@@ -696,7 +707,12 @@ export function playDerby(o) {
     if (ts < P.tRel) return;   // 還沒放球：不算
     swingAt = ts;
     sfx.whoosh();
-    resolve(ts - P.ideal);
+    const e = ts - P.ideal;
+    resolve(e);
+    if (P.type === "FF" && !P.ball && Math.abs(e) < R.CAL.within) {
+      cal = R.calStep(cal, e);
+      localStorage.setItem("mdp-derby-cal", String(Math.round(cal)));
+    }
     if (mode === "game" && G.n <= 2) tip("");
   }
 
@@ -707,7 +723,7 @@ export function playDerby(o) {
     if (CONTACT.has(res.kind)) {
       P.hitAt = Math.max(t + 80, P.tArr - 10);
       P.stop = res.perfect ? STOP.perfect : res.kind === "hr" ? STOP.hr : STOP.other;
-      P.shake = res.perfect ? 7 : res.kind === "hr" ? 4 : res.kind === "fly" ? 2 : 0;
+      P.shake = res.perfect ? 7 : res.kind === "hr" ? 4 : res.kind === "fly" || res.kind === "line" ? 2 : 0;
       const pull = side === "R" ? -1 : 1;
       const w = R.windows(b, P.lv);
       P.dir = clamp(clamp(-(e ?? 0) / w.good, -1.2, 1.2) * pull * 0.8 + (rnd() - 0.5) * (res.kind === "hr" ? 0.9 : 0.35), -1.1, 1.1);
@@ -753,7 +769,7 @@ export function playDerby(o) {
       sfx.cheer(r.perfect || r.ft >= R.PAY.longFt);
       navigator.vibrate?.([30, 50, 60]);
     } else {
-      call(CALL[r.kind], [r.kind === "fly" ? `${r.ft} ft` : "", timing, pitch].filter(Boolean).join(" · "), r.out ? "out" : "ok");
+      call(CALL[r.kind], [r.ft ? `${r.ft} ft` : "", timing, pitch].filter(Boolean).join(" · "), r.out ? "out" : "ok");
     }
     if (CONTACT.has(r.kind)) { sfx.batCrack(!!r.perfect); if (r.kind !== "hr") navigator.vibrate?.(15); }
     if (P.levelUp) tip(`第 ${P.levelUp} 級：球速變快、變化球變多了！`, 2200);
@@ -878,6 +894,12 @@ export function playDerby(o) {
         C = [lerp(x0, E[0], 0.5), H * (0.02 - 0.08 * hi)]; dur = 1500; r1 = 0.16;
       } else if (r.kind === "fly") {
         E = [cx + d * W * 0.26, wallB + H * 0.05]; C = [lerp(x0, E[0], 0.5), H * 0.02]; dur = 1500; r1 = 0.22;
+      } else if (r.kind === "line") {   // 平飛球：又低又快，落在外野（打得越遠越靠近全壘打牆）
+        const k = clamp((r.ft - 190) / 180, 0, 1);
+        E = [cx + d * W * 0.3, lerp(wallB + H * 0.11, wallB + H * 0.02, k)];
+        C = [lerp(x0, E[0], 0.5), lerp(y0, E[1], 0.5) - H * (0.05 + 0.05 * k)]; dur = 650 + 400 * k; r1 = lerp(0.45, 0.24, k);
+      } else if (r.kind === "pop") {    // 內野高飛：往上衝很高，掉回內野
+        E = [cx + d * W * 0.12, my + H * 0.04]; C = [lerp(x0, E[0], 0.5), -H * 0.2]; dur = 1500; r1 = 0.4;
       } else if (r.kind === "foul") {
         const s = Math.sign(d || 1);
         E = [cx + s * W * 0.75, H * 0.2]; C = [cx + s * W * 0.3, H * 0.35]; dur = 650; r1 = 0.5;
@@ -887,7 +909,8 @@ export function playDerby(o) {
       P.path = { x0, y0, E, C, dur, r1 };
     }
     const { x0, y0, E, C, dur, r1 } = P.path;
-    const u = clamp((t - P.hitAt - P.stop) / dur, 0, 1), v = r.kind === "ground" || r.kind === "chase" ? u : easeOut(u);
+    const u = clamp((t - P.hitAt - P.stop) / dur, 0, 1);
+    const v = r.kind === "ground" || r.kind === "chase" || r.kind === "pop" ? u : r.kind === "line" ? 1 - (1 - u) ** 1.6 : easeOut(u);
     const x = (1 - v) ** 2 * x0 + 2 * (1 - v) * v * C[0] + v * v * E[0];
     let y = (1 - v) ** 2 * y0 + 2 * (1 - v) * v * C[1] + v * v * E[1];
     if (r.kind === "ground" || r.kind === "chase") y -= Math.abs(Math.sin(u * Math.PI * 3)) * H * 0.03 * (1 - u);
@@ -1127,7 +1150,7 @@ export function playDerby(o) {
 
   // 自動測試用（網址有 ?dbytest 才開）：讀目前這一球的時間，遊戲本身不會用到
   if (location.search.includes("dbytest")) {
-    window.__dby = { get P() { return P; }, get G() { return G; }, get mode() { return mode; }, get intro() { return intro; }, skip: () => endIntro() };
+    window.__dby = { get P() { return P; }, get G() { return G; }, get mode() { return mode; }, get intro() { return intro; }, get cal() { return cal; }, skip: () => endIntro() };
   }
   resetRound();
   layout();
