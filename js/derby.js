@@ -4,7 +4,7 @@ import { RANK, TIER, save } from "./store.js";
 import { dexThumb } from "./dex.js";
 import { zh } from "./teams.js";
 import * as R from "./derbyrules.js";
-import { playDerby } from "./derbyplay.js";
+import { playDerby, preloadDerbyArt } from "./derbyplay.js";
 import { $, modal, shortName, coins } from "./ui.js";
 
 const isPitcher = (c) => c.pos === "SP" || c.pos === "RP";
@@ -94,13 +94,14 @@ export function renderPark() {
     return;
   }
   const { h, p } = cur;
+  preloadDerbyArt();   // 先把球場插畫載起來，按開始時就不用等
   const mult = R.multOf(h.inst.rarity, p?.inst.rarity);
   const rec = recOf(h.card.id);
   const nm = (pid) => (app.byId.get(pid) ? shortName(app.byId.get(pid).name) : "");
   const top = Object.entries(d.per).filter(([pid]) => app.byId.has(+pid)).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]).slice(0, 10);
   root.innerHTML = `${head}
     <div class="dby-box">
-      <div class="dby-title"><span class="ico">⚾</span><div><b>全壘打大賽</b>
+      <div class="dby-title"><div><b>全壘打大賽</b>
         <small>看準時機點螢幕揮棒。10 個出局數，打成全壘打不算出局，打越多金幣越多</small></div></div>
       <div class="dby-sel">
         <button class="dby-slot" data-act="pickB"><div class="th" id="thB"></div>

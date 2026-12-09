@@ -183,3 +183,20 @@ export function mitt() {
   burst(a, { type: "lowpass", f: 900, vol: 0.5, dur: 0.07 });
   tone(140, 0, 0.12, 0.2, "sine");
 }
+// 煙火：低沉的「砰」，接著劈哩啪啦
+export function fireworks(n = 2) {
+  const a = ac();
+  if (!a) return;
+  for (let i = 0; i < n; i++) {
+    const at = i * 0.22;
+    burst(a, { type: "lowpass", f: [600, 110], vol: 0.45, dur: 0.4, at });
+    for (let k = 0; k < 7; k++) burst(a, { type: "highpass", f: 2800 + Math.random() * 2600, vol: 0.1, dur: 0.05, at: at + 0.28 + Math.random() * 0.5 });
+  }
+}
+// 金幣飛進右上角
+export function coinIn() {
+  const a = ac();
+  if (!a) return;
+  tone(1318.5, 0, 0.09, 0.09, "triangle");
+  tone(1760, 0.07, 0.16, 0.09, "triangle");
+}
