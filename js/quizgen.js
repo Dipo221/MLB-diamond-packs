@@ -388,18 +388,9 @@ export function makeGen(D, owned = []) {
     game: { levels: [3], team: true, gen: (r) => {
       const g = pick(focus ? D.games.filter((x) => x[1] === focus || x[2] === focus) : D.games, r), [d, a, h, ar, hr] = g;
       if (ar === hr) return null;
-      if (r() < 0.5) {
-        return { key: `game:${d}:${a}:${h}`, type: "choice", diff: 3, q: `2026 年 ${md(d)}，${zh(a)}到${zh(h)}的主場比賽，誰贏？`,
-          options: [zh(a), zh(h)], answer: ar > hr ? 0 : 1, explain: `${zh(a)} ${ar}：${hr} ${zh(h)}。` };
-      }
-      const wrong = new Set();
-      for (const [x, y] of shuffle([[ar + 1, hr], [ar, hr + 1], [hr, ar], [ar + 2, hr + 1], [Math.max(ar - 1, 0), hr], [ar, Math.max(hr - 1, 0)]], r)) {
-        if ((x !== ar || y !== hr) && x !== y) wrong.add(`${x}：${y}`);
-        if (wrong.size === 3) break;
-      }
-      const m = mix(`${ar}：${hr}`, [...wrong], r);
-      return { key: `score:${d}:${a}:${h}`, type: "choice", diff: 3, q: `2026 年 ${md(d)}，${zh(a)}（客）對${zh(h)}（主）的比分是？`, ...m,
-        explain: `${zh(a)} ${ar}：${hr} ${zh(h)}，${ar > hr ? zh(a) : zh(h)}贏。` };
+      r();   // 原本這裡抽「問誰贏」還是「問比分」；2026-12-10 使用者：隨便一天的比分太難，例行賽只問誰贏（季後賽比分照舊，postGame）
+      return { key: `game:${d}:${a}:${h}`, type: "choice", diff: 3, q: `2026 年 ${md(d)}，${zh(a)}到${zh(h)}的主場比賽，誰贏？`,
+        options: [zh(a), zh(h)], answer: ar > hr ? 0 : 1, explain: `${zh(a)} ${ar}：${hr} ${zh(h)}，${ar > hr ? zh(a) : zh(h)}贏。` };
     } },
     opener: { levels: [3], team: true, gen: (r) => {
       const a = teamOf(r), o = T[a].opener;
