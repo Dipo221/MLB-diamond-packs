@@ -214,7 +214,8 @@ def prompt(c, k, bio=None):
                               if hand == "LEFT" else "") + ")")
         action = action.format(front=front, back=back)
         camera = camera.format(num=num)
-        gear = f"black batting gloves, plain {color(dark)} batting helmet with NO logo"
+        helmet = CAP.get(c["team"], dark)  # 頭盔跟帽子同色（紅人、國民、費城人等是紅頭盔）；金鶯那種整句描述的仍用深隊色
+        gear = f"black batting gloves, plain {color(helmet if helmet.startswith('#') else dark)} batting helmet with NO logo"
     head = "cap" if pitcher else "helmet"
     jersey, pants, socks = UNIFORMS[c["team"]]
     num_on = "" if "number on the back only" in jersey else f", jersey number {num} in {num_color}"
@@ -239,11 +240,20 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the {head}, {"glove, " if pitcher else ""}jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number {num}."""
 
 
+# ChatGPT 預設會整張鋪滿網點、加紙張顆粒，跟系列不像（2026-12-09 使用者試菊池）→ 額外要求乾淨平塗
+GPT_EXTRA = """
+
+IMPORTANT style correction: keep it CLEAN like Image 1. Smooth, flat, bright color fills with bold clean black outlines. Use halftone dots only lightly, inside shadow areas and the sky; do NOT cover the skin, face, uniform and grass with dots. No grainy paper texture, no print noise, no distressed or sepia filter."""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slugs", nargs="*", help="指定球員 slug；不給就用還沒畫的最後幾位")
     ap.add_argument("--last", type=int, default=10)
+    ap.add_argument("--chatgpt", action="store_true", help="改產生給 ChatGPT 網頁版的版本（照片用本機的、存成 gpt-01）")
     args = ap.parse_args()
+    out = ROOT / "art" / "提示詞_給ChatGPT.md" if args.chatgpt else OUT
+    fname = "gpt-01" if args.chatgpt else "gemini-01"
     cards = json.loads((ROOT / "data" / "cards.json").read_text(encoding="utf-8"))["cards"]
     todo = [c for c in cards if not c["art"] or c["provisional"]]
     if args.slugs:
@@ -262,20 +272,49 @@ def main():
     make_swatch()
     bio = fetch_bio(c["id"] for c in pick)
 
-    lines = ["# 提示詞：用 Gemini App 手動畫插畫",
+    if args.chatgpt:
+        lines = ["# 提示詞：用 ChatGPT 網頁版手動畫插畫",
+                 "",
+                 f"由 `scripts/gemini_prompts.py --chatgpt` 產生（不要手改，要改就改腳本再重跑）。共 {len(pick)} 位，"
+                 "從卡池最後一位往前排（Antigravity 從前面畫，兩邊不會撞到）。",
+                 "",
+                 "## 每一位的步驟",
+                 "",
+                 "1. ChatGPT 開一個**新對話**（每位都開新的，才不會混到上一位的長相、球衣或姿勢）。",
+                 "2. 上傳 **2 張圖**，順序不要錯：",
+                 f"   - 第 1 張：畫風樣本 `{SWATCH}`（每位都用這張）。",
+                 "   - 第 2 張：球員照片 `art/_reference/photos/<slug>.jpg`（每位下面有寫是哪個檔案）。",
+                 "3. 貼上該球員的整段提示詞（灰色框裡全部），送出。",
+                 "4. 下載圖片，存成該球員下面寫的檔名（資料夾 `art/<slug>/` 沒有就新建；檔名一定要改成 `gpt-01`，副檔名照下載的）。",
+                 "5. 畫完一批跟 Claude 說「ChatGPT 的圖放好了」，Claude 會檢查有沒有字、隊徽、白邊，再跑 `build_cards.py`；"
+                 "左右手由你判斷。",
+                 "",
+                 "畫出來不對時（直接在同一個對話跟它說）：",
+                 "- 不是橫的 → 「make it landscape (wide), not square or portrait」。",
+                 "- 畫成四格拼貼 → 「one single full illustration, not a grid」。",
+                 "- 畫得太像照片、不像漫畫 → 「redraw in the comic style of image 1, not photorealistic」。",
+                 "- 有字或隊徽 → 「remove all letters and logos, keep only the jersey number」。",
+                 "- 左右手相反 → 「he is a LEFT-handed batter/pitcher, mirror the pose」（RIGHT 同理）。",
+                 "- 拒絕畫真人 → 拿掉第 2 張照片再送一次，只用文字。",
+                 "- 有外框或白邊 → 不用重畫，Claude 檢查時會裁掉。",
+                 ""]
+    else:
+      lines = ["# 提示詞：用 Gemini App 手動畫插畫",
              "",
-             f"由 `scripts/gemini_prompts.py` 產生（不要手改，要改就改腳本再重跑）。共 {len(pick)} 位，從最後一位往前排。",
+             f"由 `scripts/gemini_prompts.py` 產生（不要手改，要改就改腳本再重跑）。共 {len(pick)} 位，從卡池最後一位往前排"
+             "（Antigravity 從前面畫，兩邊不會撞到）。",
+             "",
+             "設定：模型選有生圖的那個（2026-12-03 試的時候選 Neon、思考程度選高，效果最好）。",
              "",
              "## 每一位的步驟",
              "",
              "1. Gemini App 開一個**新對話**（每位球員都開新的，才不會混到上一位的長相、球衣或姿勢）。",
              f"2. 上傳 **2 張圖**，順序不要錯：",
              f"   - 第 1 張：畫風樣本 `{SWATCH}`（所有球員都用這張；它只有局部，沒有全身姿勢可以抄）。",
-             "   - 第 2 張：**球員本人的照片**，自己上網找（Google 圖片搜尋球員名字），臉要清楚、正面或斜側面最好；"
-             "照片上有隊徽沒關係，提示詞有叫它不要照抄。",
+             "   - 第 2 張：球員照片 `art/_reference/photos/<slug>.jpg`（每位下面有寫是哪個檔案；你之前給的照片都放好了）。",
              "3. 貼上該球員的整段提示詞，送出。每位的動作和鏡頭角度都不一樣，寫在提示詞的 Subject 和 Camera。",
              "4. 下載圖片，存到該球員的資料夾 `art/<slug>/`（沒有就新建；空資料夾會讓 Antigravity 誤會，用不到就別建），**改名成 `gemini-01`**（Gemini 預設的檔名很長，要改），副檔名照下載的（.png／.jpeg 都可以）。",
-             "5. 畫完一批跟 Claude 說「圖放好了」，Claude 會逐張檢查有沒有字、隊徽、浮水印，再跑 `build_cards.py`。",
+             "5. 畫完一批跟 Claude 說「圖放好了」，Claude 會逐張檢查有沒有字、隊徽、浮水印，再跑 `build_cards.py`；左右手由你判斷。",
              "",
              "畫出來不對時：",
              "- 不是橫的 → 跟它說「改成 5:4 橫式」。",
@@ -285,6 +324,8 @@ def main():
              "- 球衣顏色變暗、變舊 → 跟它說「make the jersey color brighter, exactly the hex color in the prompt」。",
              "- 有外框或白邊 → 不用重畫，Claude 檢查時會裁掉。",
              "- 有字或隊徽 → 跟它說「remove all letters and logos, keep only the jersey number」。",
+             "- 左右手相反 → 跟它說「he is a LEFT-handed batter/pitcher, mirror the pose」（RIGHT 同理）。",
+             "- 多了本人沒有的鬍子 → 跟它說「match his facial hair exactly as in image 2」。",
              ""]
     for c in pick:
         pitcher = c["pos"] in PITCHERS
@@ -293,14 +334,15 @@ def main():
         lines += [f"## {idx.get(c['slug'], '-')}. {c['name']}（{c['team']} {c['pos']}，#{c['number']}，B/T {c['bt']}）",
                   "",
                   f"- 動作：{pose[0]}",
-                  f"- 存成：`art/{c['slug']}/gemini-01.png`（或 `.jpeg`）",
+                  f"- 第 2 張照片：`art/_reference/photos/{c['slug']}.jpg`",
+                  f"- 存成：`art/{c['slug']}/{fname}.png`（或 `.jpeg`／`.webp`）",
                   "",
                   "```",
-                  prompt(c, rank[c["slug"]], bio.get(str(c["id"]))),
+                  prompt(c, rank[c["slug"]], bio.get(str(c["id"]))) + (GPT_EXTRA if args.chatgpt else ""),
                   "```",
                   ""]
-    OUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"{OUT.relative_to(ROOT)}：{len(pick)} 位 → " + "、".join(c["slug"] for c in pick))
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print(f"{out.relative_to(ROOT)}：{len(pick)} 位 → " + "、".join(c["slug"] for c in pick))
 
 
 if __name__ == "__main__":
