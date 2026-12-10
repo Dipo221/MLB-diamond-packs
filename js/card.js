@@ -357,6 +357,37 @@ function skyTint(ctx, sky, x, y, w, h) {
   ctx.globalCompositeOperation = "source-over";
 }
 
+// 夜間（2026-12-10 使用者選的 D 版）：背景（天空、看台、草地）調成夜晚＋球場燈，
+// 再用遮罩把原本的球員蓋回去，球員不會被壓暗。在跟輸出一樣解析度的小畫布上做完再貼回卡片
+function nightMasked(ctx, im, mask, x, y, w, h, scale) {
+  const W = Math.round(w * scale), H = Math.round(h * scale);
+  const make = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; };
+  const bg = make(), b = bg.getContext("2d");
+  drawImageCover(b, im, 0, 0, W, H);
+  b.globalCompositeOperation = "multiply";
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "rgba(18,26,80,0.92)");
+  g.addColorStop(0.55, "rgba(45,55,120,0.7)");
+  g.addColorStop(1, "rgba(90,95,140,0.45)");
+  b.fillStyle = g;
+  b.fillRect(0, 0, W, H);
+  b.globalCompositeOperation = "screen";
+  for (const lx of [0.12, 0.88]) {  // 球場燈
+    const lg = b.createRadialGradient(W * lx, H * 0.18, 4 * scale, W * lx, H * 0.18, W * 0.35);
+    lg.addColorStop(0, "rgba(255,250,220,0.6)");
+    lg.addColorStop(1, "rgba(255,250,220,0)");
+    b.fillStyle = lg;
+    b.fillRect(0, 0, W, H);
+  }
+  const p = make(), pc = p.getContext("2d");
+  drawImageCover(pc, im, 0, 0, W, H);
+  pc.globalCompositeOperation = "destination-in";
+  drawImageCover(pc, mask, 0, 0, W, H);
+  b.globalCompositeOperation = "source-over";
+  b.drawImage(p, 0, 0);
+  ctx.drawImage(bg, x, y, w, h);
+}
+
 function foilArt(ctx, rarity, inst, x, y, w, h) {
   ctx.save();
   if (rarity === "RARE") {
@@ -477,6 +508,8 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   const rarity = inst.rarity;
   const artSrc = artFor(card, inst);
   const im = artSrc ? await loadImage(artSrc) : null;
+  // 夜間版用球員遮罩（make_masks.py 產生）：只有背景變夜晚，球員保持原本亮度
+  const mask = im && inst.sky === "night" && card.mask?.[artSrc] ? await loadImage(card.mask[artSrc]) : null;
 
   // 外框
   rr(ctx, 0, 0, W, H, 30);
@@ -526,8 +559,11 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   rr(ctx, ax, ay, aw, ah, 8);
   ctx.clip();
   if (im) {
-    drawImageCover(ctx, im, ax, ay, aw, ah);
-    skyTint(ctx, inst.sky, ax, ay, aw, ah);
+    if (mask) nightMasked(ctx, im, mask, ax, ay, aw, ah, scale);
+    else {
+      drawImageCover(ctx, im, ax, ay, aw, ah);
+      skyTint(ctx, inst.sky, ax, ay, aw, ah);
+    }
   } else {
     drawPlaceholder(ctx, card, ax, ay, aw, ah);
   }

@@ -32,6 +32,10 @@
       <button class="btn small" id="openOne">開 1 包</button>
       <button class="btn ghost small" id="openAll">全部開</button>
     </div>
+    <button class="daily-banner scout-banner hidden" id="scoutBanner">
+      <span class="db-ico">🔭</span><span class="db-text">球探回來了！<small><b id="scoutBannerN">1</b> 個任務可以領金幣</small></span>
+      <span class="btn small">去領取</span>
+    </button>
     <button class="daily-banner hidden" id="quizBanner">
       <span class="db-ico">📝</span><span class="db-text">今日挑戰還沒做，答完拿金幣！<small>最多 1200 金幣</small></span>
       <span class="btn small">去答題</span>
@@ -92,7 +96,7 @@
   <!-- 卡冊（§4.8）：從圖鑑進來，不在上方列 -->
   <section id="view-binder" class="view"></section>
 
-  <!-- 球場（§12）：用卡片玩的小遊戲，目前有全壘打大賽 -->
+  <!-- 球場（§12）：用卡片玩的小遊戲，首頁列出玩法、點進去是子頁面（全壘打大賽、球探任務） -->
   <section id="view-park" class="view"><div id="parkRoot"></div></section>
 
   <!-- 設定 -->

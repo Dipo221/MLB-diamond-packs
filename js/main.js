@@ -7,7 +7,8 @@ import { initShop, renderShop } from "./shop.js";
 import { initDex, renderDex, clearThumbs } from "./dex.js";
 import { initQuiz, renderQuiz, quizDoneToday } from "./quiz.js";
 import { initBinder, renderBinder } from "./binder.js";
-import { initPark, renderPark } from "./derby.js";
+import { initPark, renderPark } from "./park.js";
+import { updateScoutBadge } from "./scout.js";
 import { loadTeams } from "./teams.js";
 import { tutorial } from "./tutorial.js";
 import { initScrollLock } from "./scrolllock.js";
@@ -59,6 +60,7 @@ function refresh() {
   const quizTodo = !quizDoneToday();
   $("#quizBanner").classList.toggle("hidden", !quizTodo);
   $$('nav button[data-view="quiz"]').forEach((b) => b.classList.toggle("dot", quizTodo));
+  updateScoutBadge();   // 球探回來了：卡店上方提示、「球場」紅點
   if (current === "shop") renderShop();
   if (current === "dex") renderDex();
   if (current === "quiz") renderQuiz();

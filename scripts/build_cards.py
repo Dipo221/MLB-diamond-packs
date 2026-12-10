@@ -8,9 +8,12 @@
 - tier：球員星等（pool.json 給的），開卡依星等加權（store.js TIER_ODDS）。
 - 二刀流（TWP）：卡面預設是打者（打擊數據）；檔名 pitch- 開頭的是投手版插畫，和投手數據一起放在 "pitch"，
   排在投手格、或在圖鑑／開卡包按「看投手」時換上（不算收藏版本，抽卡不會抽到）。
+- 夜間卡的球員遮罩（art/<slug>/_mask-<檔名>.png）：先自動跑 make_masks.py 補齊缺的（要有 ~/.venvs/rembg），
+  有遮罩的插畫記在 "mask"（插畫路徑 → 遮罩路徑），夜間版只把背景調暗。
 用法：python3 scripts/build_cards.py
 """
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,7 +45,16 @@ def stat_list(p, kind):
     return out
 
 
+def make_masks():
+    py = Path.home() / ".venvs" / "rembg" / "bin" / "python"
+    if not py.exists():
+        print("（沒有 ~/.venvs/rembg，跳過遮罩；新插畫的夜間版會用舊的整張調色）")
+        return
+    subprocess.run([str(py), str(ROOT / "scripts" / "make_masks.py")], check=False)
+
+
 def main():
+    make_masks()
     lg = json.loads((ROOT / "data" / "league-2026.json").read_text(encoding="utf-8"))
     pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
     teams = {t["abbr"]: t for t in lg["teams"].values()}
@@ -78,6 +90,10 @@ def main():
             "line": season_line(p, kind, lg["season"]), "stats": stats,
             "war": p["war"], "tier": e.get("tier", "STAR"), "art": final or arts, "provisional": not final and bool(arts),
         })
+        masks = {a: a.rsplit("/", 1)[0] + "/_mask-" + Path(a).stem + ".png" for a in (final or arts) + pitch_arts}
+        masks = {a: m for a, m in masks.items() if (ROOT / m).exists()}
+        if masks:
+            cards[-1]["mask"] = masks
         if twp:
             cards[-1]["pitch"] = {"line": season_line(p, "SP", lg["season"]), "stats": stat_list(p, "SP"),
                                   "art": pitch_arts}

@@ -1,4 +1,4 @@
-// 球場頁（GAME_DESIGN.md §12）：全壘打大賽的選卡、紀錄；打擊畫面在 derbyplay.js
+// 全壘打大賽（GAME_DESIGN.md §12.1）：球場頁的子頁面，選卡、紀錄；打擊畫面在 derbyplay.js
 import { app } from "./app.js";
 import { RANK, TIER, save } from "./store.js";
 import { dexThumb } from "./dex.js";
@@ -58,7 +58,7 @@ function paint(el, card, inst, role) {
   });
 }
 
-export function initPark() {
+export function initDerby() {
   $("#parkRoot").addEventListener("click", (e) => {
     const b = e.target.closest("[data-act]");
     if (!b) return;
@@ -78,17 +78,23 @@ function play(practice = false, thenGame = true) {
   playDerby({
     bCard: h.card, bInst: h.inst, pCard: p?.card, pInst: p?.inst, practice, thenGame: practice && thenGame,
     onClose: (action) => {
-      renderPark();
+      renderDerby();
       if (action === "change") pickHitter();
     },
   });
 }
 
-export function renderPark() {
+// 球場首頁按鈕上的一行狀態
+export function derbySummary() {
+  const d = D();
+  return d.plays ? `最佳 ${d.best.hr} 轟 · 累計 ${d.hr} 轟 · 玩過 ${d.plays} 局` : "還沒玩過";
+}
+
+export function renderDerby() {
   const root = $("#parkRoot");
   const cur = current();
   const d = D();
-  const head = `<h2 class="park-h">球場 <small class="hint">用你手上的卡片玩，不用懂棒球</small></h2>`;
+  const head = `<div class="qz-top"><button class="link" data-park="home">← 球場</button><span class="qz-mode-name">全壘打大賽</span></div>`;
   if (!cur) {
     root.innerHTML = `${head}<div class="dby-box"><p>你還沒有打者卡，先去卡店開包吧！</p><p><button class="btn" data-act="shop">去卡店</button></p></div>`;
     return;
@@ -170,7 +176,7 @@ function pickHitter() {
       ${rec ? `<small class="rec">最佳 ${rec[0]} 轟 · ${rec[1]} ft</small>` : ""}` };
   });
   picker("選打者", "力量看 2026 全壘打數、準度看 OPS，越高越好打；稀有度越高金幣倍率越高。每位球員用你最好的那張。",
-    items, cur?.h.card.id, (pid) => { D().last.b = pid; save(app.state); renderPark(); });
+    items, cur?.h.card.id, (pid) => { D().last.b = pid; save(app.state); renderDerby(); });
 }
 
 function pickPitcher() {
@@ -183,5 +189,5 @@ function pickPitcher() {
     <div class="info"><b>發球機</b><small>不用投手卡</small><span class="hint">不加倍率</span>
     <span class="st">壞球 <small>約 ${Math.round(R.ballRate(null) * 100)}%</small></span></div></button>`;
   picker("選餵球投手", "控球看 2026 WHIP（越低越好），控球好壞球就少；投手卡的稀有度會讓金幣倍率再加一點。",
-    items, cur.p?.card.id, (pid) => { D().last.p = pid; save(app.state); renderPark(); }, machine);
+    items, cur.p?.card.id, (pid) => { D().last.p = pid; save(app.state); renderDerby(); }, machine);
 }

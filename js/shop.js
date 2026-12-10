@@ -4,6 +4,7 @@ import { PACKS, PACK, TIER, TIERS, packOdds, priceOf, cantBuy, buyPacks, openFre
   STAR_PITY, ownedPids, toggleFav } from "./store.js";
 import { playOpening, downloadCard, packHTML } from "./pack.js";
 import { openSellDupes } from "./sell.js";
+import { setParkView } from "./park.js";
 import { $, modal, coins, confirmBox } from "./ui.js";
 
 // 開包動畫：可以下載、開完直接收藏
@@ -17,6 +18,7 @@ export function initShop() {
   $("#openAll").addEventListener("click", () => openFreePacks(app.state.freePacks));
   $("#sellDupes").addEventListener("click", openSellDupes);
   $("#quizBanner").addEventListener("click", () => app.show("quiz"));
+  $("#scoutBanner").addEventListener("click", () => { setParkView("scout"); app.show("park"); });
   $("#packShelf").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;

@@ -61,7 +61,9 @@ MLB-diamond-packs/
 ├── js/card.js js/pack.js     ← 卡面 canvas（含限量卡外觀）；開包動畫、限量卡動態特效
 ├── js/cardback.js            ← 卡背（網頁元素，分頁照卡的等級開放）
 ├── js/binder.js              ← 卡冊（九宮格、三種樣式每頁自選、編輯、整頁下載 PNG）
-├── js/derby.js js/derbyplay.js js/derbyrules.js ← 球場頁：全壘打大賽的選卡和紀錄；打擊畫面（canvas）；規則和金幣（不碰畫面，node 可以跑模擬）
+├── js/park.js                ← 球場頁首頁（列出玩法），點進去是子頁面
+├── js/derby.js js/derbyplay.js js/derbyrules.js ← 全壘打大賽（球場子頁面）：全壘打大賽的選卡和紀錄；打擊畫面（canvas）；規則和金幣（不碰畫面，node 可以跑模擬）
+├── js/scout.js js/scoutrules.js ← 球探任務（球場子頁面）；規則、任務板、金幣、帶回卡包（不碰畫面，node 可以跑）
 ├── js/tutorial.js js/teams.js js/ui.js js/app.js ← 新手引導；中文隊名與分區；共用小工具；共用狀態
 └── local-gpu/                ← ComfyUI 安裝與 Z-Image 生圖腳本
 ```
@@ -204,4 +206,6 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-10：`colton-cowser` Gemini App 畫的球黏在球棒中段 → API 局部修改（3）讓球往左上飛出去，使用者選這張（原圖留本機 `_old-app-src.jpeg`）。API 累計約 3.29 美元。
 - 2026-12-10：Gemini App（Nano Banana 3）一批 10 位裝好（`gemini-01.jpeg`，使用者已看過）：marsee、wacha、dubon、lambert、eury-perez、langeliers、jacob-young、lindor、christian-scott、framber-valdez → 92 / 150。Gemini App 說明檔下一批從 landen-roupp 開始。
 - 2026-12-10：Gemini App 再裝 3 位（montero、andrew-alvarez、roupp）；`nick-kurtz` 球黏在球棒中段 → API 局部修改讓球往左上飛（同 Cowser 做法，原圖留本機）。API 累計約 3.33 美元。
+- 2026-12-10：金幣調高約 2.5 倍（每日、連勝、快問、闖關、全壘打大賽；GAME_DESIGN §5.3、§6.2、§6.6、§12.1）。例行賽隨機一天的比賽只問誰贏。球場頁改成首頁＋子頁面（`park.js`），加**球探任務**（§12.2，`scout.js`／`scoutrules.js`）：存檔 `state.scout`（`board` 當天任務板、`runs` 派出去的任務，跨天也留著）；派出去的卡不能賣（`store.js` 的 `scoutSerials`）。測試時可在頁面裡改 `app.state.scout.runs[i].end` 讓任務馬上回來。
+- 2026-12-10：夜間卡改成**只有背景變夜晚、球員保持原本亮度**（使用者看過比較圖選 D 版，GAME_DESIGN §4.1 `sky`）。每張插畫要有去背遮罩 `art/<slug>/_mask-<檔名>.png`（`scripts/make_masks.py`，rembg isnet-general-use，裝在 `~/.venvs/rembg`，本機跑、免費）；`build_cards.py` 會先自動補缺的遮罩（重畫過的也會重做）再寫進 cards.json 的 `mask`。沒有遮罩的插畫夜間版退回舊的整張調色。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

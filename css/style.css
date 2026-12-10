@@ -992,3 +992,57 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .dby-go .btn.big { flex: 1; }
   .dby-slot .th { width: 70px; }
 }
+
+/* ── 球場首頁的玩法按鈕、球探任務（GAME_DESIGN.md §12、§12.2）── */
+.qz-mode.park-derby { background: linear-gradient(150deg, rgba(232,178,58,.14), var(--panel) 65%); border-color: rgba(232,178,58,.4); }
+.qz-mode.park-scout { background: linear-gradient(150deg, rgba(90,170,255,.13), var(--panel) 65%); border-color: rgba(90,170,255,.38); }
+.qz-mode.park-scout.ready { border-color: #ffd66b; box-shadow: 0 0 0 1px #ffd66b, 0 0 18px rgba(255,214,107,.25); }
+.qz-mode > b.ready { color: #ffd66b; }
+.scout-banner { background: linear-gradient(90deg, rgba(90,170,255,.22), rgba(90,170,255,.07)); border-color: rgba(120,185,255,.6); }
+.sc { max-width: 980px; margin: 0 auto; }
+.sc .camp-sum b { margin-left: 6px; }
+.sc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.sc-card { display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid #2c3440; border-radius: 14px; padding: 14px 16px; }
+.sc-card.back { border-color: #ffd66b; background: linear-gradient(150deg, rgba(255,214,107,.14), var(--panel) 60%); animation: scBack 1.6s ease-in-out infinite; }
+@keyframes scBack { 50% { box-shadow: 0 0 16px rgba(255,214,107,.35); } }
+.sc-head { display: flex; align-items: baseline; gap: 8px; }
+.sc-head b { font-size: 17px; flex: 1; }
+.sc-h { font-family: "Oswald"; font-size: 13px; color: #9cc8ff; border: 1px solid rgba(120,185,255,.45); border-radius: 99px; padding: 0 8px; white-space: nowrap; }
+.sc-desc { margin: 0; color: var(--muted); font-size: 13px; }
+.sc-cond { font-size: 13px; color: var(--muted); }
+.sc-cond i, .sc-ci { font-style: normal; color: var(--text); background: #2a3442; border-radius: 6px; padding: 1px 7px; margin: 0 2px; font-weight: 600; }
+.sc-thumbs { display: flex; gap: 8px; }
+.sc-thumbs .th { width: 64px; aspect-ratio: 750 / 1050; border-radius: 5px; background: #1a2029; overflow: hidden; }
+.sc-thumbs .th canvas { width: 100%; height: 100%; display: block; }
+.sc-bar { height: 8px; background: #232a35; border-radius: 99px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4f8fd8, #8fc4ff); border-radius: 99px; transition: width 1s linear; }
+.sc-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.sc-foot small { color: var(--muted); font-size: 12px; }
+.sc-left { font-family: "Oswald"; color: var(--text); }
+.sc-card.back .sc-left { color: #ffd66b; font-weight: 700; }
+.sc-card > .btn { align-self: flex-start; }
+.sc-recall { align-self: flex-start; padding-left: 0; font-size: 13px; }
+/* 派遣視窗 */
+.sc-pick-top { display: flex; flex-direction: column; gap: 6px; background: #161b22; border-radius: 10px; padding: 10px 12px; }
+.sc-sel { display: flex; gap: 6px; }
+.sc-slot { flex: 1; min-width: 0; text-align: center; font-size: 13px; padding: 5px 4px; border-radius: 8px; border: 1px dashed #445; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-slot.on { border: 1px solid var(--accent); color: var(--text); background: #2c2a22; }
+.sc-est { font-size: 15px; }
+.sc-est small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.sc-opt .tick { position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: #333b47; color: transparent;
+  display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.sc-opt.on { border-color: var(--accent); background: #2c2a22; }
+.sc-opt.on .tick { background: var(--accent); color: #1a1408; }
+.sc-ok { font-style: normal; font-size: 12px; color: #8fe3a5; border: 1px solid rgba(143,227,165,.5); border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+/* 領取 */
+.sc-claim { text-align: center; }
+.sc-claim-list { list-style: none; padding: 0; margin: 10px 0; text-align: left; display: grid; gap: 6px; }
+.sc-claim-list li { background: #232a35; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.sc-claim-list small { color: var(--muted); }
+.sc-claim-sum { font-size: 26px; color: #ffe08a; margin: 8px 0; }
+.sc-gift { font-size: 18px; font-weight: 700; color: #ffd66b; animation: wiggle 2s ease-in-out infinite; }
+@media (max-width: 700px) {
+  .sc-list { grid-template-columns: 1fr; }
+  .sc-thumbs .th { width: 58px; }
+}

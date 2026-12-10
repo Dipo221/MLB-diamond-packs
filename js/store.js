@@ -64,6 +64,8 @@ function migrate(s) {
   s.binder ??= [newPage()];  // 卡冊（§4.8）：每一頁 { t 標題, s 樣式, c 9 格流水號（0＝空）}
   // 全壘打大賽（§12.1）：玩過幾局、累計全壘打、最佳紀錄、每位打者 [最多轟, 最遠 ft]、上次選的打者／投手（0＝發球機）、練習過沒
   s.derby ??= { plays: 0, hr: 0, best: { hr: 0, ft: 0 }, per: {}, last: { b: 0, p: null }, tut: false };
+  // 球探任務（§12.2）：今天的任務板（date 那天產生、存起來）、派出去的任務（跨天也留著，領了才拿掉）
+  s.scout ??= { date: "", board: [], runs: [] };
   return s;
 }
 // 卡冊的一頁（§4.8）：新的一頁預設 B 米色剪貼簿
@@ -262,9 +264,13 @@ export function lockNewArt(state, byId) {
 // ── 賣卡（§5.1）──
 export const sellPrice = (inst) => TIER[inst.rarity].sell;
 
+// 派去球探任務的卡（§12.2）：不能賣、不能同時派兩個任務
+export const scoutSerials = (state) => new Set((state.scout?.runs || []).flatMap((r) => r.serials));
+
 // 不能賣的原因；可以賣回傳 null
 export function sellReason(state, inst) {
   if (inst.fav) return "已收藏（♥）";
+  if (scoutSerials(state).has(inst.serial)) return "正在出球探任務";
   if (state.cards.filter((c) => c.pid === inst.pid).length < 2) return "這位球員的最後一張";
   return null;
 }
@@ -275,7 +281,8 @@ export function sellCards(state, serials) {
   const left = new Map();
   for (const c of state.cards) if (!kill.has(c.serial)) left.set(c.pid, (left.get(c.pid) || 0) + 1);
   const gone = state.cards.filter((c) => kill.has(c.serial));
-  if (!gone.length || gone.some((c) => c.fav || !left.get(c.pid))) return null;
+  const away = scoutSerials(state);
+  if (!gone.length || gone.some((c) => c.fav || !left.get(c.pid) || away.has(c.serial))) return null;
   const got = gone.reduce((s, c) => s + sellPrice(c), 0);
   state.cards = state.cards.filter((c) => !kill.has(c.serial));
   for (const pg of state.binder) pg.c = pg.c.map((x) => (kill.has(x) ? 0 : x));   // 賣掉的卡從卡冊拿掉
@@ -287,7 +294,7 @@ export function sellCards(state, serials) {
 // 一鍵賣重複卡：每位球員每個插畫版本各留最好的一張（等級最高、同等級留流水號最小的）；
 // 收藏的不列、限量卡不列（編號不回收，要賣請在卡片詳細一張一張賣）
 export function extraCopies(state) {
-  const groups = new Map();
+  const groups = new Map(), away = scoutSerials(state);
   for (const c of state.cards) {
     const k = `${c.pid}|${c.art ?? "none"}`;
     if (!groups.has(k)) groups.set(k, []);
@@ -296,7 +303,7 @@ export function extraCopies(state) {
   const out = [];
   for (const list of groups.values()) {
     const best = list.reduce((a, b) => (RANK[b.rarity] > RANK[a.rarity] || (RANK[b.rarity] === RANK[a.rarity] && b.serial < a.serial) ? b : a));
-    out.push(...list.filter((c) => c !== best && !c.fav && !isLimited(c.rarity)));
+    out.push(...list.filter((c) => c !== best && !c.fav && !isLimited(c.rarity) && !away.has(c.serial)));   // 出球探任務的不列
   }
   return out.sort((a, b) => a.serial - b.serial);
 }
