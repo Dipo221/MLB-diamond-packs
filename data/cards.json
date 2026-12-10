@@ -4773,8 +4773,13 @@
    ],
    "war": 2.7,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/jordan-walker/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/jordan-walker/gemini-01.jpeg": "art/jordan-walker/_mask-gemini-01.png"
+   }
   },
   {
    "id": 694671,
@@ -4812,8 +4817,13 @@
    ],
    "war": 2.7,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/wyatt-langford/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/wyatt-langford/gemini-01.png": "art/wyatt-langford/_mask-gemini-01.png"
+   }
   },
   {
    "id": 621439,
@@ -4850,8 +4860,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/byron-buxton/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/byron-buxton/gemini-01.jpeg": "art/byron-buxton/_mask-gemini-01.png"
+   }
   },
   {
    "id": 677594,
@@ -4888,8 +4903,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/julio-rodriguez/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/julio-rodriguez/gemini-01.jpeg": "art/julio-rodriguez/_mask-gemini-01.png"
+   }
   },
   {
    "id": 680777,
@@ -4969,8 +4989,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/tj-rumfield/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/tj-rumfield/gemini-01.jpeg": "art/tj-rumfield/_mask-gemini-01.png"
+   }
   },
   {
    "id": 681517,
@@ -5006,8 +5031,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/kyle-leahy/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/kyle-leahy/gemini-01.jpeg": "art/kyle-leahy/_mask-gemini-01.png"
+   }
   },
   {
    "id": 695506,
@@ -5045,8 +5075,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/jac-caglianone/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/jac-caglianone/gemini-01.png": "art/jac-caglianone/_mask-gemini-01.png"
+   }
   },
   {
    "id": 700712,
@@ -5082,8 +5117,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/walbert-urena/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/walbert-urena/gemini-01.jpeg": "art/walbert-urena/_mask-gemini-01.png"
+   }
   },
   {
    "id": 701762,
