@@ -201,4 +201,7 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-10：`hunter-goodman` 用 API 畫 2.1（v1）和 3（v2），洛磯紫修正有效。**使用者決定：同一位球員的其他版本（v2 以後）可以用 Nano Banana 3 畫**（`gemini_api_draw.py --model 3`；畫風較乾淨、全身構圖，跟系列差不多）；第一版仍以 Antigravity／Gemini App／API 2.1 為主。**同一位球員的各版本動作必須不一樣**（使用者要求；畫新版本前先看既有版本用了哪個動作，`--pose` 換一個；**左右手畫反時不要用翻轉救**：翻轉會連握棒上下手一起反，使用者看還是錯 → 直接換動作重畫）。Karros：v1 甩棒（2.1）、v2 擊球瞬間、v3 準備抬腿（3）；Goodman：v1 收尾（2.1）、v2 甩棒（3）；同動作的舊 v2 留本機 `_old-02-samepose`。API 累計約 2.89 美元。
 - 2026-12-10：用 Nano Banana 3 幫 5 位明星畫第二版（動作跟 v1 不同）：Judge 甩棒、大谷（打者）甩棒、Skenes 抬腿、Skubal 抬腿、山本抬腿。退件：大谷準備揮棒（畫成右打＋胸前草寫字）、Skubal 跨步（畫成右投）、山本出手瞬間（跟 v1 太像）。API 累計約 3.16 美元。
 - 2026-12-10：使用者指出左投抬腿正面應該朝另一邊 → `PIT_POSES` 抬腿動作的鏡頭改成依投球手寫明從一壘側（左投）或三壘側（右投）看。只寫一壘／三壘側沒用（還是朝右）→ 再寫明本壘在畫面哪一邊：**正面抬腿時左投朝畫面左邊、右投朝右邊**（使用者規則）。Skubal 重畫後使用者確認正確，當 v2（之前朝右的留本機 `_old-02-faceright`）。API 累計約 3.23 美元。
+- 2026-12-10：`colton-cowser` Gemini App 畫的球黏在球棒中段 → API 局部修改（3）讓球往左上飛出去，使用者選這張（原圖留本機 `_old-app-src.jpeg`）。API 累計約 3.29 美元。
+- 2026-12-10：Gemini App（Nano Banana 3）一批 10 位裝好（`gemini-01.jpeg`，使用者已看過）：marsee、wacha、dubon、lambert、eury-perez、langeliers、jacob-young、lindor、christian-scott、framber-valdez → 92 / 150。Gemini App 說明檔下一批從 landen-roupp 開始。
+- 2026-12-10：Gemini App 再裝 3 位（montero、andrew-alvarez、roupp）；`nick-kurtz` 球黏在球棒中段 → API 局部修改讓球往左上飛（同 Cowser 做法，原圖留本機）。API 累計約 3.33 美元。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

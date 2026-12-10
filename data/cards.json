@@ -4889,7 +4889,9 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/nick-kurtz/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -4927,7 +4929,9 @@
    ],
    "war": 2.5,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/keider-montero/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -4965,7 +4969,9 @@
    ],
    "war": 2.5,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/andrew-alvarez/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5002,7 +5008,9 @@
    ],
    "war": 2.5,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/landen-roupp/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5081,7 +5089,9 @@
    ],
    "war": 2.5,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/jakob-marsee/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5118,7 +5128,9 @@
    ],
    "war": 2.4,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/michael-wacha/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5158,7 +5170,9 @@
    ],
    "war": 2.4,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/mauricio-dubon/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5195,7 +5209,9 @@
    ],
    "war": 2.4,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/peter-lambert/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5232,7 +5248,9 @@
    ],
    "war": 2.4,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/eury-perez/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5270,7 +5288,9 @@
    ],
    "war": 2.3,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/shea-langeliers/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5308,7 +5328,9 @@
    ],
    "war": 2.3,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/jacob-young/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5346,7 +5368,9 @@
    ],
    "war": 2.2,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/francisco-lindor/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5383,7 +5407,9 @@
    ],
    "war": 2.1,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/christian-scott/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
@@ -5423,7 +5449,9 @@
    ],
    "war": 2.1,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/colton-cowser/gemini-01.png"
+   ],
    "provisional": false
   },
   {
@@ -5501,7 +5529,9 @@
    ],
    "war": 2.0,
    "tier": "ROLE",
-   "art": [],
+   "art": [
+    "art/framber-valdez/gemini-01.jpeg"
+   ],
    "provisional": false
   },
   {
