@@ -1,4 +1,4 @@
-// 啟動、切換頁面、上方列、設定（GAME_DESIGN.md §11：卡店／問答／圖鑑／球場／設定）
+// 啟動、切換頁面、上方列／下方選單、設定（GAME_DESIGN.md §11：卡店／圖鑑／主頁／問答／球場；設定從主頁的 ⚙ 進去）
 import { app } from "./app.js";
 import { fontsReady } from "./card.js";
 import { load, save, reset, importState, lockNewArt, setTierSizes, today } from "./store.js";
@@ -11,11 +11,14 @@ import { initPark, renderPark } from "./park.js";
 import { updateScoutBadge } from "./scout.js";
 import { loadTeams } from "./teams.js";
 import { tutorial } from "./tutorial.js";
+import { initHome, renderHome, HOME_STYLES, homeStyle, setHomeStyle } from "./home.js";
 import { initScrollLock } from "./scrolllock.js";
 import { $, $$, coinIcon } from "./ui.js";
 
-const VIEWS = ["shop", "quiz", "dex", "park", "settings", "binder"];
-let current = "shop";
+const VIEWS = ["home", "shop", "quiz", "dex", "park", "settings", "binder"];
+// 每頁的背景插畫（art/_bg/）；主頁的背景跟著主頁風格，畫在主頁裡面
+const PAGE_BG = { shop: "shop", dex: "dex", quiz: "quiz", park: "park" };
+let current = "home";
 
 async function init() {
   const DATA = await (await fetch("data/cards.json")).json();
@@ -36,16 +39,23 @@ async function init() {
   initQuiz();
   initBinder();
   initPark();
+  initHome();
   initSettings();
   initScrollLock();
-  const v = location.hash.slice(1);
-  show(VIEWS.includes(v) ? v : "shop");
+  // 先到主頁；新手引導還沒走完的先到卡店（引導等改版完再重做）
+  const v = location.hash.slice(1), s = app.state;
+  show(VIEWS.includes(v) ? v : !s.tut.skip && !s.tut.buy ? "shop" : "home");
 }
 
 function show(view) {
   current = view;
-  $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === (view === "binder" ? "dex" : view)));
+  const tab = view === "binder" ? "dex" : view === "settings" ? "home" : view;
+  $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === tab));
   $$(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${view}`));
+  document.body.dataset.view = view;
+  const bg = PAGE_BG[view];
+  $("#pageBg").style.backgroundImage = bg ? `url(art/_bg/${bg}.jpg)` : "";
+  $("#pageBg").classList.toggle("on", !!bg);
   history.replaceState(null, "", `#${view}`);
   scrollTo(0, 0);
   refresh();
@@ -58,9 +68,9 @@ function refresh() {
   const owned = new Set(state.cards.map((c) => c.pid));
   $("#dexCount").textContent = `${CARDS.filter((c) => owned.has(c.id)).length}/${CARDS.length}`;
   const quizTodo = !quizDoneToday();
-  $("#quizBanner").classList.toggle("hidden", !quizTodo);
   $$('nav button[data-view="quiz"]').forEach((b) => b.classList.toggle("dot", quizTodo));
-  updateScoutBadge();   // 球探回來了：卡店上方提示、「球場」紅點
+  updateScoutBadge();   // 球探回來了：「球場」紅點
+  if (current === "home") renderHome();
   if (current === "shop") renderShop();
   if (current === "dex") renderDex();
   if (current === "quiz") renderQuiz();
@@ -70,6 +80,20 @@ function refresh() {
 }
 
 function initSettings() {
+  $(".set-back").addEventListener("click", () => show("home"));
+  // 主頁風格（存在這支手機）
+  const pick = $("#homeStylePick");
+  const drawPick = () => {
+    pick.innerHTML = HOME_STYLES.map((x) => `<button class="sp-item ${x.id === homeStyle() ? "on" : ""}" data-style="${x.id}">
+      <img src="art/_bg/home${x.id}.jpg" alt="" loading="lazy"><span><b>${x.id}</b>${x.name}</span></button>`).join("");
+  };
+  drawPick();
+  pick.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-style]");
+    if (!b) return;
+    setHomeStyle(b.dataset.style);
+    drawPick();
+  });
   $("#soundToggle").checked = soundOn();
   $("#soundToggle").addEventListener("change", (e) => setSound(e.target.checked));
   $("#exportSave").addEventListener("click", () => {
@@ -97,7 +121,7 @@ function initSettings() {
     if (!confirm("確定要刪除全部收藏、重新開始嗎？（會重新送 10 包和 300 金幣）")) return;
     app.state = reset();
     clearThumbs();
-    show("shop");
+    show("shop");   // 新手引導從卡店開始
   });
 }
 

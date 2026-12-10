@@ -49,12 +49,17 @@ export function scoutSummary() {
   return left ? { cls: "todo", text: `今天還有 ${left} 個任務可以派` } : { cls: "ok", text: "今天的任務都做完了，明天再來" };
 }
 
-// 卡店上方的提示、上方「球場」的紅點
+// 主頁「今日任務」用：回來幾個、空位、今天還沒派的任務、最快多久回來（毫秒）
+export function scoutStatus() {
+  const sc = board(), now = Date.now(), ready = readyCount();
+  const running = sc.runs.filter((r) => !done(r, now));
+  return { ready, free: S.SLOTS - sc.runs.length, left: sc.board.filter((m) => !m.used).length,
+    next: running.length ? Math.min(...running.map((r) => r.end)) - now : 0 };
+}
+
+// 選單「球場」的紅點（球探回來了）；主頁的今日任務另外顯示
 export function updateScoutBadge() {
   const n = readyCount();
-  $("#scoutBanner")?.classList.toggle("hidden", !n);
-  const t = $("#scoutBannerN");
-  if (t) t.textContent = n;
   $$('nav button[data-view="park"]').forEach((b) => b.classList.toggle("dot", n > 0));
 }
 

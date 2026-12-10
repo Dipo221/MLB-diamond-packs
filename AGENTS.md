@@ -49,11 +49,13 @@ MLB-diamond-packs/
 ├── art/
 │   ├── <slug>/*.png          ← 正式插畫（無字），一位球員可以有多個版本
 │   ├── _reference/           ← 風格 D 參考圖（HW12 的定稿卡）；style-swatch.png 是給 Gemini App 的畫風樣本（只有局部、沒有全身姿勢）
+│   ├── _bg/                  ← 頁面背景（主頁 homeA／B／C、shop、dex、quiz、park；scripts/draw_bg.py 畫，_api-* 候選不上傳）
 │   ├── 交辦句_給Antigravity.md
 │   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
 ├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
-├── js/main.js                ← 啟動、切換頁面（卡店／問答／圖鑑／球場／設定）、上方列、設定
+├── js/main.js                ← 啟動、切換頁面（卡店／圖鑑／主頁／問答／球場；設定從主頁 ⚙ 進去）、選單、每頁背景、設定
+├── js/home.js                ← 主頁（記分板、王牌卡、今日任務、收集進度、最近開到的卡；風格 A／B／C 存 localStorage `mdp-home-style`）
 ├── js/store.js               ← 存檔（mdp-save-v2）、稀有度階梯、限量編號、卡包、金幣、賣卡
 ├── js/shop.js js/sell.js     ← 卡店（免費卡包、卡包櫃、機率）；賣卡確認、一鍵賣重複卡
 ├── js/dex.js                 ← 圖鑑（依球隊、空位）、卡片詳細、卡片等級說明
@@ -210,4 +212,5 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-10：夜間卡改成**只有背景變夜晚、球員保持原本亮度**（使用者看過比較圖選 D 版，GAME_DESIGN §4.1 `sky`）。每張插畫要有去背遮罩 `art/<slug>/_mask-<檔名>.png`（`scripts/make_masks.py`，rembg isnet-general-use，裝在 `~/.venvs/rembg`，本機跑、免費）；`build_cards.py` 會先自動補缺的遮罩（重畫過的也會重做）再寫進 cards.json 的 `mask`。沒有遮罩的插畫夜間版退回舊的整張調色。
 - 2026-12-10：使用者指出雙城深藍球衣是舊款，現在主要是**灰色條紋**（紅字深藍外框背號、紅腰帶）→ `data/uniforms.txt` MIN 改灰色條紋配同款條紋褲；`gemini_prompts.py` 加 `NUM_COLOR` 指定背號顏色。Jeffers 的 Gemini App 深藍圖用 API 局部修改換成灰色條紋（原圖留本機）；Keaschall 深藍留 v1，用 Nano Banana 3 畫灰色條紋 v2（準備抬腿）。API 累計約 3.39 美元。
 - 2026-12-10：Gemini App 再裝 8 位（langford、jordan-walker、buxton、julio-rodriguez、caglianone、rumfield、leahy、urena）→ 105 / 150。Caglianone 球黏球棒 → API 局部修改讓球往左上飛；Langford Gemini App 畫成手相反、API 抬腿版又畫成左打 → API 擊球瞬間（pose 0）通過。API 累計約 3.49 美元。
+- 2026-12-11：介面改版（GAME_DESIGN §11）：加**主頁**（`js/home.js`），手機選單移到下方（卡店、圖鑑、中間圓形主頁、問答、球場），電腦維持上方；設定從主頁 ⚙ 進去。主頁三種風格（A 休息室、B 球場大螢幕、C 收藏家桌子）在設定選；每頁背景插畫 `art/_bg/`（`scripts/draw_bg.py`，Gemini API 2.1 畫 14 張選 7 張，約 0.47 美元，API 累計約 3.96 美元）。卡店的今日挑戰／球探橫幅拿掉（改在主頁「今日任務」）。王牌卡存 `state.ace`。**新手引導要等改版完再重做**（現在還沒走完引導的先到卡店）。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

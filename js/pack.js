@@ -103,8 +103,8 @@ export function attachTilt(el) {
     }
     tilt(e);
   });
-  // 手機瀏覽器有時不理 touch-action（卡片是 3D 元素），直接擋掉卡片上的捲動；結果牆要能上下捲，不擋
-  el.addEventListener("touchmove", (e) => { if (!el.closest(".results")) e.preventDefault(); }, { passive: false });
+  // 手機瀏覽器有時不理 touch-action（卡片是 3D 元素），直接擋掉卡片上的捲動；結果牆、主頁的王牌卡要能上下捲，不擋
+  el.addEventListener("touchmove", (e) => { if (!el.closest(".results, .hb-ace")) e.preventDefault(); }, { passive: false });
   el.addEventListener("pointerup", release);
   el.addEventListener("pointercancel", release);
   el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") el.style.transform = ""; });

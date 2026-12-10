@@ -1066,3 +1066,134 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .sc-list { grid-template-columns: 1fr; }
   .sc-thumbs .th { width: 58px; }
 }
+
+/* ════════ 2026-12-11 改版：主頁、下方選單、每頁背景（GAME_DESIGN.md §11）════════ */
+/* 選單：電腦在上方列（小圖示＋字），手機固定在最下面（見最後的 @media） */
+nav button { display: inline-flex; align-items: center; gap: 6px; font: inherit; }
+nav button svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav .nh-c { display: inline-flex; }
+nav .nav-home.active { color: var(--accent); }
+
+/* 每頁的背景插畫：固定在後面，上面看得清楚、往下變暗。
+   body 要自己成一層（isolation），不然 body 的漸層底色會蓋在 z-index:-1 的背景圖上面 */
+body { isolation: isolate; }
+#pageBg { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none;
+  background: var(--bg) 50% 0 / cover no-repeat; }
+#pageBg.on { display: block; }
+#pageBg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(20,24,31,.72), rgba(20,24,31,.86) 45%, var(--bg) 85%); }
+
+/* 主頁：手機寬度的一欄，電腦上置中 */
+#view-home { padding: 0; max-width: 560px; }
+.home { position: relative; container-type: inline-size; padding-bottom: 24px; }
+/* 插畫：寬 100%、照原圖比例（768×1376＝179.17cqw 高），下半部漸漸變暗 */
+.home-art { position: absolute; left: 0; right: 0; top: var(--art-y, 0); height: 179.17cqw; background: 50% 0 / 100% auto no-repeat; }
+.home-art::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(20,24,31,0) 50%, rgba(20,24,31,.6) 68%, var(--bg) 88%); }
+.theme-A .home-art { background-image: url(../art/_bg/homeA.jpg); }
+.theme-B .home-art { background-image: url(../art/_bg/homeB.jpg); }
+.theme-C .home-art { background-image: url(../art/_bg/homeC.jpg); }
+.home-gear { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25); background: rgba(13,16,21,.55); color: var(--text); font-size: 19px; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.home-scene { position: relative; height: var(--scene-h); }
+.hb-board, .hb-ace, .hb-cap { position: absolute; left: 50%; transform: translateX(-50%); }
+.hb-ace { top: var(--ace-top); --card-h: calc(var(--ace-w) * 1.4); }
+.hb-ace .card3d { cursor: pointer; filter: drop-shadow(0 16px 26px rgba(0,0,0,.7)); }
+.hb-ace .card3d { touch-action: pan-y; }
+.hb-cap { top: var(--cap-top); width: 92%; text-align: center; font-size: 13px; color: #d8d2c4; text-shadow: 0 1px 3px #000; }
+.hb-cap .link { color: var(--accent); font-size: 13px; margin-left: 4px; text-decoration: underline; }
+.hb-board { top: var(--board-top); width: var(--board-w); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4cqw 3cqw; }
+.hb-board div { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-width: 0; }
+.hb-board span { font-size: min(3cqw, 13px); white-space: nowrap; }
+.hb-board b { font-family: "Oswald"; font-weight: 500; font-size: min(4.6cqw, 21px); line-height: 1.25; padding: 0 1.4cqw; border-radius: 2px; }
+/* B 球場大螢幕：數字直接放在畫裡的記分板上 */
+.theme-B { --art-y: -26cqw; --board-top: 22cqw; --board-w: 50cqw; --ace-top: 50cqw; --ace-w: 46cqw; --cap-top: 117cqw; --scene-h: 126cqw; }
+.theme-B .hb-board b { font-size: min(4cqw, 19px); }
+.theme-B .hb-board { padding: 1.6cqw 2cqw; background: rgba(14,38,28,.92); border: 2px solid #0b1d16; border-radius: 3px; }
+.theme-B .hb-board span { color: #cfe7d6; }
+.theme-B .hb-board b { color: #ffd75e; background: #06120d; text-shadow: 0 0 6px rgba(255,207,64,.55); }
+/* A 球員休息室：卡片放在中間亮燈的置物櫃，數字是長椅上的黃銅名牌 */
+.theme-A { --ace-top: 19cqw; --ace-w: 46cqw; --cap-top: 86cqw; --board-top: 95cqw; --board-w: 84cqw; --scene-h: 122cqw; }
+.theme-A .hb-board { padding: 2cqw 3.4cqw; border-radius: 6px; background: linear-gradient(160deg, #f3d488, #c8963c 45%, #8e6420);
+  border: 2px solid #4a3110; box-shadow: inset 0 1px 0 #fff6, 0 6px 16px rgba(0,0,0,.6); }
+.theme-A .hb-board span { color: #3a250a; font-weight: 700; }
+.theme-A .hb-board b { color: #2b1a05; text-shadow: 0 1px 0 #fff5; }
+/* C 收藏家的桌子：卡片在檯燈底下，數字寫在一張便條紙上 */
+.theme-C { --ace-top: 25cqw; --ace-w: 46cqw; --cap-top: 92cqw; --board-top: 101cqw; --board-w: 80cqw; --scene-h: 130cqw; }
+.theme-C .hb-board { padding: 2.4cqw 3.4cqw 2.4cqw 6cqw; background: repeating-linear-gradient(#fbf5e4 0 5.4cqw, #c9d8ea 5.4cqw calc(5.4cqw + 1px));
+  border-radius: 2px; box-shadow: 0 8px 18px rgba(0,0,0,.45); transform: translateX(-50%) rotate(-1.5deg); }
+.theme-C .hb-board::before { content: ""; position: absolute; left: 4cqw; top: 0; bottom: 0; width: 1px; background: #e58a8a; }
+.theme-C .hb-board span { color: #5b4a35; }
+.theme-C .hb-board b { color: #23324d; }
+.theme-C .hb-cap, .theme-A .hb-cap { color: #f1e9d8; }
+
+.home-body { position: relative; padding: 0 14px; }
+.home-body h3 { margin: 22px 0 10px; font-size: 15px; color: #c9c2b2; letter-spacing: 1px; }
+.ht-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ht { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+  background: var(--panel); border: 1px solid #2c3440; color: var(--text); font: inherit; }
+.ht em { font-style: normal; font-size: 24px; flex: none; }
+.ht b { display: block; font-size: 14px; }
+.ht small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.ht.hot { border-color: var(--accent); background: linear-gradient(135deg, #3a2e12, var(--panel)); }
+.ht.hot small { color: var(--accent); }
+.ht.wait small { font-family: "Oswald"; letter-spacing: .3px; }
+.ht-none { margin: 0; padding: 14px; border-radius: 12px; background: var(--panel); color: var(--muted); text-align: center; }
+.hp-box { display: flex; gap: 16px; align-items: center; background: var(--panel); border: 1px solid #2c3440; border-radius: 12px; padding: 12px 14px; }
+.hp-ring { width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(var(--accent) var(--p), #2c3440 0); }
+.hp-ring div { width: 68px; height: 68px; border-radius: 50%; background: var(--panel); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-family: "Oswald"; line-height: 1.05; }
+.hp-ring b { font-size: 22px; } .hp-ring small { font-size: 12px; color: var(--muted); }
+.hp-box ul { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 13px; }
+.hp-box li { display: flex; justify-content: space-between; }
+.hp-box li b { font-family: "Oswald"; font-weight: 500; color: var(--text); }
+.hp-box li.r-COMMON { color: var(--muted); }
+.hr-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 6px; }
+.hr-strip::-webkit-scrollbar { display: none; }
+.hr-card { flex: none; width: 68px; aspect-ratio: 750 / 1050; padding: 0; border: 0; background: #2a3240; border-radius: 4px; cursor: pointer; }
+.hr-card canvas { width: 100%; height: 100%; display: block; border-radius: 4px; }
+/* 換王牌卡 */
+.ace-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px 10px; max-height: 60vh; overflow-y: auto; padding: 4px; }
+.ap-item { padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font: inherit; }
+.ap-item canvas { width: 100%; display: block; border-radius: 4px; }
+.ap-item small { display: block; font-size: 11px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-item.on { border-color: var(--accent); }
+/* 設定：回主頁、主頁風格 */
+.set-back { margin-bottom: 8px; font-size: 15px; color: var(--accent); }
+.style-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 12px; }
+.sp-item { padding: 0; border: 2px solid #2c3440; border-radius: 10px; overflow: hidden; background: var(--panel); color: var(--text); cursor: pointer; font: inherit; }
+.sp-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; display: block; }
+.sp-item span { display: block; padding: 6px 4px 8px; font-size: 13px; line-height: 1.3; }
+.sp-item span b { display: block; font-family: "Oswald"; font-size: 15px; }
+/* 有背景插畫的頁面：標題加陰影，壓在插畫上也看得清楚 */
+#pageBg.on ~ main .view > h2, #pageBg.on ~ main h2, #pageBg.on ~ main .shop-h { text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+.sp-item.on { border-color: var(--accent); }
+.sp-item.on span { color: var(--accent); }
+
+@media (max-width: 700px) {
+  /* 上方列只剩 logo＋金幣；選單移到最下面 */
+  .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(13,16,21,.96); flex-wrap: nowrap; }
+  .counters span:not(.coin-c) { display: none; }
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; width: auto; display: grid; grid-template-columns: repeat(5, 1fr);
+    align-items: end; height: calc(66px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom);
+    background: rgba(13,16,21,.97); border-top: 1px solid #2a3240; }
+  nav button { flex-direction: column; justify-content: flex-end; gap: 3px; padding: 0 0 8px; height: 66px; border-radius: 0;
+    font-size: 11px; color: var(--muted); -webkit-tap-highlight-color: transparent; }
+  nav button svg { width: 25px; height: 25px; }
+  nav button.active, nav button:hover { background: none; color: var(--accent); }
+  nav button.dot::after { top: 8px; right: calc(50% - 19px); }
+  nav .nav-home { color: var(--accent); }
+  nav .nh-c { width: 62px; height: 62px; margin-top: -26px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #ffe29a, #e8b23a 55%, #a8761a); border: 4px solid #12161c;
+    box-shadow: 0 4px 14px rgba(0,0,0,.7), 0 0 16px rgba(232,178,58,.35); transition: transform .15s; }
+  nav .nh-c svg { width: 30px; height: 30px; stroke: #2b1d05; stroke-width: 2; fill: rgba(255,255,255,.2); }
+  nav .nav-home:not(.active) .nh-c { filter: saturate(.75) brightness(.9); }
+  nav .nav-home:active .nh-c { transform: scale(.94); }
+  /* 手機：背景圖寬度貼齊螢幕，從上方列底下開始 */
+  #pageBg { background-size: 100% auto; background-position: 50% var(--top-h, 50px); }
+  #pageBg::after { background: linear-gradient(to bottom, rgba(20,24,31,.5), rgba(20,24,31,.78) 40%, var(--bg) 75%); }
+  .style-pick { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}

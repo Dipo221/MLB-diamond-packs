@@ -10,12 +10,13 @@
 <body>
 <header class="topbar">
   <div class="brand"><span class="gem">◆</span> DIAMOND PACKS <small>2026</small></div>
+  <!-- 手機：固定在最下面；電腦：在上方列（GAME_DESIGN.md §11） -->
   <nav>
-    <button data-view="shop" class="active">卡店</button>
-    <button data-view="quiz">問答</button>
-    <button data-view="dex">圖鑑</button>
-    <button data-view="park">球場</button>
-    <button data-view="settings">設定</button>
+    <button data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span class="nl">卡店</span></button>
+    <button data-view="dex"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="10" rx="1"/><rect x="13.5" y="4" width="7.5" height="10" rx="1"/><path d="M3 18h18M3 21h12"/></svg><span class="nl">圖鑑</span></button>
+    <button data-view="home" class="nav-home"><span class="nh-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 8.5-8.5 10.5L3.5 11z"/><path d="M3.5 11h17M8 11l4 10.5L16 11M8 11l4-8.5 4 8.5"/></svg></span><span class="nl">主頁</span></button>
+    <button data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 14.2v.1"/></svg><span class="nl">問答</span></button>
+    <button data-view="park"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21L3 12l9-9 9 9z"/><circle cx="12" cy="12" r="1.6"/><path d="M12 21v-3"/></svg><span class="nl">球場</span></button>
   </nav>
   <div class="counters">
     <span class="coin-c" title="金幣"><i class="coin-slot" data-size="20"></i><b id="coinCount">0</b></span>
@@ -23,23 +24,21 @@
   </div>
 </header>
 
+<!-- 每頁的背景插畫（art/_bg/），固定在後面 -->
+<div id="pageBg" aria-hidden="true"></div>
+
 <main>
+  <!-- 主頁（GAME_DESIGN.md §11） -->
+  <section id="view-home" class="view"><div id="homeRoot"></div></section>
+
   <!-- 卡店（主頁，GAME_DESIGN.md §5、§11） -->
-  <section id="view-shop" class="view active">
+  <section id="view-shop" class="view">
     <!-- 免費卡包：開局送的，開完就消失 -->
     <div class="daily-banner free-banner hidden" id="freeShelf">
       <span class="db-ico">🎁</span><span class="db-text">你有 <b id="freeN">0</b> 包免費卡包</span>
       <button class="btn small" id="openOne">開 1 包</button>
       <button class="btn ghost small" id="openAll">全部開</button>
     </div>
-    <button class="daily-banner scout-banner hidden" id="scoutBanner">
-      <span class="db-ico">🔭</span><span class="db-text">球探回來了！<small><b id="scoutBannerN">1</b> 個任務可以領金幣</small></span>
-      <span class="btn small">去領取</span>
-    </button>
-    <button class="daily-banner hidden" id="quizBanner">
-      <span class="db-ico">📝</span><span class="db-text">今日挑戰還沒做，答完拿金幣！<small>最多 1200 金幣</small></span>
-      <span class="btn small">去答題</span>
-    </button>
 
     <h2 class="shop-h">卡包櫃 <small class="hint pity-msg" id="pityHint"></small></h2>
     <div class="pack-shelf" id="packShelf"></div>
@@ -107,6 +106,11 @@
 
   <!-- 設定 -->
   <section id="view-settings" class="view">
+    <button class="link set-back" data-go="home">← 主頁</button>
+    <div class="soon">
+      <h2>主頁風格</h2>
+      <div class="style-pick" id="homeStylePick"></div>
+    </div>
     <div class="soon">
       <h2>音效</h2>
       <p><label><input type="checkbox" id="soundToggle"> 音效（撕卡包、翻牌）</label></p>
