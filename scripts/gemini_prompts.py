@@ -50,8 +50,10 @@ for _line in (ROOT / "data" / "player_notes.txt").read_text(encoding="utf-8").sp
 # 每一項：(中文說明, 動作, 鏡頭)。打者都是「揮棒」的不同瞬間，{front}＝面向投手那一側，{back}＝另一側
 BAT_POSES = [
     ("擊中球的瞬間（正面斜角、略低）",
-     "at the exact moment of contact: the bat meets the ball out in front of the plate with a burst of black speed "
-     "lines around the ball, his {front} foot planted and his hips turning hard",
+     # 2026-12-11：Cowser、Kurtz、Caglianone、Gelof 都把球畫成黏在球棒中段 → 改成球剛離開棒頭、往揮棒方向飛
+     "just after contact: the ball has just left the END of the bat (the thick barrel, never the middle of the bat) "
+     "and is flying away in the direction of the swing, with black speed lines trailing back toward the barrel; "
+     "the bat is out in front of the plate, his {front} foot planted and his hips turning hard",
      "front three-quarter view from slightly low, so his face and chest are clearly visible"),
     # 2026-12-05：原本是「揮完棒的背影（從捕手方向看）」，背面看兩手縮在下巴旁，6 位右打被畫成左右手顛倒 → 改側面
     ("揮完棒收尾（側面）",
@@ -273,13 +275,9 @@ def main():
     else:
         pick = list(reversed(todo[-args.last:]))
     idx = {c["slug"]: i for i, c in enumerate(todo, 1)}
-    # 動作輪流分配：這一批的打者、投手各自編號，同一批不重複（超過動作數才會重複）
-    rank, nb, np_ = {}, 0, 0
-    for c in pick:
-        if c["pos"] in PITCHERS:
-            rank[c["slug"]] = np_; np_ += 1
-        else:
-            rank[c["slug"]] = nb; nb += 1
+    # 動作依球員 id 固定分配（2026-12-11 改）：原本照「這一批的順序」輪流，
+    # 一次只畫一位時排第一的打者永遠拿到動作 0，結果一連好幾位都是同一個動作
+    rank = {c["slug"]: c["id"] for c in pick}
     make_swatch()
     bio = fetch_bio(c["id"] for c in pick)
 

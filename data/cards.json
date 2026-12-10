@@ -4246,8 +4246,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/andres-gimenez/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/andres-gimenez/gemini-01.jpeg": "art/andres-gimenez/_mask-gemini-01.png"
+   }
   },
   {
    "id": 669022,
@@ -4369,8 +4374,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/taj-bradley/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/taj-bradley/gemini-01.jpeg": "art/taj-bradley/_mask-gemini-01.png"
+   }
   },
   {
    "id": 672386,
@@ -4407,8 +4417,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/alejandro-kirk/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/alejandro-kirk/gemini-01.jpeg": "art/alejandro-kirk/_mask-gemini-01.png"
+   }
   },
   {
    "id": 686527,
@@ -4445,8 +4460,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/dominic-canzone/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/dominic-canzone/gemini-01.jpeg": "art/dominic-canzone/_mask-gemini-01.png"
+   }
   },
   {
    "id": 686797,
@@ -4484,8 +4504,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/brooks-lee/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/brooks-lee/gemini-01.png": "art/brooks-lee/_mask-gemini-01.png"
+   }
   },
   {
    "id": 691594,
@@ -4526,8 +4551,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/javier-sanoja/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/javier-sanoja/gemini-01.jpeg": "art/javier-sanoja/_mask-gemini-01.png"
+   }
   },
   {
    "id": 702070,
@@ -4563,8 +4593,13 @@
    ],
    "war": 2.8,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/noah-cameron/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/noah-cameron/gemini-01.jpeg": "art/noah-cameron/_mask-gemini-01.png"
+   }
   },
   {
    "id": 703607,
@@ -4735,8 +4770,13 @@
    ],
    "war": 2.7,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/zack-gelof/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/zack-gelof/gemini-01.png": "art/zack-gelof/_mask-gemini-01.png"
+   }
   },
   {
    "id": 691023,
