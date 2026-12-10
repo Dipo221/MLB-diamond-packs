@@ -429,6 +429,7 @@ function finish() {
     lines = [`答完 ＋${DAILY_BASE}`, `答對 ${right} 題 ＋${DAILY_PER * right}`, ...(right === n ? [`全對 ＋${DAILY_PERFECT}`] : [])];
     d.done = true;
     d.coins = gain;
+    if (right === n) app.state.ach.n.daily++;   // 隱藏成就：每日挑戰全對幾天
     addCoins(app.state, gain);
     S.right = right;
   } else if (mode === "streak") {

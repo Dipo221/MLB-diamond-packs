@@ -1206,3 +1206,37 @@ body { isolation: isolate; }
   #pageBg::after { background: linear-gradient(to bottom, rgba(20,24,31,.5), rgba(20,24,31,.78) 40%, var(--bg) 75%); }
   .style-pick { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
+
+/* ── 隱藏成就（GAME_DESIGN.md §4.9）── */
+.toast small { display: block; font-size: 12px; opacity: .8; margin-top: 2px; }
+.hp-box { flex-wrap: wrap; }
+.hp-ach { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid #4a3f22; background: #2a2414; color: var(--gold); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.hp-ach span { font-family: "Oswald"; font-weight: 500; }
+.hp-ach.ready { border-color: var(--accent); box-shadow: 0 0 12px rgba(232,178,58,.35); }
+.hp-ach.ready span { color: #ffe08a; }
+#view-ach { max-width: 760px; }
+.ach-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ach-sum div { font-size: 16px; } .ach-sum b { font-family: "Oswald"; font-size: 26px; color: var(--gold); }
+.ach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 8px; }
+.ach-item { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid #2c3440; }
+.ach-item em { font-style: normal; font-size: 28px; width: 40px; text-align: center; flex: none; }
+.ach-item > div { flex: 1; min-width: 0; }
+.ach-item b { font-size: 16px; margin-right: 6px; }
+.ach-st { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+.ach-item small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.ach-rw { display: inline-block; margin-top: 5px; font-size: 12px; color: #ffe08a; background: #2a2414; border-radius: 6px; padding: 2px 8px; }
+.ach-done { flex: none; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.4; }
+.ach-item.ready { border-color: var(--accent); background: linear-gradient(135deg, #3a2e12, var(--panel)); }
+.ach-h { margin: 22px 0 10px; font-size: 15px; color: #c9c2b2; } .ach-h small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.ach-locked { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ach-locked div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 4px 10px; border-radius: 10px;
+  background: #181d25; border: 1px dashed #333c4a; }
+.ach-locked b { color: #5d6774; letter-spacing: 2px; font-size: 15px; }
+.ach-locked .ach-st { color: #7a6e4e; font-size: 12px; }
+.ach-locked .ach-rw { margin-top: 6px; text-align: center; line-height: 1.35; color: #e8cf86; background: #231f15; }
+.ach-left { margin: -4px 0 10px; font-size: 13px; color: #e8cf86; }
+@media (max-width: 700px) {
+  .ach-list { grid-template-columns: 1fr; gap: 8px; }
+  .ach-item { padding: 10px 12px; }
+}

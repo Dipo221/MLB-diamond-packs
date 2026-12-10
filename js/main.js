@@ -12,10 +12,11 @@ import { updateScoutBadge } from "./scout.js";
 import { loadTeams } from "./teams.js";
 import { tutorial } from "./tutorial.js";
 import { initHome, renderHome, HOME_STYLES, homeStyle, setHomeStyle } from "./home.js";
+import { initAch, renderAch, checkAch, updateAchBadge } from "./ach.js";
 import { initScrollLock } from "./scrolllock.js";
 import { $, $$, coinIcon } from "./ui.js";
 
-const VIEWS = ["home", "shop", "quiz", "dex", "park", "settings", "binder"];
+const VIEWS = ["home", "shop", "quiz", "dex", "park", "settings", "binder", "ach"];
 // 每頁的背景插畫（art/_bg/）；主頁的背景跟著主頁風格，畫在主頁裡面
 const PAGE_BG = { shop: "shop", dex: "dex", quiz: "quiz", park: "park" };
 let current = "home";
@@ -40,7 +41,9 @@ async function init() {
   initBinder();
   initPark();
   initHome();
+  initAch();
   initSettings();
+  checkAch(true);   // 隱藏成就：存檔裡已經有的紀錄，一打開就算
   initScrollLock();
   // 先到主頁；新手引導還沒走完的先到卡店（引導等改版完再重做）
   const v = location.hash.slice(1), s = app.state;
@@ -49,7 +52,7 @@ async function init() {
 
 function show(view) {
   current = view;
-  const tab = view === "binder" ? "dex" : view === "settings" ? "home" : view;
+  const tab = view === "binder" ? "dex" : view === "settings" || view === "ach" ? "home" : view;
   $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === tab));
   $$(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${view}`));
   document.body.dataset.view = view;
@@ -70,7 +73,10 @@ function refresh() {
   const quizTodo = !quizDoneToday();
   $$('nav button[data-view="quiz"]').forEach((b) => b.classList.toggle("dot", quizTodo));
   updateScoutBadge();   // 球探回來了：「球場」紅點
+  checkAch();          // 隱藏成就：有新達成的就跳通知
+  updateAchBadge();    // 有成就獎勵沒領：「主頁」紅點
   if (current === "home") renderHome();
+  if (current === "ach") renderAch();
   if (current === "shop") renderShop();
   if (current === "dex") renderDex();
   if (current === "quiz") renderQuiz();
@@ -110,6 +116,7 @@ function initSettings() {
       const s = JSON.parse(await f.text());
       if (!confirm(`匯入的存檔有 ${s.cards?.length ?? 0} 張卡、${s.coins ?? 0} 金幣，要取代目前的收藏嗎？`)) return;
       app.state = importState(s);
+      app.seenUpTo = null;
       clearThumbs();
       refresh();
     } catch (err) {
@@ -120,6 +127,7 @@ function initSettings() {
   $("#resetSave").addEventListener("click", () => {
     if (!confirm("確定要刪除全部收藏、重新開始嗎？（會重新送 10 包和 300 金幣）")) return;
     app.state = reset();
+    app.seenUpTo = null;
     clearThumbs();
     show("shop");   // 新手引導從卡店開始
   });

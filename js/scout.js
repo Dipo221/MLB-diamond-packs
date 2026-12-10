@@ -254,6 +254,11 @@ function claim(ids) {
     total += ev.pay;
     lines.push(`<li><b>${cond(run.key)?.title || "球探任務"}</b> ${coins(ev.pay, 14)}${ev.matches ? ` <small>符合 ${ev.matches}/3</small>` : ""}${g ? ` 🎁 ${PACK[g].name}` : ""}</li>`);
     if (g) { gifts.push(...giftPack(app.state, app.CARDS, g)); kinds.push(PACK[g].name); }
+    // 隱藏成就的計數：完成次數、3 張全符合、帶回卡包
+    const an = app.state.ach.n;
+    an.scout++;
+    if (ev.matches === S.TEAM_SIZE) an.fit++;
+    if (g) an.gift++;
   }
   sc.runs = sc.runs.filter((r) => !runs.includes(r));
   addCoins(app.state, total);

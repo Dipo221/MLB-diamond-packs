@@ -6,6 +6,7 @@ import { bestOf, dexThumb, openDetail } from "./dex.js";
 import { quizDoneToday } from "./quiz.js";
 import { scoutStatus } from "./scout.js";
 import { setParkView } from "./park.js";
+import { ACH, gotCount, unclaimed } from "./ach.js";
 import { today } from "./store.js";
 import { $, modal, shortName } from "./ui.js";
 
@@ -31,6 +32,7 @@ export function initHome() {
     else if (v === "quiz") app.show("quiz");
     else if (v === "scout") { setParkView("scout"); app.show("park"); }
     else if (v === "free") app.show("shop");
+    else if (v === "ach") app.show("ach");
     else if (v.startsWith("card:")) {
       const serial = +v.slice(5), inst = app.state.cards.find((c) => c.serial === serial), card = inst && app.byId.get(inst.pid);
       if (card) openDetail(card, app.state.cards.filter((c) => c.pid === card.id), inst);
@@ -112,9 +114,12 @@ function progress(state, got, total) {
   const pct = total ? (got / total) * 100 : 0;
   const rows = TIERS.filter((t) => cnt[t.id] || !isLimited(t.id))
     .map((t) => `<li class="r-${t.id}">${t.zh}<b>${cnt[t.id] || 0}</b></li>`).join("");
+  const ready = unclaimed().length;
   return `<div class="hp-box">
     <div class="hp-ring" style="--p:${pct}%"><div><b>${got}</b><small>/ ${total}</small></div></div>
-    <ul>${rows}</ul></div>`;
+    <ul>${rows}</ul>
+    <button class="hp-ach ${ready ? "ready" : ""}" data-h="ach">🏆 隱藏成就
+      <span>${ready ? `${ready} 個獎勵可以領 ` : ""}${gotCount()} / ${ACH.length} ›</span></button></div>`;
 }
 
 const mmss = (ms) => {
@@ -141,6 +146,9 @@ function renderTasks() {
   else if (sc.next > 0) tiles.push({ h: "scout", ico: "🔭", t: "球探任務", s: `最快 ${mmss(sc.next)} 後回來`, wait: true });
   // 免費卡包
   if (state.freePacks > 0) tiles.push({ h: "free", ico: "🎁", t: "免費卡包", s: `還有 ${state.freePacks} 包沒開`, hot: true });
+  // 成就獎勵
+  const ready = unclaimed().length;
+  if (ready) tiles.push({ h: "ach", ico: "🏆", t: "成就獎勵", s: `有 ${ready} 個可以領`, hot: true });
   const html = tiles.length
     ? tiles.map((x) => `<button class="ht ${x.hot ? "hot" : ""} ${x.wait ? "wait" : ""}" data-h="${x.h}">
         <em>${x.ico}</em><span><b>${x.t}</b><small>${x.s}</small></span></button>`).join("")

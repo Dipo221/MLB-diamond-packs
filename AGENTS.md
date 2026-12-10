@@ -55,6 +55,7 @@ MLB-diamond-packs/
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
 ├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
 ├── js/main.js                ← 啟動、切換頁面（卡店／圖鑑／主頁／問答／球場；設定從主頁 ⚙ 進去）、選單、每頁背景、設定
+├── js/ach.js                 ← 隱藏成就（26 個清單、檢查、成就頁、領取；存檔 `state.ach`）
 ├── js/home.js                ← 主頁（記分板、王牌卡、今日任務、收集進度、最近開到的卡；風格 A／B／C 存 localStorage `mdp-home-style`）
 ├── js/store.js               ← 存檔（mdp-save-v2）、稀有度階梯、限量編號、卡包、金幣、賣卡
 ├── js/shop.js js/sell.js     ← 卡店（免費卡包、卡包櫃、機率）；賣卡確認、一鍵賣重複卡
@@ -213,4 +214,6 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-10：使用者指出雙城深藍球衣是舊款，現在主要是**灰色條紋**（紅字深藍外框背號、紅腰帶）→ `data/uniforms.txt` MIN 改灰色條紋配同款條紋褲；`gemini_prompts.py` 加 `NUM_COLOR` 指定背號顏色。Jeffers 的 Gemini App 深藍圖用 API 局部修改換成灰色條紋（原圖留本機）；Keaschall 深藍留 v1，用 Nano Banana 3 畫灰色條紋 v2（準備抬腿）。API 累計約 3.39 美元。
 - 2026-12-10：Gemini App 再裝 8 位（langford、jordan-walker、buxton、julio-rodriguez、caglianone、rumfield、leahy、urena）→ 105 / 150。Caglianone 球黏球棒 → API 局部修改讓球往左上飛；Langford Gemini App 畫成手相反、API 抬腿版又畫成左打 → API 擊球瞬間（pose 0）通過。API 累計約 3.49 美元。
 - 2026-12-11：介面改版（GAME_DESIGN §11）：加**主頁**（`js/home.js`），手機選單移到下方（卡店、圖鑑、中間圓形主頁、問答、球場），電腦維持上方；設定從主頁 ⚙ 進去。主頁三種風格（A 休息室、B 球場大螢幕、C 收藏家桌子）在設定選；每頁背景插畫 `art/_bg/`（`scripts/draw_bg.py`，Gemini API 2.1 畫 14 張選 7 張，約 0.47 美元，API 累計約 3.96 美元）。卡店的今日挑戰／球探橫幅拿掉（改在主頁「今日任務」）。王牌卡存 `state.ace`。**新手引導要等改版完再重做**（現在還沒走完引導的先到卡店）。
+- 2026-12-11：`zack-gelof` 球黏球棒 → API 修（往右上飛）；`noah-cameron` Gemini App 一次過 → 107 / 150。打者動作 0「擊中球的瞬間」改寫成「球剛離開棒頭、往揮棒方向飛」（之前 4 張都畫成球黏在球棒中段）。API 上限使用者已調高，累計約 4.00 美元。
+- 2026-12-11：隱藏成就完成（GAME_DESIGN §4.9，`js/ach.js`）：26 個，入口在主頁「收集進度」；沒達成只顯示 ？？？＋星數；達成跳通知、「主頁」紅點、今日任務多一格，到成就頁領取（卡包領了直接開）。每次 `refresh()` 檢查；**開卡包動畫播完才算那些卡**（`app.seenUpTo`，pack.js 播完更新），打全壘打大賽時也先不檢查。存檔 `state.ach`（`got`、`claimed`、`n` 計數：每日全對天數、球探完成／全符合／帶回卡包，從上線後算）。「整隊到齊」改成 5 位全部（有幾隊只上線 1～2 位）。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

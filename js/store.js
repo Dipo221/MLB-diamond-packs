@@ -66,6 +66,12 @@ function migrate(s) {
   s.derby ??= { plays: 0, hr: 0, best: { hr: 0, ft: 0 }, per: {}, last: { b: 0, p: null }, tut: false };
   // 球探任務（§12.2）：今天的任務板（date 那天產生、存起來）、派出去的任務（跨天也留著，領了才拿掉）
   s.scout ??= { date: "", board: [], runs: [] };
+  // 隱藏成就（§4.9）：got 達成日期、claimed 領過了、n 存檔裡原本沒有的計數（從上線後開始算）
+  if (!s.ach) {
+    s.ach = { got: {}, claimed: {}, n: { daily: 0, scout: 0, fit: 0, gift: 0 } };
+    const d = s.quiz.daily;   // 今天的每日挑戰已經全對，就先算 1 天
+    if (d.done && d.res.length && d.res.every(Boolean)) s.ach.n.daily = 1;
+  }
   return s;
 }
 // 卡冊的一頁（§4.8）：新的一頁預設 B 米色剪貼簿
