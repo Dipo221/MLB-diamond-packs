@@ -1,6 +1,7 @@
 // 球場頁（GAME_DESIGN.md §12）：首頁列出各個玩法，點進去是子頁面（跟問答頁一樣）
 import { initDerby, renderDerby, derbySummary } from "./derby.js";
 import { initScout, renderScout, scoutSummary } from "./scout.js";
+import { tutorial } from "./tutorial.js";
 import { $ } from "./ui.js";
 
 let view = "home";   // home／derby／scout
@@ -14,6 +15,7 @@ export function initPark() {
     view = b.dataset.park;
     scrollTo(0, 0);
     renderPark();
+    tutorial("park");   // 第一次進球探任務的小提示
   });
 }
 // 從別頁直接進某個玩法（例：卡店的「球探回來了」）

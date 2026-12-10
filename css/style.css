@@ -18,7 +18,7 @@ button, select, label.btn { font: inherit; }
 /* ── 上方列 ── */
 .topbar { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: rgba(13,16,21,.88);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-bottom: 1px solid #2c3440; position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+  border-bottom: 1px solid #2c3440; position: sticky; top: 0; z-index: 8; flex-wrap: wrap; }   /* 8：手機的下方選單在它裡面，要蓋過引導時被指的東西（6） */
 .brand { font-family: "Alfa Slab One"; font-size: 22px; letter-spacing: 1px; }
 .brand .gem { color: var(--accent); }
 .brand small { font-family: "Oswald"; color: var(--muted); font-size: 14px; }
@@ -1117,19 +1117,19 @@ body { isolation: isolate; }
 .hb-board span { font-size: min(3cqw, 13px); white-space: nowrap; }
 .hb-board b { font-family: "Oswald"; font-weight: 500; font-size: min(4.6cqw, 21px); line-height: 1.25; padding: 0 1.4cqw; border-radius: 2px; }
 /* B 球場大螢幕：數字直接放在畫裡的記分板上 */
-.theme-B { --art-y: -26cqw; --board-top: 22cqw; --board-w: 50cqw; --ace-top: 50cqw; --ace-w: 46cqw; --cap-top: 117cqw; --scene-h: 126cqw; }
+.theme-B { --art-y: -26cqw; --board-top: 22cqw; --board-w: 50cqw; --ace-top: 50cqw; --ace-w: 46cqw; --cap-top: 116cqw; --scene-h: 143cqw; }
 .theme-B .hb-board b { font-size: min(4cqw, 19px); }
 .theme-B .hb-board { padding: 1.6cqw 2cqw; background: rgba(14,38,28,.92); border: 2px solid #0b1d16; border-radius: 3px; }
 .theme-B .hb-board span { color: #cfe7d6; }
 .theme-B .hb-board b { color: #ffd75e; background: #06120d; text-shadow: 0 0 6px rgba(255,207,64,.55); }
 /* A 球員休息室：卡片放在中間亮燈的置物櫃，數字是長椅上的黃銅名牌 */
-.theme-A { --ace-top: 19cqw; --ace-w: 46cqw; --cap-top: 86cqw; --board-top: 95cqw; --board-w: 84cqw; --scene-h: 122cqw; }
+.theme-A { --ace-top: 19cqw; --ace-w: 46cqw; --cap-top: 85cqw; --board-top: 112cqw; --board-w: 84cqw; --scene-h: 139cqw; }
 .theme-A .hb-board { padding: 2cqw 3.4cqw; border-radius: 6px; background: linear-gradient(160deg, #f3d488, #c8963c 45%, #8e6420);
   border: 2px solid #4a3110; box-shadow: inset 0 1px 0 #fff6, 0 6px 16px rgba(0,0,0,.6); }
 .theme-A .hb-board span { color: #3a250a; font-weight: 700; }
 .theme-A .hb-board b { color: #2b1a05; text-shadow: 0 1px 0 #fff5; }
 /* C 收藏家的桌子：卡片在檯燈底下，數字寫在一張便條紙上 */
-.theme-C { --ace-top: 25cqw; --ace-w: 46cqw; --cap-top: 92cqw; --board-top: 101cqw; --board-w: 80cqw; --scene-h: 130cqw; }
+.theme-C { --ace-top: 25cqw; --ace-w: 46cqw; --cap-top: 91cqw; --board-top: 118cqw; --board-w: 80cqw; --scene-h: 146cqw; }
 .theme-C .hb-board { padding: 2.4cqw 3.4cqw 2.4cqw 6cqw; background: repeating-linear-gradient(#fbf5e4 0 5.4cqw, #c9d8ea 5.4cqw calc(5.4cqw + 1px));
   border-radius: 2px; box-shadow: 0 8px 18px rgba(0,0,0,.45); transform: translateX(-50%) rotate(-1.5deg); }
 .theme-C .hb-board::before { content: ""; position: absolute; left: 4cqw; top: 0; bottom: 0; width: 1px; background: #e58a8a; }
@@ -1240,3 +1240,36 @@ body { isolation: isolate; }
   .ach-list { grid-template-columns: 1fr; gap: 8px; }
   .ach-item { padding: 10px 12px; }
 }
+
+/* 新手引導的歡迎視窗（GAME_DESIGN.md §11.1） */
+.tut-welcome { text-align: center; }
+.tut-welcome .tw-gem { font-size: 44px; color: var(--accent); text-shadow: 0 0 18px rgba(232,178,58,.6); line-height: 1; }
+.tut-welcome h3 { margin: 10px 0 8px; font-size: 21px; }
+.tut-welcome p { line-height: 1.7; }
+.tut-welcome b { color: var(--gold); }
+
+/* ── 王牌卡下面的名牌（主頁）── */
+.hb-cap { display: flex; flex-direction: column; align-items: center; gap: 2.2cqw; text-shadow: none; }
+.ac-empty { color: #d8d2c4; font-size: 13px; text-shadow: 0 1px 3px #000; }
+.ac-name { font-family: "Alfa Slab One"; font-weight: 400; letter-spacing: .5px; color: #fff6e0; line-height: 1.1;
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(0,0,0,.8); }
+.ac-tier { font-style: normal; font-family: "Oswald"; font-size: min(3.2cqw, 14px); letter-spacing: .5px; color: #e9e4d8;
+  padding: .15em .7em; border-radius: 999px; background: rgba(12,15,20,.85); border: 1px solid currentColor; white-space: nowrap; }
+.ac-tier.t-COMMON { border-color: #6d7480; } .ac-tier.t-RARE { border-color: #8fb0ff; box-shadow: 0 0 8px rgba(143,176,255,.4); }
+.ac-tier.t-LEGEND { border-color: var(--gold); box-shadow: 0 0 10px rgba(242,201,76,.45); }
+.ac-tier.t-EMERALD { border-color: var(--emerald); box-shadow: 0 0 10px rgba(95,240,164,.45); }
+.ac-tier.t-BLACKGOLD { border-color: #c9a23c; background: #111; box-shadow: 0 0 10px rgba(255,200,70,.5); }
+.ac-tier.t-ONEOFONE { border-color: #ff8fe0; box-shadow: 0 0 12px rgba(255,143,224,.5); }
+.ac-kicker { font-family: "Oswald"; font-size: min(3cqw, 13px); letter-spacing: .45em; color: var(--accent); display: flex; align-items: center; gap: 2cqw;
+  text-shadow: 0 1px 3px #000; padding-left: .45em; }
+.ac-kicker::before, .ac-kicker::after { content: ""; width: 7cqw; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+.ac-kicker::after { transform: scaleX(-1); }
+.ac-line { display: flex; align-items: center; gap: 2.4cqw; flex-wrap: wrap; justify-content: center; }
+.ac-line .ac-name { font-size: min(5.6cqw, 24px); }
+/* 換一張：遊戲按鍵（跟返回按鈕同一套） */
+.ace-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 14px 0 10px; border-radius: 10px;
+  border: 1.5px solid var(--accent); background: linear-gradient(#2c3444, #1a2029); color: #f3e3b6; font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 3px 0 #8a6418, 0 5px 12px rgba(0,0,0,.45); transition: transform .08s, box-shadow .08s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ace-btn svg { width: 17px; height: 17px; stroke: var(--accent); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ace-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #8a6418, 0 2px 6px rgba(0,0,0,.45); }

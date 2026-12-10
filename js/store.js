@@ -60,6 +60,10 @@ function migrate(s) {
   s.quiz.best ??= { streak: 0, fast: 0 };
   s.quiz.recent ??= [];      // 最近答過的題目（不重出）
   s.tut ??= {};              // 新手引導看過哪幾步（§11.1）
+  if (!s.tut.v2) {           // 2026-12-11 新版引導：舊版走完或跳過的存檔，新的全部當作看過
+    if (s.tut.buy || s.tut.skip) for (const id of ["welcome", "free", "open", "ace", "quiz", "buy", "tipDex", "tipPark", "tipScout", "tipAch"]) s.tut[id] = 1;
+    s.tut.v2 = 1;
+  }
   s.camp ??= { stars: {}, gift: false };   // 闖關（§6.6）：每關最高幾顆星；世界大賽三星的限量包送過了沒
   s.binder ??= [newPage()];  // 卡冊（§4.8）：每一頁 { t 標題, s 樣式, c 9 格流水號（0＝空）}
   // 全壘打大賽（§12.1）：玩過幾局、累計全壘打、最佳紀錄、每位打者 [最多轟, 最遠 ft]、上次選的打者／投手（0＝發球機）、練習過沒

@@ -10,7 +10,7 @@ import { initBinder, renderBinder } from "./binder.js";
 import { initPark, renderPark } from "./park.js";
 import { updateScoutBadge } from "./scout.js";
 import { loadTeams } from "./teams.js";
-import { tutorial } from "./tutorial.js";
+import { tutorial, replayTutorial } from "./tutorial.js";
 import { initHome, renderHome, HOME_STYLES, homeStyle, setHomeStyle } from "./home.js";
 import { initAch, renderAch, checkAch, updateAchBadge } from "./ach.js";
 import { initScrollLock } from "./scrolllock.js";
@@ -45,9 +45,9 @@ async function init() {
   initSettings();
   checkAch(true);   // 隱藏成就：存檔裡已經有的紀錄，一打開就算
   initScrollLock();
-  // 先到主頁；新手引導還沒走完的先到卡店（引導等改版完再重做）
-  const v = location.hash.slice(1), s = app.state;
-  show(VIEWS.includes(v) ? v : !s.tut.skip && !s.tut.buy ? "shop" : "home");
+  // 先到主頁（新手引導也從主頁開始）
+  const v = location.hash.slice(1);
+  show(VIEWS.includes(v) ? v : "home");
 }
 
 function show(view) {
@@ -87,6 +87,7 @@ function refresh() {
 
 function initSettings() {
   $(".set-back").addEventListener("click", () => show("home"));
+  $("#replayTut").addEventListener("click", () => { replayTutorial(); show("home"); });
   // 主頁風格（存在這支手機）
   const pick = $("#homeStylePick");
   const drawPick = () => {
@@ -129,7 +130,7 @@ function initSettings() {
     app.state = reset();
     app.seenUpTo = null;
     clearThumbs();
-    show("shop");   // 新手引導從卡店開始
+    show("home");   // 新手引導從主頁開始
   });
 }
 

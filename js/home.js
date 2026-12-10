@@ -8,7 +8,18 @@ import { scoutStatus } from "./scout.js";
 import { setParkView } from "./park.js";
 import { ACH, gotCount, unclaimed } from "./ach.js";
 import { today } from "./store.js";
+import { tutorial } from "./tutorial.js";
+import { edLabel } from "./store.js";
 import { $, modal, shortName } from "./ui.js";
+
+// 王牌卡下面的名牌：A 的「── MY ACE ──」＋名字旁邊放稀有度徽章（2026-12-11 使用者從比較圖選的）
+function aceCap(card, ace) {
+  if (!card) return `<div class="ac-empty">開卡包收集球員，最好的那張會放在這裡</div>`;
+  const ed = edLabel(ace);
+  return `<span class="ac-kicker">MY ACE</span>
+    <div class="ac-line"><b class="ac-name">${card.name}</b><i class="ac-tier t-${ace.rarity}"><span class="r-${ace.rarity}">${TIER[ace.rarity].zh}</span>${ed ? ` ${ed}` : ""}</i></div>
+    <button class="ace-btn" data-h="ace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>換一張</button>`;
+}
 
 // 主頁風格：存在這支手機（跟音效開關一樣），不放存檔
 export const HOME_STYLES = [
@@ -39,7 +50,7 @@ export function initHome() {
     }
   });
   // 球探倒數：主頁開著時每秒更新今日任務
-  setInterval(() => { if ($("#view-home").classList.contains("active")) renderTasks(); }, 1000);
+  setInterval(() => { if ($("#view-home").classList.contains("active")) renderTasks(true); }, 1000);
 }
 
 // 王牌卡：玩家選的那張；沒選、或那張賣掉了，就用最稀有的那張
@@ -66,9 +77,7 @@ export function renderHome() {
         <div><span>全壘打最佳</span><b>${state.derby?.best?.hr ?? 0}</b></div>
       </div>
       <div class="hb-ace" id="homeAce"></div>
-      <div class="hb-cap">${card
-        ? `我的王牌卡 · ${shortName(card.name)} · <span class="r-${ace.rarity}">${TIER[ace.rarity].zh}</span> <button class="link" data-h="ace">換一張</button>`
-        : "開卡包收集球員，最好的那張會放在這裡"}</div>
+      <div class="hb-cap">${aceCap(card, ace)}</div>
     </div>
     <div class="home-body">
       <h3>今日任務</h3><div class="ht-list" id="homeTasks"></div>
@@ -128,7 +137,7 @@ const mmss = (ms) => {
 };
 
 // 今日任務：只放今天真的要做的事；都做完寫「無今日任務」
-function renderTasks() {
+function renderTasks(tick = false) {
   const el = $("#homeTasks");
   if (!el) return;
   const { state } = app;
@@ -153,7 +162,7 @@ function renderTasks() {
     ? tiles.map((x) => `<button class="ht ${x.hot ? "hot" : ""} ${x.wait ? "wait" : ""}" data-h="${x.h}">
         <em>${x.ico}</em><span><b>${x.t}</b><small>${x.s}</small></span></button>`).join("")
     : `<p class="ht-none">無今日任務</p>`;
-  if (el.innerHTML !== html) el.innerHTML = html;
+  if (el.innerHTML !== html) { el.innerHTML = html; if (tick) tutorial("home"); }   // 每秒更新時格子換了：引導的小框重新對準
 }
 
 // 換王牌卡：列出全部的卡（最稀有的在前面）
