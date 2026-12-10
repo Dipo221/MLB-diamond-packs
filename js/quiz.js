@@ -99,7 +99,7 @@ function renderCamp() {
       <b>${t?.zh || a}</b><span class="camp-stars">${k ? starStr(k) : "未過關"}</span></button>`;
   };
   const html = () => `<div class="camp">
-    <div class="qz-top"><button class="link" data-start="home">← 問答</button><span class="qz-mode-name">闖關：2026 球季之路</span></div>
+    <div class="qz-top"><button class="back-btn" data-start="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>問答</button><span class="qz-mode-name">闖關：2026 球季之路</span></div>
     <div class="camp-sum"><div><b>${n}</b>/30 隊</div><div>★ <b>${Object.values(st).reduce((a, b) => a + b, 0)}</b></div>
       <div>難度 <b>第 ${lv} 級</b><small>${lv < 6 ? `再過 ${toNext} 關升級` : "最高難度"}</small></div></div>
     <p class="hint">每關 5 題、都跟那一隊有關，答對 3 題過關（3 題 ★、4 題 ★★、全對 ★★★）。30 隊隨便選；難度看你已經過了幾關，重打舊關也照現在的難度。

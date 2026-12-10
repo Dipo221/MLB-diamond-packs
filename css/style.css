@@ -130,6 +130,15 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .qz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .qz-top .link { padding-left: 0; }
 .qz-mode-name { font-weight: 700; }
+/* 子頁面左上角的「返回」：做成遊戲按鍵（金邊、按下去會壓下去） */
+.back-btn { display: inline-flex; align-items: center; gap: 2px; flex: none; height: 36px; padding: 0 14px 0 8px; border-radius: 10px;
+  border: 1.5px solid var(--accent); background: linear-gradient(#2c3444, #1a2029); color: #f3e3b6; font: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 3px 0 #8a6418, 0 5px 12px rgba(0,0,0,.45); transition: transform .08s, box-shadow .08s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.back-btn svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.back-btn:hover { background: linear-gradient(#354055, #1f2631); }
+.back-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #8a6418, 0 2px 6px rgba(0,0,0,.45); }
+.qz-top { gap: 12px; margin-bottom: 14px; }
 .qz-prog { color: var(--muted); font-family: "Oswald"; margin-left: auto; }
 .qz-earn { color: #ffe08a; font-family: "Oswald"; min-width: 34px; text-align: right; }
 .qz-timer { position: relative; height: 22px; background: #232a35; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
@@ -1161,7 +1170,7 @@ body { isolation: isolate; }
 .ap-item small { display: block; font-size: 11px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ap-item.on { border-color: var(--accent); }
 /* 設定：回主頁、主頁風格 */
-.set-back { margin-bottom: 8px; font-size: 15px; color: var(--accent); }
+.set-back { margin-bottom: 12px; }
 .style-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 12px; }
 .sp-item { padding: 0; border: 2px solid #2c3440; border-radius: 10px; overflow: hidden; background: var(--panel); color: var(--text); cursor: pointer; font: inherit; }
 .sp-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; display: block; }

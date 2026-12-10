@@ -136,7 +136,7 @@ export function renderScout() {
   const runs = sc.runs.slice().sort((a, b) => a.end - b.end), ready = runs.filter((r) => done(r, now)).length;
   const open = sc.board.filter((m) => !m.used), full = sc.runs.length >= S.SLOTS;
   $("#parkRoot").innerHTML = `<div class="sc">
-    <div class="qz-top"><button class="link" data-park="home">← 球場</button><span class="qz-mode-name">球探任務</span></div>
+    <div class="qz-top"><button class="back-btn" data-park="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>球場</button><span class="qz-mode-name">球探任務</span></div>
     <div class="camp-sum"><div>派遣欄<b>${sc.runs.length}/${S.SLOTS}</b></div><div>今天剩下<b>${open.length}</b>個任務</div>
       <div>可以領取<b>${ready}</b>個<small>${ready > 1 ? "" : "半夜 12 點換新任務"}</small></div></div>
     ${ready > 1 ? `<p><button class="btn" data-sc="claimAll">全部領取（${ready} 個）</button></p>` : ""}

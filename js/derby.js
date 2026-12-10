@@ -94,7 +94,7 @@ export function renderDerby() {
   const root = $("#parkRoot");
   const cur = current();
   const d = D();
-  const head = `<div class="qz-top"><button class="link" data-park="home">← 球場</button><span class="qz-mode-name">全壘打大賽</span></div>`;
+  const head = `<div class="qz-top"><button class="back-btn" data-park="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>球場</button><span class="qz-mode-name">全壘打大賽</span></div>`;
   if (!cur) {
     root.innerHTML = `${head}<div class="dby-box"><p>你還沒有打者卡，先去卡店開包吧！</p><p><button class="btn" data-act="shop">去卡店</button></p></div>`;
     return;
