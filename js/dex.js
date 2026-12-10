@@ -46,6 +46,17 @@ export function initDex() {
     localStorage.setItem("mdp-dex-mode", dexUI.mode);
     renderDex();
   }));
+  // 手機的篩選面板：點「篩選」展開／收起，點面板外面收起
+  const bar = $(".dex-bar");
+  const setOpen = (on) => { bar.classList.toggle("open", on); $("#dexFToggle").setAttribute("aria-expanded", on); };
+  $("#dexFToggle").addEventListener("click", () => setOpen(!bar.classList.contains("open")));
+  document.addEventListener("click", (e) => { if (!e.composedPath().includes(bar)) setOpen(false); });   // 守位按鈕點了會重畫，用事件路徑判斷
+  $("#dexGrid").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-clear-filter]")) return;
+    Object.assign(dexUI, { chip: "all", team: "all", ownedOnly: false });
+    $("#dexTeam").value = "all"; $("#dexOwned").checked = false;
+    renderDex();
+  });
   $("#dexDupes").addEventListener("click", openSellDupes);
   $("#dexTiers").addEventListener("click", openTierGuide);
   $("#dexBinder").addEventListener("click", () => app.show("binder"));
@@ -107,6 +118,10 @@ export function renderDex() {
   $("#dexChips").innerHTML = chips.map(([k, l]) =>
     `<button data-chip="${k}" class="${dexUI.chip === k ? "active" : ""}">${l}</button>`).join("");
   $("#dexChips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { dexUI.chip = b.dataset.chip; renderDex(); }));
+  // 「篩選」按鈕上的數字：改了幾個篩選（球隊、守位、只看已擁有；排序不算）
+  const nf = (dexUI.team !== "all") + (dexUI.chip !== "all") + dexUI.ownedOnly;
+  $("#dexFN").textContent = nf || "";
+  $("#dexFToggle").classList.toggle("on", nf > 0);
 
   const cnt = {};
   state.cards.forEach((i) => { cnt[i.rarity] = (cnt[i.rarity] || 0) + 1; });
@@ -200,7 +215,7 @@ export function renderDex() {
   }
 }
 const emptyText = (side, state) => (state.cards.length
-  ? `還沒有${side === "P" ? "投手" : side === "H" ? "打者" : "球員"}符合這些條件。`
+  ? `還沒有${side === "P" ? "投手" : side === "H" ? "打者" : "球員"}符合這些條件。<br><button class="btn ghost small" data-clear-filter>清除篩選</button>`
   : "還沒有任何球員，去卡店開卡包吧！");
 
 function item(c, insts, side) {

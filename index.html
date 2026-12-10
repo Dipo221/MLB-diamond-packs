@@ -64,27 +64,33 @@
         <button data-side="H">打者 <b id="dexNH">0</b></button>
         <button data-side="P">投手 <b id="dexNP">0</b></button>
       </div>
-      <div class="dex-chips" id="dexChips"></div>
-      <div class="dex-tools">
-        <select id="dexTeam" aria-label="球隊"></select>
-        <select id="dexSort" aria-label="排序">
-          <option value="team">依球隊</option>
-          <option value="recent">最近抽到</option>
-          <option value="war">依 WAR</option>
-          <option value="rarity">依稀有度</option>
-          <option value="fav">收藏優先</option>
-          <option value="pos">依守位</option>
-        </select>
-        <div class="mode-toggle">
-          <button data-mode="grid" title="卡片" aria-label="卡片">▦</button>
-          <button data-mode="list" title="清單" aria-label="清單">☰</button>
+      <!-- 手機：篩選收在這顆按鈕裡，點了才展開（電腦版直接排在同一列） -->
+      <button class="dex-ftoggle" id="dexFToggle" aria-expanded="false">篩選<i id="dexFN"></i></button>
+      <div class="dex-filters" id="dexFilters">
+        <div class="dex-chips" id="dexChips"></div>
+        <div class="dex-tools">
+          <select id="dexTeam" aria-label="球隊"></select>
+          <select id="dexSort" aria-label="排序">
+            <option value="team">依球隊</option>
+            <option value="recent">最近抽到</option>
+            <option value="war">依 WAR</option>
+            <option value="rarity">依稀有度</option>
+            <option value="fav">收藏優先</option>
+            <option value="pos">依守位</option>
+          </select>
+        </div>
+        <div class="dex-tools2">
+          <label class="owned-only"><input type="checkbox" id="dexOwned"> 只看已擁有</label>
+          <div class="mode-toggle">
+            <button data-mode="grid" title="卡片" aria-label="卡片">▦</button>
+            <button data-mode="list" title="清單" aria-label="清單">☰</button>
+          </div>
         </div>
       </div>
     </div>
     <div class="dex-sum">
       <span class="dex-stats" id="dexStats"></span>
-      <span class="row">
-        <label class="owned-only"><input type="checkbox" id="dexOwned"> 只看已擁有</label>
+      <span class="row dex-acts">
         <button class="btn small" id="dexBinder">📒 卡冊</button>
         <button class="btn ghost small" id="dexTiers">卡片等級</button>
         <button class="btn ghost small" id="dexDupes">一鍵賣重複卡</button>

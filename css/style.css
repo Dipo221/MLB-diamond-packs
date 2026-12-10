@@ -460,6 +460,9 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   padding: 4px 12px; border-radius: 999px; cursor: pointer; }
 .dex-chips button.active { background: #e9eef5; color: #141920; border-color: #e9eef5; }
 .dex-tools { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.dex-filters, .dex-tools2 { display: contents; }   /* 電腦版：全部排在同一列 */
+.dex-tools2 { gap: 8px; }
+.dex-ftoggle { display: none; }
 .dex-tools select { background: var(--panel); color: var(--text); border: 1px solid #3a4352; border-radius: 8px; padding: 6px 10px; }
 .mode-toggle { display: flex; border: 1px solid #3a4352; border-radius: 8px; overflow: hidden; flex: none; }
 .mode-toggle button { border: 0; background: none; color: var(--muted); width: 36px; height: 32px; font-size: 16px; cursor: pointer; }
@@ -479,6 +482,7 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .dex-group.COMMON { color: var(--muted); } .dex-group.RARE { color: var(--silver); } .dex-group.LEGEND { color: var(--gold); }
 .dex-group.EMERALD { color: var(--emerald); } .dex-group.BLACKGOLD { color: #f6d77a; } .dex-group.ONEOFONE { color: #ffb0f0; }
 .dex-empty { grid-column: 1 / -1; text-align: center; padding: 40px 0; }
+.dex-empty .btn { margin-top: 12px; }
 /* 依球隊（卡片模式）：一隊一個區塊、一排 5 格（手機 3 格）；電腦上兩隊並排 */
 .dex-grid.by-team { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px 28px; }
 .team-block { min-width: 0; }
@@ -615,17 +619,33 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .stage .pack { --card-h: min(78vw, 48vh, 520px); translate: 0 7vh; }
   @keyframes emerge { 0% { transform: translateY(30%) scale(.62); } 50% { transform: translateY(-24%) scale(.8); } 100% { transform: none; } }
   /* 圖鑑 */
-  .dex-bar { margin: -18px -12px 10px; padding: 10px 12px; gap: 8px; }
-  .dex-tabs { width: 100%; }
-  .dex-tabs button { flex: 1; padding: 7px 2px; white-space: nowrap; font-size: 14px; }
+  /* 手機：黏在上方的只有一列（全部／打者／投手＋篩選），其他收進篩選面板 */
+  .dex-bar { margin: -18px -12px 10px; padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+  .dex-tabs { flex: 1; min-width: 0; padding: 2px; border-radius: 10px; }
+  .dex-tabs button { flex: 1; padding: 6px 2px; white-space: nowrap; font-size: 13px; border-radius: 8px; }
+  .dex-tabs button b { font-size: 12px; margin-left: 2px; }
+  .dex-ftoggle { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 34px; padding: 0 10px;
+    border: 1px solid #3a4352; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .dex-ftoggle::after { content: "▾"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+  .dex-bar.open .dex-ftoggle::after { transform: rotate(180deg); }
+  .dex-ftoggle.on { border-color: var(--accent); color: var(--accent); }
+  .dex-ftoggle i { font-style: normal; font-family: "Oswald"; font-size: 12px; background: var(--accent); color: #1b1407;
+    border-radius: 999px; min-width: 17px; height: 17px; line-height: 17px; text-align: center; }
+  .dex-ftoggle i:empty { display: none; }
+  .dex-filters { display: none; width: 100%; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
+  .dex-bar.open .dex-filters { display: flex; }
   .dex-tools { margin-left: 0; gap: 6px; width: 100%; }
-  .dex-tools select { padding: 6px 4px; flex: 1; min-width: 0; }
-  .mode-toggle button { width: 32px; }
-  .dex-chips { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dex-tools select { padding: 7px 4px; flex: 1; min-width: 0; }
+  .dex-tools2 { display: flex; align-items: center; justify-content: space-between; }
+  .mode-toggle button { width: 36px; }
+  .dex-chips { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .dex-chips::-webkit-scrollbar { display: none; }
   .dex-chips button { flex: none; }
+  /* 不黏的那一塊：一行統計＋一排小按鈕 */
   .dex-sum { margin-bottom: 14px; gap: 6px; }
-  .dex-stats { font-size: 13px; }
+  .dex-stats { font-size: 12px; line-height: 1.4; }
+  .dex-acts { width: 100%; flex-wrap: nowrap; gap: 6px; }
+  .dex-acts .btn { flex: 1; justify-content: center; padding: 6px 4px; font-size: 13px; white-space: nowrap; }
   .dex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
   .dex-grid .slot .count { top: -6px; right: -6px; font-size: 12px; padding: 0 6px; }
   .dex-grid .slot.missing .q { font-size: 36px; }
