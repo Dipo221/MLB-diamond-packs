@@ -4009,11 +4009,13 @@
    "war": 3.0,
    "tier": "CORE",
    "art": [
-    "art/luke-keaschall/gemini-01.png"
+    "art/luke-keaschall/gemini-01.png",
+    "art/luke-keaschall/gemini-02.png"
    ],
    "provisional": false,
    "mask": {
-    "art/luke-keaschall/gemini-01.png": "art/luke-keaschall/_mask-gemini-01.png"
+    "art/luke-keaschall/gemini-01.png": "art/luke-keaschall/_mask-gemini-01.png",
+    "art/luke-keaschall/gemini-02.png": "art/luke-keaschall/_mask-gemini-02.png"
    }
   },
   {
@@ -4924,8 +4926,13 @@
    ],
    "war": 2.6,
    "tier": "ROLE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/ryan-jeffers/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/ryan-jeffers/gemini-01.png": "art/ryan-jeffers/_mask-gemini-01.png"
+   }
   },
   {
    "id": 681198,

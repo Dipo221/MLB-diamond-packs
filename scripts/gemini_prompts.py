@@ -114,6 +114,8 @@ NAMES = {  # 只用來在色碼旁邊補一個大概的顏色名，讓 Gemini �
 NEUTRAL = ("black", "gray", "light gray", "silver", "white")
 # 只用在生圖提示詞的隊色修正（卡框顏色不變）：洛磯 #333366 太接近藍色，Nano Banana 3 畫成偏藍（2026-12-10 使用者）
 PRIMARY_FIX = {"COL": "#4B2E83"}
+# 背號顏色指定（自動規則不合用時）：雙城灰色條紋球衣是紅字深藍外框（2026-12-10 使用者給的照片）
+NUM_COLOR = {"MIN": "red with a navy outline"}
 NAME_FIX = {"#0E3386": "royal blue",  # 自動配色名配錯的色碼（小熊藍被叫成紫色）
             "#EF3E42": "red", "#EF3340": "red", "#E3D4AD": "sand"}  # 道奇／馬林魚的紅被叫成粉紅、響尾蛇沙色被叫成淺灰
 
@@ -194,6 +196,7 @@ def prompt(c, k, bio=None):
     num_color = f"white with a {cname(s)} outline" if lum(p) < 0.55 else f"{cname(s)}"
     if UNIFORMS[c["team"]][0].startswith("white"):  # 白色球衣：背號用隊色（不然白底白字看不到）
         num_color = f"{cname(p)} with a {cname(s)} outline"
+    num_color = NUM_COLOR.get(c["team"], num_color)
     if pitcher:
         arm, glove = ("left", "right") if throws == "L" else ("right", "left")
         _, action, camera = PIT_POSES[k % len(PIT_POSES)]

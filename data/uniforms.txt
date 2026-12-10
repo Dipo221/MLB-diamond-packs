@@ -16,7 +16,7 @@ CWS	black jersey with silver and white trim (NOT a white or pinstriped jersey)	w
 CLE	red jersey with navy trim	plain white pants with navy piping	navy socks
 DET	white home jersey with navy trim	plain white pants with navy piping	navy socks
 KC	powder blue jersey with royal blue trim	plain white pants with royal blue piping	royal blue socks
-MIN	navy jersey with red trim	plain white pants with navy piping	navy socks
+MIN	gray jersey with thin navy pinstripes and red and navy trim, red belt	matching gray pants with thin navy pinstripes and a red and navy side stripe	navy socks
 HOU	orange jersey with navy trim	plain white pants with navy and orange piping	navy socks
 SEA	teal (Northwest green) jersey with navy trim	plain white pants with navy piping	navy socks
 TEX	royal blue jersey with red trim	plain white pants with royal blue piping	royal blue socks
