@@ -345,15 +345,16 @@ async function openTierGuide() {
   const odds = packOdds("COMMON");
   const pct = (p) => `${+(p * 100).toFixed(2)}%`;
   const m = modal(`<h3>卡片等級</h3>
-    <p class="hint">每次開卡都會重新擲等級，由低到高、越往下越稀有。限量卡每位球員有張數上限，卡上印著編號。</p>
+    <p class="hint">每次開卡都會重新擲等級，由低到高、越往下越稀有。限量卡每位球員有張數上限，卡上印著編號。還沒開到過的等級，開到才看得到卡面。</p>
     <div class="tier-guide">${TIERS.map((t, i) => `<div class="tg-row">
-      <canvas width="180" height="252" data-i="${i}"></canvas>
+      ${state.tiers[t.id] ? `<canvas width="180" height="252" data-i="${i}"></canvas>` : `<div class="tg-lock t-${t.id}"><span>?</span></div>`}
       <div><b class="r-${t.id}">${t.zh}</b>${t.zh !== t.mark.replace(/★+ /, "") ? ` <small>${t.mark}</small>` : ""}
         <p>一般包 ${pct(odds[i].p)}${t.limit ? ` · 每位球員限量 ${t.limit} 張` : ""}</p>
         <p class="hint">賣給卡店 ${coins(t.sell, 14)}</p></div></div>`).join("")}</div>
     <div class="sticky-act"><button class="btn ghost" id="no">關閉</button></div>`);
   m.el.querySelector("#no").onclick = m.close;
   for (const [i, t] of TIERS.entries()) {
+    if (!state.tiers[t.id]) continue;   // 沒開到過：不畫卡面
     const inst = { ...base, rarity: t.id, ed: t.limit ? Math.min(t.limit, 7) : undefined };
     renderCard(sample, inst, 0.24).then((cv) => m.el.querySelector(`canvas[data-i="${i}"]`).getContext("2d").drawImage(cv, 0, 0, 180, 252));
   }

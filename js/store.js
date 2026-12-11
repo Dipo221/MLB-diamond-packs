@@ -53,6 +53,11 @@ function migrate(s) {
   s.freePacks ??= 0;
   s.pity ??= 0;              // 連續幾包沒開到明星（§3.1）
   s.ed ??= {};               // 限量卡已經發出幾張："pid|TIER" → 張數（賣掉也不回收）
+  if (!s.tiers) {            // 開到過的等級（§4.3 卡片等級頁：沒開過的不給看卡面）；舊存檔用現有的卡＋限量發卡紀錄補上
+    s.tiers = {};
+    (s.cards || []).forEach((c) => { s.tiers[c.rarity] = 1; });
+    Object.keys(s.ed).forEach((k) => { s.tiers[k.split("|")[1]] = 1; });
+  }
   s.rookie ??= { date: "", n: 0 };   // 新人包今天買了幾包
   s.earned ??= 0;            // 累計賺到的金幣（成就、統計用）
   s.quiz ??= {};             // 知識問答（§6）

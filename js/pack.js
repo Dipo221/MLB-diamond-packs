@@ -1,7 +1,7 @@
 // 開包動畫（GAME_DESIGN.md §7）：卡包晃動 → 撕開 → 卡片升起 → 發光預告稀有度 → 翻牌 → 特效
 import { renderCard, seeded, sparkle, emeraldFacets, goldFlakes, holoFilm, sparkleSpots, fillPoly, ART_BOX,
   W as CW, H as CH } from "./card.js";
-import { TIER, TIERS, RANK, edLabel } from "./store.js";
+import { TIER, TIERS, RANK, edLabel, save } from "./store.js";
 import { zh } from "./teams.js";
 import * as sfx from "./sfx.js";
 import { app } from "./app.js";
@@ -512,4 +512,7 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
   stage.innerHTML = ""; ui.innerHTML = "";
   // 這些卡翻開過了，隱藏成就才算它們（ach.js 的 checkAch）
   app.seenUpTo = Math.max(app.seenUpTo ?? 0, ...results.map((r) => r.inst.serial));
+  // 卡片等級頁：翻開了才算開到過這個等級
+  const st = app.state;
+  if (results.some((r) => !st.tiers[r.inst.rarity])) { results.forEach((r) => { st.tiers[r.inst.rarity] = 1; }); save(st); }
 }

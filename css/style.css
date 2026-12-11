@@ -597,6 +597,16 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .tg-row { display: flex; gap: 12px; align-items: center; background: #151a22; border-radius: 10px; padding: 8px 10px; }
 .tg-row canvas { width: 84px; height: auto; aspect-ratio: 180/252; border-radius: 5px; flex: none; }
 .tg-row b { font-size: 17px; }
+/* 還沒開到過的等級：空白剪影卡，外框用等級顏色 */
+.tg-lock { width: 84px; aspect-ratio: 180/252; border-radius: 5px; flex: none; display: grid; place-items: center;
+  border: 3px solid #6d7480; background: repeating-linear-gradient(135deg, #1b212b 0 6px, #171c25 6px 12px); }
+.tg-lock span { font: 700 34px/1 "Oswald", sans-serif; color: rgba(255,255,255,.28); }
+.tg-lock.t-RARE { border-color: #8fb0ff; box-shadow: 0 0 8px rgba(143,176,255,.35); }
+.tg-lock.t-LEGEND { border-color: var(--gold); box-shadow: 0 0 10px rgba(242,201,76,.4); }
+.tg-lock.t-EMERALD { border-color: var(--emerald); box-shadow: 0 0 10px rgba(95,240,164,.4); }
+.tg-lock.t-BLACKGOLD { border-color: #c9a23c; background: repeating-linear-gradient(135deg, #0d0d0d 0 6px, #151310 6px 12px); box-shadow: 0 0 10px rgba(255,200,70,.4); }
+.tg-lock.t-ONEOFONE { border: 3px solid transparent; background: linear-gradient(#1b212b, #1b212b) padding-box,
+  linear-gradient(135deg, #ff6b6b, #ffd93d, #6bff95, #6bd5ff, #c56bff) border-box; box-shadow: 0 0 12px rgba(255,143,224,.4); }
 .tg-row small { color: var(--muted); font-family: "Oswald"; }
 .tg-row p { margin: 4px 0 0; font-size: 14px; }
 
