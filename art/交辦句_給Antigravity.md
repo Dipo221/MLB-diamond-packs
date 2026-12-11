@@ -10,6 +10,8 @@
 
 順序：先處理 art/修改清單.md 的待修改項目（如果有），
 再依 python3 scripts/art_todo.py 列出的順序，畫還沒有插畫的球員。
+（使用者正在用 Gemini App 畫 josh-jung、eduardo-rodriguez、drake-baldwin、oneil-cruz、mike-trout、shane-baz、jeremy-pena，
+這 7 位跳過不要畫；畫到 dansby-swanson 就停。）
 
 每位球員畫 1 張，存成 art/<slug>/gemini-01.png：
 - 制服照 art_todo.py 列的那一套（data/uniforms.txt），有「個人特色」的一定要畫。

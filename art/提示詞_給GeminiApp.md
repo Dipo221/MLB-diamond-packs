@@ -25,7 +25,7 @@
 - 左右手相反 → 跟它說「he is a LEFT-handed batter/pitcher, mirror the pose」（RIGHT 同理）。
 - 多了本人沒有的鬍子 → 跟它說「match his facial hair exactly as in image 2」。
 
-## 24. Josh Jung（TEX 3B，#6，B/T R/R）
+## 15. Josh Jung（TEX 3B，#6，B/T R/R）
 
 - 動作：準備揮棒、抬腿（從投手方向看）
 - 第 2 張照片：`art/_reference/photos/josh-jung.jpg`
@@ -51,7 +51,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 6.
 ```
 
-## 23. Eduardo Rodriguez（AZ SP，#57，B/T L/L）
+## 14. Eduardo Rodriguez（AZ SP，#57，B/T L/L）
 
 - 動作：出手後的收尾動作
 - 第 2 張照片：`art/_reference/photos/eduardo-rodriguez.jpg`
@@ -77,7 +77,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the cap, glove, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 57.
 ```
 
-## 22. Drake Baldwin（ATL C，#30，B/T L/R）
+## 13. Drake Baldwin（ATL C，#30，B/T L/R）
 
 - 動作：全壘打甩棒、看球飛出去
 - 第 2 張照片：`art/_reference/photos/drake-baldwin.jpg`
@@ -103,7 +103,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 30.
 ```
 
-## 21. Oneil Cruz（PIT CF，#15，B/T L/R）
+## 12. Oneil Cruz（PIT CF，#15，B/T L/R）
 
 - 動作：全壘打甩棒、看球飛出去
 - 第 2 張照片：`art/_reference/photos/oneil-cruz.jpg`
@@ -129,7 +129,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 15.
 ```
 
-## 20. Mike Trout（LAA CF，#27，B/T R/R）
+## 11. Mike Trout（LAA CF，#27，B/T R/R）
 
 - 動作：揮完棒收尾（側面）
 - 第 2 張照片：`art/_reference/photos/mike-trout.jpg`
@@ -155,7 +155,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 27.
 ```
 
-## 19. Shane Baz（BAL SP，#34，B/T R/R）
+## 10. Shane Baz（BAL SP，#34，B/T R/R）
 
 - 動作：出手後的收尾動作
 - 第 2 張照片：`art/_reference/photos/shane-baz.jpg`
@@ -181,7 +181,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the cap, glove, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 34.
 ```
 
-## 18. Jeremy Peña（HOU SS，#3，B/T R/R）
+## 9. Jeremy Peña（HOU SS，#3，B/T R/R）
 
 - 動作：揮完棒收尾（側面）
 - 第 2 張照片：`art/_reference/photos/jeremy-pena.jpg`
@@ -207,7 +207,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 3.
 ```
 
-## 17. Dansby Swanson（CHC SS，#7，B/T R/R）
+## 8. Dansby Swanson（CHC SS，#7，B/T R/R）
 
 - 動作：擊中球的瞬間（正面斜角、略低）
 - 第 2 張照片：`art/_reference/photos/dansby-swanson.jpg`
@@ -233,7 +233,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 7.
 ```
 
-## 16. Sonny Gray（BOS SP，#54，B/T R/R）
+## 7. Sonny Gray（BOS SP，#54，B/T R/R）
 
 - 動作：跨步、手臂拉到最後面
 - 第 2 張照片：`art/_reference/photos/sonny-gray.jpg`
@@ -259,7 +259,7 @@ Composition: landscape 5:4. Player large in the frame, centered and slightly low
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the cap, glove, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 54.
 ```
 
-## 15. Chase DeLauter（CLE RF，#24，B/T L/L）
+## 6. Chase DeLauter（CLE RF，#24，B/T L/L）
 
 - 動作：擊中球的瞬間（正面斜角、略低）
 - 第 2 張照片：`art/_reference/photos/chase-delauter.jpg`

@@ -2492,8 +2492,13 @@
    ],
    "war": 3.8,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/ranger-suarez/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/ranger-suarez/gemini-01.png": "art/ranger-suarez/_mask-gemini-01.png"
+   }
   },
   {
    "id": 680757,
@@ -2531,8 +2536,13 @@
    ],
    "war": 3.8,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/steven-kwan/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/steven-kwan/gemini-01.png": "art/steven-kwan/_mask-gemini-01.png"
+   }
   },
   {
    "id": 682928,
@@ -2570,8 +2580,13 @@
    ],
    "war": 3.7,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/cj-abrams/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/cj-abrams/gemini-01.png": "art/cj-abrams/_mask-gemini-01.png"
+   }
   },
   {
    "id": 695243,
@@ -2697,8 +2712,13 @@
    ],
    "war": 3.6,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/jake-bauers/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/jake-bauers/gemini-01.png": "art/jake-bauers/_mask-gemini-01.png"
+   }
   },
   {
    "id": 664034,
@@ -2735,8 +2755,13 @@
    ],
    "war": 3.6,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/ty-france/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/ty-france/gemini-01.png": "art/ty-france/_mask-gemini-01.png"
+   }
   },
   {
    "id": 677587,
@@ -2774,8 +2799,13 @@
    ],
    "war": 3.6,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/brayan-rocchio/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/brayan-rocchio/gemini-01.png": "art/brayan-rocchio/_mask-gemini-01.png"
+   }
   },
   {
    "id": 683002,
@@ -2812,8 +2842,13 @@
    ],
    "war": 3.6,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/gunnar-henderson/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/gunnar-henderson/gemini-01.png": "art/gunnar-henderson/_mask-gemini-01.png"
+   }
   },
   {
    "id": 571448,
@@ -2850,8 +2885,13 @@
    ],
    "war": 3.5,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/nolan-arenado/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/nolan-arenado/gemini-01.png": "art/nolan-arenado/_mask-gemini-01.png"
+   }
   },
   {
    "id": 641355,
@@ -2889,8 +2929,13 @@
    ],
    "war": 3.5,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/cody-bellinger/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/cody-bellinger/gemini-01.png": "art/cody-bellinger/_mask-gemini-01.png"
+   }
   },
   {
    "id": 646240,
