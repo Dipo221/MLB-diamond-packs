@@ -226,3 +226,4 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-11：再裝 sean-burke（App）、riley-greene、alec-burleson → 126 / 150。Greene、Burleson 在 App 左右手反 → API pose 2；Burleson API 又畫成完整右打 → 左右翻轉＋API edit 只修鏡像背號（edit 自己加了米色外框，本機裁掉再縮回原尺寸）。**API edit 可能自己加外框，修完要看四邊。** API 累計約 4.33 美元。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。
 - 2026-12-11：卡片等級頁（GAME_DESIGN §4.3）：還沒開到過的等級不給看卡面，改成等級顏色外框的「？」剪影卡（`.tg-lock`），文字照舊。存檔新增 `tiers`（開到過的等級，賣掉也算；舊存檔用現有卡＋`ed` 補），在 `playOpening` 播完才記，不爆雷。
+- 2026-12-11：iPhone（iOS 26 Safari）手機下方選單捲動後卡在畫面中間 → 手機時 `main.js` 把 `<nav>` 從 sticky 的上方列搬到 body 最外層（電腦寬度搬回上方列）。WebKit 本身也有 fixed bottom:0 在網址列縮放時跑位的 bug，搬出來後要請 iPhone 使用者再確認。

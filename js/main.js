@@ -35,6 +35,11 @@ async function init() {
   $$(".coin-slot").forEach((i) => { i.outerHTML = coinIcon(+i.dataset.size || 18); });
 
   $$("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+  // 手機：下方選單搬到 body 最外層。放在 sticky 的上方列裡面時，iPhone Safari 捲動後選單會卡在畫面中間
+  const navEl = $("nav"), navMq = matchMedia("(max-width: 700px)");
+  const placeNav = () => { if (navMq.matches) document.body.append(navEl); else $(".topbar .counters").before(navEl); };
+  navMq.addEventListener("change", placeNav);
+  placeNav();
   initShop();
   initDex();
   initQuiz();
