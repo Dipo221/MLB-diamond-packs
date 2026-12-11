@@ -425,6 +425,8 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
 .open-ui { position: absolute; bottom: 4vh; left: 0; right: 0; display: flex; flex-direction: column;
   align-items: center; gap: 12px; z-index: 4; padding: 0 16px; text-align: center; }
 .open-ui .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+/* 開包畫面打開時，底下頁面的新手引導小框先藏起來（不然會透出來疊在說明文字上）；開完會重新出現 */
+body:has(#opening:not(.hidden)) .coach { display: none; }
 .reveal-title { font-family: "Alfa Slab One"; font-size: 28px; text-align: center; }
 .badge-new { display: inline-block; background: #e5484d; color: #fff; font-family: "Oswald"; font-size: 16px;
   padding: 2px 10px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
@@ -636,6 +638,10 @@ nav button.dot::after { content: ""; position: absolute; top: 6px; right: 6px; w
   .results { inset: 4vh 3vw 23vh; }
   /* 撕卡包畫面：卡包小一點、放低一點，滑一下就撕開 */
   .stage .pack { --card-h: min(78vw, 48vh, 520px); translate: 0 7vh; }
+  /* 開包翻開後下面有名字＋按鈕（名字換兩行時約 270px 高）：卡片放高一點、依看得到的高度縮小，不要被蓋到。
+     iPhone Safari 的 vh 是網址列縮起來時的高度（比看得到的還高），能用 dvh 就用 dvh（2026-12-11 iPhone 測試） */
+  .stage > .card3d { margin-bottom: 160px; --card-h: min(58vh, 520px, 108vw, calc(92vh - 300px)); }
+  @supports (height: 100dvh) { .stage > .card3d { --card-h: min(58dvh, 520px, 108vw, calc(92dvh - 300px)); } }
   @keyframes emerge { 0% { transform: translateY(30%) scale(.62); } 50% { transform: translateY(-24%) scale(.8); } 100% { transform: none; } }
   /* 圖鑑 */
   /* 手機：黏在上方的只有一列（全部／打者／投手＋篩選），其他收進篩選面板 */
