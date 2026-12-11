@@ -10,10 +10,12 @@
   排在投手格、或在圖鑑／開卡包按「看投手」時換上（不算收藏版本，抽卡不會抽到）。
 - 夜間卡的球員遮罩（art/<slug>/_mask-<檔名>.png）：先自動跑 make_masks.py 補齊缺的（要有 ~/.venvs/rembg），
   有遮罩的插畫記在 "mask"（插畫路徑 → 遮罩路徑），夜間版只把背景調暗。
+- 遊戲用的小 WebP（art/<slug>/web/<檔名>.webp）：自動跑 make_web_art.py 轉新的插畫；遊戲先讀 WebP，原圖留著下載、重畫用。
 用法：python3 scripts/build_cards.py
 """
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +57,8 @@ def make_masks():
 
 def main():
     make_masks()
+    # 遊戲用的小 WebP（art/<slug>/web/）：新插畫自動轉，不然手機要下載 1 MB 的原圖
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "make_web_art.py")], check=False)
     lg = json.loads((ROOT / "data" / "league-2026.json").read_text(encoding="utf-8"))
     pool = json.loads((ROOT / "data" / "pool.json").read_text(encoding="utf-8"))
     teams = {t["abbr"]: t for t in lg["teams"].values()}

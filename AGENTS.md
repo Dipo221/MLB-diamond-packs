@@ -53,7 +53,7 @@ MLB-diamond-packs/
 │   ├── 交辦句_給Antigravity.md
 │   └── 提示詞_給GeminiApp.md  ← gemini_prompts.py 產生，使用者在 Gemini App 手動畫用
 ├── art-local/                ← 本機 GPU 的實驗圖（不進 git、不進遊戲）
-├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts
+├── scripts/                  ← fetch_league / fetch_lineups / fetch_cardback / fetch_quiz_extra / build_pool / build_cards / build_battle / build_season / build_quiz / art_todo / gemini_prompts / make_web_art
 ├── js/main.js                ← 啟動、切換頁面（卡店／圖鑑／主頁／問答／球場；設定從主頁 ⚙ 進去）、選單、每頁背景、設定
 ├── js/ach.js                 ← 隱藏成就（26 個清單、檢查、成就頁、領取；存檔 `state.ach`）
 ├── js/home.js                ← 主頁（記分板、王牌卡、今日任務、收集進度、最近開到的卡；風格 A／B／C 存 localStorage `mdp-home-style`）
@@ -114,7 +114,7 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
    - 構圖：**橫式約 6:5**，人物在中間偏下，頭頂留一點天空（右上角會蓋背號、下緣會蓋名字橫幅）。
 5. **不可以有**：任何字、字母、數字以外的文字（背號可以）、擬聲字、浮水印、卡框。
 6. 檢查：把圖讀回來放大看帽子、胸口、背景看板有沒有字母或隊徽；有就重畫，最多 3 次，還不行就停下來問使用者。
-7. 通過後存成 `art/<slug>/gemini-NN.png`，跑 `python3 scripts/build_cards.py`，在第 8 節記一行。
+7. 通過後存成 `art/<slug>/gemini-NN.png`，跑 `python3 scripts/build_cards.py`（會自動轉一份遊戲用的小 WebP 到 `art/<slug>/web/`，要一起進 git），在第 8 節記一行。
 8. 碰到生圖額度上限（HTTP 429）就停，告訴使用者畫到哪一位。
 
 ## 6. 本機 GPU（ComfyUI＋Z-Image Turbo）
@@ -227,3 +227,4 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。
 - 2026-12-11：卡片等級頁（GAME_DESIGN §4.3）：還沒開到過的等級不給看卡面，改成等級顏色外框的「？」剪影卡（`.tg-lock`），文字照舊。存檔新增 `tiers`（開到過的等級，賣掉也算；舊存檔用現有卡＋`ed` 補），在 `playOpening` 播完才記，不爆雷。
 - 2026-12-11：iPhone（iOS 26 Safari）手機下方選單捲動後卡在畫面中間 → 手機時 `main.js` 把 `<nav>` 從 sticky 的上方列搬到 body 最外層（電腦寬度搬回上方列）。WebKit 本身也有 fixed bottom:0 在網址列縮放時跑位的 bug，搬出來後要請 iPhone 使用者再確認。
+- 2026-12-11：手機進遊戲、開包很慢（朋友開 10 包卡片翻不開）：插畫原圖 PNG 一張 0.7～1.6 MB，開 10 包要下載 20 MB 以上，開包時要等插畫下載完才能翻。→ `make_web_art.py` 轉成寬 800 的 WebP（一張約 75 KB，158 張 258 MB → 12.5 MB），`card.js` 的 `artImage()` 先讀 `web/*.webp`、沒有才讀原圖；`playOpening` 開始時照順序先下載這次所有卡的插畫。模擬 3 Mbps：主頁 27.6 秒 → 3.7 秒、開 10 包下載 20.6 MB → 0.8 MB、每張不用再等。原圖不動（下載、重畫、遮罩用）。

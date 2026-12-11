@@ -55,8 +55,9 @@ export function initHome() {
 
 // 王牌卡：玩家選的那張；沒選、或那張賣掉了，就用最稀有的那張
 function aceInst() {
-  const { state } = app;
-  return state.cards.find((c) => c.serial === state.ace) || bestOf(state.cards);
+  // 只挑卡池裡還有的球員（更新數據後被擠掉的球員，卡還在存檔裡，但畫不出來，主頁會整個出錯）
+  const mine = app.state.cards.filter((c) => app.byId.has(c.pid));
+  return mine.find((c) => c.serial === app.state.ace) || bestOf(mine);
 }
 
 export function renderHome() {

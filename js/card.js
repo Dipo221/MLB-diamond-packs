@@ -33,6 +33,13 @@ export function asRole(card, role) {
 }
 
 // 每張卡實體決定要用哪張插畫：已鎖定的用鎖定的；還沒有正式插畫時，依 artSeed 從現有的（可能是暫用）挑
+// 插畫：先讀 web/ 裡的小 WebP（make_web_art.py 轉的；原圖 1 MB 上下，手機開包會等很久、卡片翻不開）；還沒轉的新圖才讀原圖
+export async function artImage(card, inst) {
+  const src = artFor(card, inst);
+  if (!src) return null;
+  return (await loadImage(src.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/web/$1.webp"))) || loadImage(src);
+}
+
 export function artFor(card, inst) {
   if (inst.art && card.art.includes(inst.art)) return inst.art;
   if (!card.art.length) return null;
@@ -507,7 +514,7 @@ export async function renderCard(card, inst, scale = 1, target = null, role = "B
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   const rarity = inst.rarity;
   const artSrc = artFor(card, inst);
-  const im = artSrc ? await loadImage(artSrc) : null;
+  const im = await artImage(card, inst);
   // 夜間版用球員遮罩（make_masks.py 產生）：只有背景變夜晚，球員保持原本亮度
   const mask = im && inst.sky === "night" && card.mask?.[artSrc] ? await loadImage(card.mask[artSrc]) : null;
 

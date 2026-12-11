@@ -1,5 +1,5 @@
 // 開包動畫（GAME_DESIGN.md §7）：卡包晃動 → 撕開 → 卡片升起 → 發光預告稀有度 → 翻牌 → 特效
-import { renderCard, seeded, sparkle, emeraldFacets, goldFlakes, holoFilm, sparkleSpots, fillPoly, ART_BOX,
+import { renderCard, artImage, asRole, seeded, sparkle, emeraldFacets, goldFlakes, holoFilm, sparkleSpots, fillPoly, ART_BOX,
   W as CW, H as CH } from "./card.js";
 import { TIER, TIERS, RANK, edLabel, save } from "./store.js";
 import { zh } from "./teams.js";
@@ -374,6 +374,8 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
   const calm = () => overlay.classList.remove(...fxClasses);
   overlay.classList.remove("hidden");
   calm();
+  // 先把這次開到的插畫照順序下載（第一張先），後面的卡翻到時就已經好了
+  results.reduce((p, r) => p.then(() => artImage(asRole(r.card, "B"), r.inst)), Promise.resolve());
   let i = 0;
   for (; i < results.length; i++) {
     const { card, inst, isNew, pack: type } = results[i];
