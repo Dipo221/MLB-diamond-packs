@@ -25,84 +25,6 @@
 - 左右手相反 → 跟它說「he is a LEFT-handed batter/pitcher, mirror the pose」（RIGHT 同理）。
 - 多了本人沒有的鬍子 → 跟它說「match his facial hair exactly as in image 2」。
 
-## 27. Riley Greene（DET LF，#31，B/T L/L）
-
-- 動作：擊中球的瞬間（正面斜角、略低）
-- 第 2 張照片：`art/_reference/photos/riley-greene.jpg`
-- 存成：`art/riley-greene/gemini-01.png`（或 `.jpeg`／`.webp`）
-
-```
-Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
-
-Image 2 is a real photo of Riley Greene. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
-
-Subject: a vintage American comic-book illustration of MLB outfielder Riley Greene, a LEFT-handed batter (he bats from the left-handed batter's box on the first-base side of home plate, right shoulder toward the pitcher; on the bat his LEFT hand is the top hand, nearer the barrel, and his RIGHT hand is the bottom hand at the knob; this is the MIRROR IMAGE of a typical right-handed swing, do not draw a right-handed batter), shown just after contact: the ball has just left the END of the bat (the thick barrel, never the middle of the bat) and is flying away in the direction of the swing, with black speed lines trailing back toward the barrel; the bat is out in front of the plate, his right foot planted and his hips turning hard. He is 6'2" and 200 lb: tall, strong and athletic.
-
-Camera: front three-quarter view from slightly low, so his face and chest are clearly visible.
-
-Uniform: white home jersey with navy trim, jersey number 31 in navy with a orange outline, plain white pants with navy piping, navy socks, black batting gloves, plain navy (#0C2340) batting helmet with NO logo; use the exact team colors (navy (#0C2340) and orange (#FA4616)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
-
-Style: bold black ink outlines with varied line weight; large solid black shadows under the helmet brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
-
-Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
-
-Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
-
-Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 31.
-```
-
-## 26. Sean Burke（CWS SP，#59，B/T R/R）
-
-- 動作：抬腿到最高點
-- 第 2 張照片：`art/_reference/photos/sean-burke.jpg`
-- 存成：`art/sean-burke/gemini-01.png`（或 `.jpeg`／`.webp`）
-
-```
-Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
-
-Image 2 is a real photo of Sean Burke. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
-
-Subject: a vintage American comic-book illustration of MLB pitcher Sean Burke, a RIGHT-handed pitcher (throws with his RIGHT hand, glove on his LEFT hand), shown at the top of his windup: his left knee raised high toward his chest, the ball hidden in his glove at chest height, eyes fixed on home plate. He is 6'6" and 240 lb: very tall, strong and athletic.
-
-Camera: front three-quarter view from the third-base side (the side his chest faces during his windup), so his chest, face and raised left knee face the viewer; home plate is off the RIGHT edge of the image, so he looks toward the RIGHT side of the image and will throw toward image-RIGHT, medium shot.
-
-Uniform: black jersey with silver and white trim (NOT a white or pinstriped jersey), jersey number 59 in white with a silver outline, white pants with thin black pinstripes, black socks, plain black (#27251F) baseball cap with NO logo or letter, plain brown leather glove with no logo; use the exact team colors (black (#27251F) and silver (#C4CED4)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
-
-Style: bold black ink outlines with varied line weight; large solid black shadows under the cap brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
-
-Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
-
-Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
-
-Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the cap, glove, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 59.
-```
-
-## 25. Alec Burleson（STL 1B，#41，B/T L/L）
-
-- 動作：擊中球的瞬間（正面斜角、略低）
-- 第 2 張照片：`art/_reference/photos/alec-burleson.jpg`
-- 存成：`art/alec-burleson/gemini-01.png`（或 `.jpeg`／`.webp`）
-
-```
-Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
-
-Image 2 is a real photo of Alec Burleson. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
-
-Subject: a vintage American comic-book illustration of MLB first baseman Alec Burleson, a LEFT-handed batter (he bats from the left-handed batter's box on the first-base side of home plate, right shoulder toward the pitcher; on the bat his LEFT hand is the top hand, nearer the barrel, and his RIGHT hand is the bottom hand at the knob; this is the MIRROR IMAGE of a typical right-handed swing, do not draw a right-handed batter), shown just after contact: the ball has just left the END of the bat (the thick barrel, never the middle of the bat) and is flying away in the direction of the swing, with black speed lines trailing back toward the barrel; the bat is out in front of the plate, his right foot planted and his hips turning hard. He is 6'0" and 225 lb: average height, powerful and thick-set.
-
-Camera: front three-quarter view from slightly low, so his face and chest are clearly visible.
-
-Uniform: white home jersey with red trim, jersey number 41 in red with a navy outline, plain white pants with red piping, red socks, black batting gloves, plain red (#C41E3A) batting helmet with NO logo; use the exact team colors (red (#C41E3A) and navy (#0C2340)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
-
-Style: bold black ink outlines with varied line weight; large solid black shadows under the helmet brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
-
-Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
-
-Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
-
-Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 41.
-```
-
 ## 24. Josh Jung（TEX 3B，#6，B/T R/R）
 
 - 動作：準備揮棒、抬腿（從投手方向看）
@@ -283,4 +205,82 @@ Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, 
 Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
 
 Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 3.
+```
+
+## 17. Dansby Swanson（CHC SS，#7，B/T R/R）
+
+- 動作：擊中球的瞬間（正面斜角、略低）
+- 第 2 張照片：`art/_reference/photos/dansby-swanson.jpg`
+- 存成：`art/dansby-swanson/gemini-01.png`（或 `.jpeg`／`.webp`）
+
+```
+Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
+
+Image 2 is a real photo of Dansby Swanson. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
+
+Subject: a vintage American comic-book illustration of MLB shortstop Dansby Swanson, a RIGHT-handed batter (he bats from the right-handed batter's box on the third-base side of home plate, left shoulder toward the pitcher; on the bat his RIGHT hand is the top hand, nearer the barrel, and his LEFT hand is the bottom hand at the knob), shown just after contact: the ball has just left the END of the bat (the thick barrel, never the middle of the bat) and is flying away in the direction of the swing, with black speed lines trailing back toward the barrel; the bat is out in front of the plate, his left foot planted and his hips turning hard. He is 6'0" and 190 lb: average height, strong and athletic.
+
+Camera: front three-quarter view from slightly low, so his face and chest are clearly visible.
+
+Uniform: white home jersey with thin royal blue pinstripes, jersey number 7 in royal blue with a red outline, white pants with thin royal blue pinstripes, royal blue socks, black batting gloves, plain royal blue (#0E3386) batting helmet with NO logo; use the exact team colors (royal blue (#0E3386) and red (#CC3433)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
+
+Style: bold black ink outlines with varied line weight; large solid black shadows under the helmet brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
+
+Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
+
+Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
+
+Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 7.
+```
+
+## 16. Sonny Gray（BOS SP，#54，B/T R/R）
+
+- 動作：跨步、手臂拉到最後面
+- 第 2 張照片：`art/_reference/photos/sonny-gray.jpg`
+- 存成：`art/sonny-gray/gemini-01.png`（或 `.jpeg`／`.webp`）
+
+```
+Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
+
+Image 2 is a real photo of Sonny Gray. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
+
+Subject: a vintage American comic-book illustration of MLB pitcher Sonny Gray, a RIGHT-handed pitcher (throws with his RIGHT hand, glove on his LEFT hand), shown in a long stride toward home plate with his right arm cocked back high behind his head holding the ball and his glove arm pointing at the target; his left foot is the one striding forward and planted in front, his right foot pushing off the rubber behind him. He is 5'10" and 190 lb: on the shorter side, strong and athletic.
+
+Camera: side view, wide shot showing the full stride.
+
+Uniform: white home jersey with red trim, jersey number 54 in red with a navy outline, plain white pants with red piping, red socks, plain navy (#0C2340) baseball cap with NO logo or letter, plain brown leather glove with no logo; use the exact team colors (red (#BD3039) and navy (#0C2340)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
+
+Style: bold black ink outlines with varied line weight; large solid black shadows under the cap brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
+
+Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
+
+Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
+
+Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the cap, glove, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 54.
+```
+
+## 15. Chase DeLauter（CLE RF，#24，B/T L/L）
+
+- 動作：擊中球的瞬間（正面斜角、略低）
+- 第 2 張照片：`art/_reference/photos/chase-delauter.jpg`
+- 存成：`art/chase-delauter/gemini-01.png`（或 `.jpeg`／`.webp`）
+
+```
+Image 1 is a STYLE SWATCH: four detail crops from our card series. Use it ONLY for the art style: ink line work, solid black shadows, Ben-Day halftone dots and the vintage ballpark background style. Do NOT reproduce the 2x2 grid and do not copy any player from it. Make ONE single full illustration.
+
+Image 2 is a real photo of Chase DeLauter. Use it ONLY for his likeness: face shape, skin tone, hair and facial hair. Copy his facial hair exactly as in the photo: if he is clean-shaven there, draw him clean-shaven; do not add a mustache or beard he does not have. Redraw him completely in the comic style of Image 1. Do not copy the photo's pose, background, cap, or any logos or letters in it.
+
+Subject: a vintage American comic-book illustration of MLB outfielder Chase DeLauter, a LEFT-handed batter (he bats from the left-handed batter's box on the first-base side of home plate, right shoulder toward the pitcher; on the bat his LEFT hand is the top hand, nearer the barrel, and his RIGHT hand is the bottom hand at the knob; this is the MIRROR IMAGE of a typical right-handed swing, do not draw a right-handed batter), shown just after contact: the ball has just left the END of the bat (the thick barrel, never the middle of the bat) and is flying away in the direction of the swing, with black speed lines trailing back toward the barrel; the bat is out in front of the plate, his right foot planted and his hips turning hard. He is 6'3" and 235 lb: tall, powerful and thick-set.
+
+Camera: front three-quarter view from slightly low, so his face and chest are clearly visible.
+
+Uniform: red jersey with navy trim, jersey number 24 in white with a red outline, plain white pants with navy piping, navy socks, black batting gloves, plain navy (#00385D) batting helmet with NO logo; use the exact team colors (navy (#00385D) and red (#E50022)), bright and saturated. Only the background uses the muted vintage palette; do not darken or fade the uniform colors.
+
+Style: bold black ink outlines with varied line weight; large solid black shadows under the helmet brim, on the neck, under the arms and in the jersey folds; clear Ben-Day halftone dots in the midtones; a few crisp black curved speed lines around the motion. Heroic but realistic proportions, stylized comic-book face (not photorealistic).
+
+Background: 1950s lithograph-style ballpark with a gray-blue sky, cream clouds, grandstands, light towers, a red-clay infield and muted green grass, with fine halftone texture. Any scoreboard or sign must be completely blank panels with no letters, numbers or symbols.
+
+Composition: landscape 5:4. Player large in the frame, centered and slightly low, with a little sky above his head. Keep the top-right corner as plain sky, because a number will be placed there. Keep important details out of the bottom 10%, because a name banner will cover it. Full-bleed: the illustration fills the whole canvas to every edge, with no border, margin or frame.
+
+Absolutely NO text anywhere: no letters, no words, no team names or wordmarks, no logos on the helmet, jersey or background signs, no scoreboard text, no sound effects, no signature, no watermark, no card frame or border. The only characters allowed are the jersey number 24.
 ```

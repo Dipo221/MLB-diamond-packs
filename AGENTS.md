@@ -220,4 +220,5 @@ MLB Stats API（people、stats）＋ cards.json → fetch_cardback.py → data/c
 - 2026-12-11：再裝 kirk、taj-bradley、andres-gimenez → 113 / 150。Giménez：App 畫成完整右打、API 抬腿版抬錯腳 → 使用者提議把 App 圖左右翻轉（背號 0 對稱，翻了不用修）。**翻轉可用的條件**：原圖是完整、一致的反手（站位＋握棒都對得上），而且背號對稱或之後再修背號；Karros 失敗是因為原圖本身手和站位對不上。API 累計約 4.07 美元。
 - 2026-12-11：新手引導重做（GAME_DESIGN §11.1，`js/tutorial.js`）：主線照順序（歡迎視窗 → 免費卡包 → 開包 → 王牌卡 → 問答 → 買卡包；下一步在別頁時先指選單上那一頁，`away`），其他玩法第一次進去才跳小提示（圖鑑、球場、球探、第一次解開成就）。直接按被指的東西也算看過。舊版引導走完的存檔全部當作看過（`tut.v2`）；設定有「重新看新手引導」。上方列 z-index 改 8（手機下方選單在它裡面，要蓋過引導被指的東西）。
 - 2026-12-11：使用者用 Gemini App 一次畫 10 位（Webb、Soto、Mitchell、Aranda、岡本、Hicks、Nick Martinez、Reynolds、Gilbert、村上）→ 123 / 150。左右手錯 3 張（Soto 整張右打、Hicks 和 Reynolds 握法反）→ API（Nano Banana 3）換動作重畫；Hicks 擊中瞬間版球又黏在棒子中段 → API edit 移到棒頭左上方。API 累計約 4.23 美元。
+- 2026-12-11：再裝 sean-burke（App）、riley-greene、alec-burleson → 126 / 150。Greene、Burleson 在 App 左右手反 → API pose 2；Burleson API 又畫成完整右打 → 左右翻轉＋API edit 只修鏡像背號（edit 自己加了米色外框，本機裁掉再縮回原尺寸）。**API edit 可能自己加外框，修完要看四邊。** API 累計約 4.33 美元。
 - 下一步：依 `python3 scripts/art_todo.py` 從 `ranger-suarez` 繼續畫剩餘 80 位（`gemini-01.png`，照制服表與 §5 規則：打者不畫背面揮完棒、全數皆有參考照）；**左右手由使用者判斷**；畫好跑 `build_cards.py` 就會自動上線。

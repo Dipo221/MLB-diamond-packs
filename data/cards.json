@@ -3578,8 +3578,13 @@
    ],
    "war": 3.2,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/alec-burleson/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/alec-burleson/gemini-01.png": "art/alec-burleson/_mask-gemini-01.png"
+   }
   },
   {
    "id": 680732,
@@ -3615,8 +3620,13 @@
    ],
    "war": 3.2,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/sean-burke/gemini-01.jpeg"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/sean-burke/gemini-01.jpeg": "art/sean-burke/_mask-gemini-01.png"
+   }
   },
   {
    "id": 682985,
@@ -3653,8 +3663,13 @@
    ],
    "war": 3.2,
    "tier": "CORE",
-   "art": [],
-   "provisional": false
+   "art": [
+    "art/riley-greene/gemini-01.png"
+   ],
+   "provisional": false,
+   "mask": {
+    "art/riley-greene/gemini-01.png": "art/riley-greene/_mask-gemini-01.png"
+   }
   },
   {
    "id": 592332,
