@@ -382,6 +382,7 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
     const rest = results.length - i;
     stage.innerHTML = ""; ui.innerHTML = "";
     calm();
+    overlay.classList.remove("carding");
 
     // 1. 卡包：滑過去撕開
     const pack = packEl(type);
@@ -396,6 +397,30 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
     const torn = tearPack(pack).then(() => "torn");
     if ((await Promise.race([torn, choose({ all: allBtn })])) === "all") break;
     ui.innerHTML = "";
+
+    // 翻開後下面的名字＋按鈕先做好、量高度：手機上卡片＋這段文字當成一組放在畫面中間（style.css .carding）
+    // 單包／最後一包沒有「全部翻開」、名字一行或兩行，高度都不一樣，所以每張量一次
+    const title = document.createElement("div");
+    title.className = "reveal-title";
+    title.innerHTML = `${card.name} <span class="r-${inst.rarity}">${markOf(inst)}</span>` +
+      (isNew ? '<span class="badge-new">NEW</span>' : "");
+    const sub = document.createElement("div");
+    sub.className = "hint";
+    sub.textContent = `No.${String(inst.serial).padStart(4, "0")} · ${zh(card.team)} ${card.pos} · ${SKY[inst.sky]}` +
+      (inst.rarity === "ONEOFONE" ? " · 全世界唯一的一張" : "");
+    const r2 = document.createElement("div"); r2.className = "row";
+    const dl = button("下載這張", "btn ghost");
+    const fav = button(favLabel(inst.fav), `btn ghost fav-btn ${inst.fav ? "on" : ""}`);
+    const next = button(rest > 1 ? "下一包" : "完成");
+    const all2 = button(`全部翻開（剩 ${rest - 1} 包）`, "btn ghost");
+    r2.append(dl);
+    if (onFav) r2.append(fav);
+    r2.append(next);
+    if (rest > 1) r2.append(all2);
+    ui.append(title, sub, r2);
+    overlay.style.setProperty("--ui-h", `${ui.offsetHeight}px`);
+    ui.innerHTML = "";
+    overlay.classList.add("carding");
 
     // 2. 卡片從開口滑出來，卡包掉下去
     const { el, ready } = makeCard3d(card, inst, { toggle: true });
@@ -427,23 +452,6 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
     await wait(500);
     el.classList.add("live");
 
-    const title = document.createElement("div");
-    title.className = "reveal-title";
-    title.innerHTML = `${card.name} <span class="r-${inst.rarity}">${markOf(inst)}</span>` +
-      (isNew ? '<span class="badge-new">NEW</span>' : "");
-    const sub = document.createElement("div");
-    sub.className = "hint";
-    sub.textContent = `No.${String(inst.serial).padStart(4, "0")} · ${zh(card.team)} ${card.pos} · ${SKY[inst.sky]}` +
-      (inst.rarity === "ONEOFONE" ? " · 全世界唯一的一張" : "");
-    const r2 = document.createElement("div"); r2.className = "row";
-    const dl = button("下載這張", "btn ghost");
-    const fav = button(favLabel(inst.fav), `btn ghost fav-btn ${inst.fav ? "on" : ""}`);
-    const next = button(rest > 1 ? "下一包" : "完成");
-    const all2 = button(`全部翻開（剩 ${rest - 1} 包）`, "btn ghost");
-    r2.append(dl);
-    if (onFav) r2.append(fav);
-    r2.append(next);
-    if (rest > 1) r2.append(all2);
     ui.append(title, sub, r2);
     dl.addEventListener("click", () => onDownload?.(card, inst, el.dataset.role));
     fav.addEventListener("click", () => {
@@ -460,6 +468,7 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
   if (remaining.length) {
     stage.innerHTML = ""; ui.innerHTML = "";
     calm();
+    overlay.classList.remove("carding");
     const wall = document.createElement("div");
     wall.className = "results";
     stage.append(wall);
@@ -511,6 +520,7 @@ export async function playOpening(results, { onDownload, onFav } = {}) {
   }
   overlay.classList.add("hidden");
   calm();
+  overlay.classList.remove("carding");
   stage.innerHTML = ""; ui.innerHTML = "";
   // 這些卡翻開過了，隱藏成就才算它們（ach.js 的 checkAch）
   app.seenUpTo = Math.max(app.seenUpTo ?? 0, ...results.map((r) => r.inst.serial));

@@ -638,10 +638,16 @@ body:has(#opening:not(.hidden)) .coach { display: none; }
   .results { inset: 4vh 3vw 23vh; }
   /* 撕卡包畫面：卡包小一點、放低一點，滑一下就撕開 */
   .stage .pack { --card-h: min(78vw, 48vh, 520px); translate: 0 7vh; }
-  /* 開包翻開後下面有名字＋按鈕（名字換兩行時約 270px 高）：卡片放高一點、依看得到的高度縮小，不要被蓋到。
-     iPhone Safari 的 vh 是網址列縮起來時的高度（比看得到的還高），能用 dvh 就用 dvh（2026-12-11 iPhone 測試） */
-  .stage > .card3d { margin-bottom: 160px; --card-h: min(58vh, 520px, 108vw, calc(92vh - 300px)); }
-  @supports (height: 100dvh) { .stage > .card3d { --card-h: min(58dvh, 520px, 108vw, calc(92dvh - 300px)); } }
+  /* 開包翻開後：卡片＋下面的名字、按鈕當成一組放在畫面正中間，中間只留一點空隙（2026-12-12 使用者覺得空太大）。
+     --ui-h 是 pack.js 先量好的名字＋按鈕高度（單包、十包有「全部翻開」、名字兩行都不一樣高）。
+     卡片高度＝看得到的高度扣掉文字；iPhone Safari 的 vh 比看得到的還高，能用 dvh 就用 dvh */
+  .overlay.carding { --gap: 18px; --ch: min(520px, 112vw, calc(94vh - var(--ui-h) - var(--gap)));
+    --pad: max(3vh, calc((100vh - var(--ch) - var(--gap) - var(--ui-h)) / 2)); }
+  @supports (height: 100dvh) { .overlay.carding { --ch: min(520px, 112vw, calc(94dvh - var(--ui-h) - var(--gap)));
+    --pad: max(3dvh, calc((100dvh - var(--ch) - var(--gap) - var(--ui-h)) / 2)); } }
+  /* 卡包還在掉的時候不能跟著動，所以 stage 不改，用卡片的 margin 把卡片推到 --pad 的位置（stage 下面原本留 150px） */
+  .overlay.carding .stage > .card3d { --card-h: var(--ch); margin-bottom: calc(var(--ui-h) + var(--gap) - 150px); }
+  .overlay.carding .open-ui { bottom: var(--pad); height: var(--ui-h); justify-content: flex-start; }
   @keyframes emerge { 0% { transform: translateY(30%) scale(.62); } 50% { transform: translateY(-24%) scale(.8); } 100% { transform: none; } }
   /* 圖鑑 */
   /* 手機：黏在上方的只有一列（全部／打者／投手＋篩選），其他收進篩選面板 */
